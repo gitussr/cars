@@ -1,0 +1,50 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Turbobreak SUV viewer</title>
+<style>
+body{margin:0;overflow:hidden;background:#14161b;color:#eceef2;font:15px/1.4 "Segoe UI",system-ui,sans-serif}
+canvas{display:block}
+#bar{position:fixed;left:16px;right:16px;bottom:16px;display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;justify-content:center}
+.g{display:flex}
+button{font:inherit;color:#eceef2;background:#22252d;border:1px solid #4a4f5c;padding:9px 15px;cursor:pointer}
+.g button+button{border-left:0}
+button[aria-pressed=true]{background:#eceef2;color:#14161b}
+button:focus-visible,input:focus-visible{outline:3px solid #e2474c;outline-offset:2px}
+label{display:flex;gap:10px;align-items:center;background:#22252d;padding:8px 14px}input{width:130px;accent-color:#e2474c}
+#msg{position:fixed;top:16px;left:18px;background:#22252d;padding:6px 12px}
+</style>
+<script type="importmap">{"imports":{"three":"./lib/three.module.js"}}</script></head><body>
+<div id="msg" role="status">Loading car</div>
+<div id="bar">
+<div class="g" id="car"><button data-v="drive">Driving version</button><button data-v="garage">Garage version</button></div>
+<div class="g" id="light"><button data-v="studio">Studio</button><button data-v="night">Night</button></div>
+<label>Steer<input id="steer" type="range" min="-0.55" max="0.55" step="0.01" value="0"></label>
+<button id="spin" aria-pressed="false">Spin wheels</button>
+</div>
+<script type="module">
+import * as T from 'three';
+import {GLTFLoader} from './lib/loaders/GLTFLoader.js';
+import {OrbitControls} from './lib/controls/OrbitControls.js';
+import {RoomEnvironment} from './lib/environments/RoomEnvironment.js';
+const $=i=>document.getElementById(i),q=new URLSearchParams(location.search);
+const R=new T.WebGLRenderer({antialias:true});R.setPixelRatio(Math.min(devicePixelRatio,1.5));R.toneMapping=T.ACESFilmicToneMapping;document.body.prepend(R.domElement);
+const S=new T.Scene(),C=new T.PerspectiveCamera(36,1,.1,100),O=new OrbitControls(C,R.domElement);
+C.position.set(4.6,1.7,6.4);O.target.set(0,.8,0);O.maxPolarAngle=1.55;O.minDistance=2;O.maxDistance=16;
+S.environment=new T.PMREMGenerator(R).fromScene(new RoomEnvironment(),.04).texture;
+const floor=new T.Mesh(new T.CircleGeometry(30,64),new T.MeshStandardMaterial());floor.rotation.x=-Math.PI/2;S.add(floor);
+const cv=document.createElement('canvas');cv.width=128;cv.height=256;const g=cv.getContext('2d');g.filter='blur(13px)';g.fillRect(26,30,76,196);
+const shadow=new T.Mesh(new T.PlaneGeometry(3.6,7.2),new T.MeshBasicMaterial({map:new T.CanvasTexture(cv),transparent:true,opacity:.8,depthWrite:false,fog:false}));shadow.rotation.x=-Math.PI/2;shadow.position.y=.004;S.add(shadow);
+const beams=new T.Group();for(const x of[-.85,.85]){const l=new T.SpotLight(0xdcebff,60,28,.5,.7);l.position.set(x,.85,2.75);l.target.position.set(x*1.3,0,10);beams.add(l,l.target)}S.add(beams);
+const moon=new T.DirectionalLight(0x9db8e8,1.2);moon.position.set(-5,8,-3);S.add(moon);
+let car,spin=false,dirty=true,last=0;const N=n=>car?.getObjectByName(n);
+const mark=(id,v)=>[...$(id).children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));
+function light(v){const n=v==='night';S.background=new T.Color(n?0x0b0e14:0xb9bcc2);S.fog=n?new T.Fog(0x0b0e14,12,30):new T.Fog(0xb9bcc2,14,30);S.environmentIntensity=n?.28:1.1;beams.visible=moon.visible=n;floor.material.color.set(n?0x15181f:0xa6a9b0);floor.material.roughness=n?.35:.9;mark('light',v);dirty=true}
+function steer(){for(const n of['Steer_FL','Steer_FR']){const o=N(n);if(o)o.rotation.y=-$('steer').value}dirty=true}
+const cache={};let want;
+async function load(v){want=v;mark('car',v);$('msg').hidden=false;$('msg').textContent='Loading car';try{cache[v]??=(await new GLTFLoader().loadAsync(`turbobreak-suv-${v}.glb?v=2`)).scene}catch(e){$('msg').textContent='Could not load the car: '+e.message;return}
+if(want!==v)return;if(car)S.remove(car);car=cache[v];S.add(car);steer();$('msg').hidden=true;document.title='Turbobreak SUV viewer';dirty=true}
+$('car').onclick=e=>e.target.dataset.v&&load(e.target.dataset.v);$('light').onclick=e=>e.target.dataset.v&&light(e.target.dataset.v);
+$('steer').oninput=steer;$('spin').onclick=()=>{spin=!spin;$('spin').setAttribute('aria-pressed',spin)};
+O.onchange=null;O.addEventListener('change',()=>dirty=true);
+function size(){R.setSize(innerWidth,innerHeight);C.aspect=innerWidth/innerHeight;C.fov=C.aspect<1?58:36;C.updateProjectionMatrix();dirty=true}addEventListener('resize',size);size();
+R.setAnimationLoop(t=>{const d=Math.min((t-last)/1000,.1);last=t;O.update();if(spin&&car){for(const w of['FL','FR','RL','RR'])N('Wheel_'+w).rotation.x+=d*6;dirty=true}if(dirty){dirty=false;R.render(S,C)}});
+light(q.get('light')||'studio');load(q.get('car')||'drive');
+</script></body></html>

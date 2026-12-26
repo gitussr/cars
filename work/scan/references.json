@@ -1,0 +1,913 @@
+{
+  "target": "Black facelift Escalade-V, standard length, white studio series",
+  "classification": {
+    "target": 13,
+    "other": 11,
+    "agrees_with_supervisor": true,
+    "basis": "Cross-match the front and rear fascias, faceted wheels, red brakes, door and rear quarter proportions, interior and studio sequence. A match indicates use in this reference set, not proof of a shared VIN. IDs follow alphabetical filenames. Use only is_target_car=true for shapes.",
+    "usefulness": "1 context only, 2 related variant for comparison only, 3 supplementary target, 4 useful target detail, 5 primary target reference."
+  },
+  "images": [
+    {
+      "id": 1,
+      "file": "074b5df5828fbdd13e0f44a7b5fc9b3a.jpg",
+      "width": 736,
+      "height": 981,
+      "is_target_car": true,
+      "variant": "Black facelift Escalade-V, standard length (studio set)",
+      "view": "From open left front doorway looking across and slightly aft. Left seat near, right seat and right doors beyond.",
+      "parts_visible": [
+        "front seats",
+        "head restraints",
+        "seat controls",
+        "centre armrest",
+        "console",
+        "right door trim",
+        "belt",
+        "seatback panel"
+      ],
+      "usefulness": 5,
+      "notes": "Two matching seats, patterned inserts, light piping and wide armrest. Interior association by matching trim and studio context, not by a visible wheelbase."
+    },
+    {
+      "id": 2,
+      "file": "11e4630fa1f54dc774f442768c4adc68.jpg",
+      "width": 736,
+      "height": 981,
+      "is_target_car": false,
+      "variant": "Earlier fascia, dark wheels, waterfront",
+      "view": "From front right towards rear left. Front and car right visible.",
+      "parts_visible": [
+        "grille",
+        "lamps",
+        "right flank",
+        "wheels",
+        "roof"
+      ],
+      "usefulness": 1,
+      "notes": "Broad horizontal headlamps and a different lower intake. Dark multi-spoke wheels. Length uncertain."
+    },
+    {
+      "id": 3,
+      "file": "16e349fa461ae2499e41c51af8841f08.jpg",
+      "width": 736,
+      "height": 981,
+      "is_target_car": true,
+      "variant": "Black facelift Escalade-V, standard length (studio set)",
+      "view": "Head-on looking aft. Car right is image left, car left is image right.",
+      "parts_visible": [
+        "grille",
+        "front lamps",
+        "front bumper",
+        "bonnet",
+        "windscreen",
+        "mirrors",
+        "roof edge",
+        "front tyres"
+      ],
+      "usefulness": 5,
+      "notes": "Best front symmetry and spacing reference. Thin top blades, tall lighting stacks and angular lower pockets. No wheel faces. Shadows soften tyre contacts."
+    },
+    {
+      "id": 4,
+      "file": "3ba3f49a923e8d03f71e551e46557ecb.jpg",
+      "width": 1080,
+      "height": 1350,
+      "is_target_car": false,
+      "variant": "Earlier fascia, different wheels and lower lip",
+      "view": "Low front left looking towards rear right. Front and car left visible.",
+      "parts_visible": [
+        "bonnet",
+        "grille",
+        "front lamps",
+        "bumper",
+        "left wheels",
+        "mirror"
+      ],
+      "usefulness": 1,
+      "notes": "Large horizontal lamp bodies, broad plain apron and different spoke pattern. The grey studio does not match the target sequence."
+    },
+    {
+      "id": 5,
+      "file": "44a3f7f9c55dc75ccc3f956d85462a53.jpg",
+      "width": 736,
+      "height": 981,
+      "is_target_car": true,
+      "variant": "Black facelift Escalade-V, standard length (studio set)",
+      "view": "From driver side looking forward and right, beside the left front seat.",
+      "parts_visible": [
+        "steering wheel",
+        "column",
+        "dashboard",
+        "upper display",
+        "lower screen",
+        "console dial",
+        "inside mirror",
+        "pedal area"
+      ],
+      "usefulness": 5,
+      "notes": "Close view of the rim seam, control pads and tilted console. The wheel hides part of the dash and the far side of the column."
+    },
+    {
+      "id": 6,
+      "file": "4dbf82dfac7cc796f5bc1973709b24ea.jpg",
+      "width": 735,
+      "height": 806,
+      "is_target_car": false,
+      "variant": "Facelift with different lower fascia and radial wheels",
+      "view": "From front left looking towards rear right. Front and car left visible.",
+      "parts_visible": [
+        "front lights",
+        "grille",
+        "bumper",
+        "left flank",
+        "wheels"
+      ],
+      "usefulness": 2,
+      "notes": "Related vertical lamps, but long horizontal lower slats and fine radial wheels differ. Exact trim uncertain."
+    },
+    {
+      "id": 7,
+      "file": "4fd6104a9ed81975a7bdccfcb15c4a5e.jpg",
+      "width": 736,
+      "height": 981,
+      "is_target_car": true,
+      "variant": "Black facelift Escalade-V, standard length (studio set)",
+      "view": "Front right looking diagonally aft to car left. Front and car right visible.",
+      "parts_visible": [
+        "right doors",
+        "right wheels",
+        "mirror",
+        "roof rails",
+        "windscreen",
+        "bonnet",
+        "grille",
+        "right lamp",
+        "bumper",
+        "sill"
+      ],
+      "usefulness": 5,
+      "notes": "Best complete front-right view. Open side windows reveal seatbacks. Check angular bumper pockets, front arch and right door breaks."
+    },
+    {
+      "id": 8,
+      "file": "53994a531a5a991de53694248a17b4a8.jpg",
+      "width": 736,
+      "height": 981,
+      "is_target_car": true,
+      "variant": "Black facelift Escalade-V, standard length (studio set)",
+      "view": "Close to car left looking across the leading edge of the left front door. Front is to image left.",
+      "parts_visible": [
+        "left front door",
+        "front wing seam",
+        "badge location",
+        "rocker trim",
+        "partial tyre"
+      ],
+      "usefulness": 4,
+      "notes": "Front arch at left and matching crease in 13 locate this tight crop. Use only for the seam, trim and small badge footprint. Length cannot be checked here."
+    },
+    {
+      "id": 9,
+      "file": "598bfd49b26a0c8f3227f722640c064c.jpg",
+      "width": 735,
+      "height": 897,
+      "is_target_car": false,
+      "variant": "Earlier front end, dark custom wheels, possible long body",
+      "view": "From left and slightly forward looking right and aft. Car left and front visible.",
+      "parts_visible": [
+        "left profile",
+        "glass",
+        "grille",
+        "lamps",
+        "wheels",
+        "running board"
+      ],
+      "usefulness": 1,
+      "notes": "Horizontal headlamps, deep tint and different wheels. The long rear glazing is suggestive but does not establish wheelbase."
+    },
+    {
+      "id": 10,
+      "file": "5b2184cd4139543ee040eefd9a41a8c2.jpg",
+      "width": 544,
+      "height": 680,
+      "is_target_car": false,
+      "variant": "Modified front fascia and wheel package",
+      "view": "From front right looking aft and left. Front and car right visible.",
+      "parts_visible": [
+        "grille",
+        "amber light",
+        "front apron",
+        "wheels",
+        "right doors"
+      ],
+      "usefulness": 1,
+      "notes": "Projecting layered lip and many narrow radial spokes. Reflections obscure panel boundaries."
+    },
+    {
+      "id": 11,
+      "file": "5fcb5b12259f666a4a287667d90fa4fe.jpg",
+      "width": 1080,
+      "height": 1440,
+      "is_target_car": false,
+      "variant": "Facelift, different wheel and exterior trim package",
+      "view": "Low front left looking aft and right. Front and car left visible.",
+      "parts_visible": [
+        "grille",
+        "bumper",
+        "left lamps",
+        "left wheels",
+        "side glass"
+      ],
+      "usefulness": 2,
+      "notes": "Similar front openings, amber illumination and fine lattice wheels. Beach setting and equipment differ. Do not infer lamp states for the studio car."
+    },
+    {
+      "id": 12,
+      "file": "66c26e0efd9d1ae3144f9d7182dbef59.jpg",
+      "width": 1200,
+      "height": 746,
+      "is_target_car": false,
+      "variant": "Earlier front end, black trim, possible ESV",
+      "view": "Left front oblique looking right and aft. Front and car left visible.",
+      "parts_visible": [
+        "left profile",
+        "wheels",
+        "grille",
+        "lamp housings",
+        "side glass",
+        "roof"
+      ],
+      "usefulness": 1,
+      "notes": "Wide headlamp units, horizontal lower bars and different wheels. Long-looking body. White background alone is insufficient."
+    },
+    {
+      "id": 13,
+      "file": "6cb323ed6dab33d30571d6b29a14ba79.jpg",
+      "width": 736,
+      "height": 981,
+      "is_target_car": true,
+      "variant": "Black facelift Escalade-V, standard length (studio set)",
+      "view": "From car left slightly ahead of the front axle looking right and aft. Left side dominant, nose at image left.",
+      "parts_visible": [
+        "both left wheels",
+        "left doors",
+        "handles",
+        "left mirror",
+        "side glass",
+        "arches",
+        "fuel flap",
+        "roof rails",
+        "sill",
+        "front corner"
+      ],
+      "usefulness": 5,
+      "notes": "Closest complete left profile. Both axles, short rear quarter and door-to-arch relationship are legible. Perspective enlarges the front wheel."
+    },
+    {
+      "id": 14,
+      "file": "9324cc44201cc4513d6b58cbc8d487c7.jpg",
+      "width": 735,
+      "height": 911,
+      "is_target_car": false,
+      "variant": "Promotional side graphic, different trim and wheels",
+      "view": "Near profile of car left looking right. Front at image left.",
+      "parts_visible": [
+        "side silhouette",
+        "doors",
+        "windows",
+        "wheels",
+        "lamp edges"
+      ],
+      "usefulness": 1,
+      "notes": "Composite with text and a reflected floor. Wheel and trim treatment differ. Exclude silhouette and printed specifications."
+    },
+    {
+      "id": 15,
+      "file": "a9f04a86151cd7aabd959d58c09d4c86.jpg",
+      "width": 736,
+      "height": 981,
+      "is_target_car": true,
+      "variant": "Black facelift Escalade-V, standard length (studio set)",
+      "view": "From rear right looking forward and left. Rear and car right visible.",
+      "parts_visible": [
+        "tailgate",
+        "spoiler",
+        "rear window",
+        "right rear lamp",
+        "rear bumper",
+        "exhaust",
+        "right rear wheel",
+        "quarter glass"
+      ],
+      "usefulness": 5,
+      "notes": "Best close view of the tall rear lamp, step, reflector, diffuser and two near outlets. Far outlets are strongly foreshortened."
+    },
+    {
+      "id": 16,
+      "file": "b025de37ae5411612f14721f4c68a577.jpg",
+      "width": 736,
+      "height": 981,
+      "is_target_car": true,
+      "variant": "Black facelift Escalade-V, standard length (studio set)",
+      "view": "From outside open left front door looking forward and across to the right.",
+      "parts_visible": [
+        "left door aperture",
+        "driver seat base",
+        "pedals",
+        "steering wheel",
+        "dashboard",
+        "screens",
+        "console",
+        "interior mirror"
+      ],
+      "usefulness": 5,
+      "notes": "Widest driver-area reference. Shows dash end, floor and seat switches in context. Open door card is out of frame."
+    },
+    {
+      "id": 17,
+      "file": "cfafe41e75c4b61312002940b746165f.jpg",
+      "width": 736,
+      "height": 981,
+      "is_target_car": true,
+      "variant": "Black facelift Escalade-V, standard length (studio set)",
+      "view": "Front left looking aft and right. Front and car left visible.",
+      "parts_visible": [
+        "front fascia",
+        "bonnet",
+        "windscreen",
+        "roof",
+        "left mirror",
+        "left doors",
+        "left wheels",
+        "side windows",
+        "sill"
+      ],
+      "usefulness": 5,
+      "notes": "Best complete front-left perspective. Same lower pockets, open windows, faceted wheels and red brakes as 07 and 13."
+    },
+    {
+      "id": 18,
+      "file": "dd15097d1a88e15dc5a7394e7be9f10b.jpg",
+      "width": 736,
+      "height": 981,
+      "is_target_car": true,
+      "variant": "Black facelift Escalade-V, standard length (studio set)",
+      "view": "Close to car left looking across rear axle towards car right. Tail at image right.",
+      "parts_visible": [
+        "left rear wheel",
+        "rear brake",
+        "wheel arch",
+        "rear door seam",
+        "fuel flap",
+        "quarter glass",
+        "spoiler",
+        "left rear lamp edge",
+        "rear bumper"
+      ],
+      "usefulness": 5,
+      "notes": "Near broadside rear detail. Best for counting wheel openings and tracing the rear door cut. Front axle outside frame."
+    },
+    {
+      "id": 19,
+      "file": "eb62d18f0c676ba3acb50d0b62f21b6b.jpg",
+      "width": 736,
+      "height": 981,
+      "is_target_car": true,
+      "variant": "Black facelift Escalade-V, standard length (studio set)",
+      "view": "Rear right looking forward and left. Rear and car right visible, nose at image right.",
+      "parts_visible": [
+        "right wheels",
+        "right doors",
+        "side glass",
+        "roof",
+        "rear glass",
+        "spoiler",
+        "rear lamps",
+        "tailgate",
+        "rear bumper",
+        "exhaust"
+      ],
+      "usefulness": 5,
+      "notes": "Only full matching rear three-quarter. Use for the tailgate plane and right flank. Far lamp and far exhaust pair nearly edge-on."
+    },
+    {
+      "id": 20,
+      "file": "ec37f4fe0b038c636c8997ec96b0065c.jpg",
+      "width": 736,
+      "height": 981,
+      "is_target_car": true,
+      "variant": "Black facelift Escalade-V, standard length (studio set)",
+      "view": "From car right near front wheel looking inwards towards the nose. Front to image right.",
+      "parts_visible": [
+        "right front wheel",
+        "tyre",
+        "front brake",
+        "right lamp",
+        "arch",
+        "side marker",
+        "mirror",
+        "front door seam"
+      ],
+      "usefulness": 5,
+      "notes": "Best front wheel, caliper and stacked optics detail. The bumper masks the forward rim edge. Upper optics have glare."
+    },
+    {
+      "id": 21,
+      "file": "eda29b46ca6bb6093ce3b25c3756bb3a.jpg",
+      "width": 640,
+      "height": 480,
+      "is_target_car": false,
+      "variant": "Earlier front end, bright exterior trim",
+      "view": "From front left looking aft and right. Front and car left visible.",
+      "parts_visible": [
+        "grille",
+        "lamps",
+        "left wheels",
+        "window trim",
+        "side moulding"
+      ],
+      "usefulness": 1,
+      "notes": "Broad horizontal headlights, bright surrounds and different wheels. Smaller source image."
+    },
+    {
+      "id": 22,
+      "file": "f2e07c3c2616b9a8d94d233130131878.jpg",
+      "width": 819,
+      "height": 1024,
+      "is_target_car": false,
+      "variant": "Matte modified vehicle, two-view composite",
+      "view": "Upper view from rear left looking forward and right. Lower view from front left looking aft and right. Both show car left.",
+      "parts_visible": [
+        "tailgate",
+        "rear lamps",
+        "front bumper",
+        "doors",
+        "wheels",
+        "side windows"
+      ],
+      "usefulness": 1,
+      "notes": "Matte finish, different wheels and darkened trim. Two perspectives share one file. Do not use the opposite rear angle to fill target gaps."
+    },
+    {
+      "id": 23,
+      "file": "f4a3a45a5b679eb499d4c2a3a25a917f.jpg",
+      "width": 736,
+      "height": 981,
+      "is_target_car": true,
+      "variant": "Black facelift Escalade-V, standard length (studio set)",
+      "view": "Close front right looking aft and left. Front and car right visible.",
+      "parts_visible": [
+        "right lamp",
+        "grille",
+        "bonnet",
+        "lower intakes",
+        "front lip",
+        "right front wheel",
+        "mirror",
+        "windscreen"
+      ],
+      "usefulness": 5,
+      "notes": "Larger view of right lamp surround, mesh pitch and front apron. Tail and part of the cabin are cropped."
+    },
+    {
+      "id": 24,
+      "file": "f99324b89fd272ca1cedb07fec5a8ceb.jpg",
+      "width": 736,
+      "height": 981,
+      "is_target_car": false,
+      "variant": "Earlier front end, black wheels, white studio",
+      "view": "Front right looking towards rear left. Front and car right visible.",
+      "parts_visible": [
+        "front lamps",
+        "grille",
+        "front bumper",
+        "right doors",
+        "wheels",
+        "windscreen"
+      ],
+      "usefulness": 1,
+      "notes": "Similar studio angle to 07 but a much larger horizontal headlamp, straight lower slats and different wheel faces. Excluded."
+    }
+  ],
+  "landmark_conventions": {
+    "coordinates": "Original image pixels. Top left (0,0), x right, y down. Approximate manual picks. Confidence 0–1 rates point localisation, not metric accuracy.",
+    "sides": "Left and right always belong to the vehicle facing forward. Inner is towards the longitudinal centre plane. Door leading = front edge, trailing = rear edge, doors_join = front/rear door gap.",
+    "features": "Wheel centre is the visible hub cap centre. Contact is the approximate middle of the visible tyre/floor boundary, not the shadow. Roof points follow the apparent roof skin, not the rails. Grille corners follow the main opening. Blade denotes the upper horizontal light. Lamp corners follow the tall housing. Knee denotes the turn at the glass base. Bumper lip points follow the lower outline. Rounded corners are picked at the bend. Missing points are not reconstructed."
+  },
+  "landmarks": [
+    {
+      "id": 3,
+      "file": "16e349fa461ae2499e41c51af8841f08.jpg",
+      "view": "front",
+      "points": {
+        "roof_right_shoulder": { "x": 232, "y": 338, "confidence": 0.86 },
+        "roof_crown": { "x": 369, "y": 328, "confidence": 0.97 },
+        "roof_left_shoulder": { "x": 504, "y": 338, "confidence": 0.86 },
+        "windscreen_right_top": { "x": 221, "y": 349, "confidence": 0.89 },
+        "windscreen_left_top": { "x": 515, "y": 349, "confidence": 0.89 },
+        "windscreen_right_base": { "x": 180, "y": 438, "confidence": 0.88 },
+        "windscreen_left_base": { "x": 556, "y": 439, "confidence": 0.88 },
+        "mirror_right_tip": { "x": 109, "y": 435, "confidence": 0.97 },
+        "mirror_left_tip": { "x": 630, "y": 436, "confidence": 0.97 },
+        "grille_right_top": { "x": 183, "y": 523, "confidence": 0.93 },
+        "grille_left_top": { "x": 553, "y": 523, "confidence": 0.93 },
+        "grille_right_bottom": { "x": 217, "y": 632, "confidence": 0.95 },
+        "grille_left_bottom": { "x": 519, "y": 632, "confidence": 0.95 },
+        "grille_bottom_mid": { "x": 368, "y": 643, "confidence": 0.98 },
+        "front_right_blade_outer": { "x": 112, "y": 514, "confidence": 0.92 },
+        "front_right_blade_inner": { "x": 182, "y": 524, "confidence": 0.88 },
+        "front_left_blade_outer": { "x": 624, "y": 515, "confidence": 0.92 },
+        "front_left_blade_inner": { "x": 554, "y": 525, "confidence": 0.88 },
+        "front_right_lamp_top_outer": { "x": 110, "y": 537, "confidence": 0.94 },
+        "front_right_lamp_top_inner": { "x": 143, "y": 557, "confidence": 0.87 },
+        "front_right_lamp_bottom_inner": { "x": 132, "y": 664, "confidence": 0.94 },
+        "front_right_lamp_bottom_outer": { "x": 108, "y": 660, "confidence": 0.93 },
+        "front_left_lamp_top_outer": { "x": 626, "y": 537, "confidence": 0.94 },
+        "front_left_lamp_top_inner": { "x": 594, "y": 556, "confidence": 0.87 },
+        "front_left_lamp_bottom_inner": { "x": 602, "y": 664, "confidence": 0.93 },
+        "front_left_lamp_bottom_outer": { "x": 627, "y": 661, "confidence": 0.92 },
+        "front_bumper_right_shoulder": { "x": 97, "y": 666, "confidence": 0.92 },
+        "front_bumper_left_shoulder": { "x": 639, "y": 666, "confidence": 0.92 },
+        "front_bumper_right_lip": { "x": 106, "y": 739, "confidence": 0.9 },
+        "front_bumper_left_lip": { "x": 629, "y": 739, "confidence": 0.9 },
+        "front_bumper_right_lip_step": { "x": 209, "y": 759, "confidence": 0.96 },
+        "front_bumper_left_lip_step": { "x": 526, "y": 760, "confidence": 0.96 },
+        "front_right_tyre_contact": { "x": 158, "y": 777, "confidence": 0.72 },
+        "front_left_tyre_contact": { "x": 575, "y": 779, "confidence": 0.72 }
+      }
+    },
+    {
+      "id": 7,
+      "file": "4fd6104a9ed81975a7bdccfcb15c4a5e.jpg",
+      "view": "front right three-quarter",
+      "points": {
+        "front_right_wheel_centre": { "x": 304, "y": 696, "confidence": 0.99 },
+        "rear_right_wheel_centre": { "x": 81, "y": 610, "confidence": 0.95 },
+        "front_right_tyre_contact": { "x": 317, "y": 784, "confidence": 0.85 },
+        "rear_right_tyre_contact": { "x": 98, "y": 669, "confidence": 0.88 },
+        "roof_right_rear": { "x": 75, "y": 408, "confidence": 0.85 },
+        "roof_right_mid": { "x": 163, "y": 393, "confidence": 0.85 },
+        "roof_right_front": { "x": 226, "y": 396, "confidence": 0.86 },
+        "roof_left_front": { "x": 431, "y": 405, "confidence": 0.81 },
+        "windscreen_right_top": { "x": 230, "y": 404, "confidence": 0.85 },
+        "windscreen_left_top": { "x": 423, "y": 408, "confidence": 0.87 },
+        "windscreen_right_base": { "x": 246, "y": 484, "confidence": 0.91 },
+        "windscreen_left_base": { "x": 518, "y": 477, "confidence": 0.88 },
+        "grille_right_top": { "x": 453, "y": 558, "confidence": 0.95 },
+        "grille_left_top": { "x": 673, "y": 536, "confidence": 0.91 },
+        "grille_right_bottom": { "x": 489, "y": 643, "confidence": 0.96 },
+        "grille_left_bottom": { "x": 664, "y": 615, "confidence": 0.87 },
+        "front_right_blade_outer": { "x": 347, "y": 550, "confidence": 0.95 },
+        "front_right_blade_inner": { "x": 451, "y": 560, "confidence": 0.9 },
+        "front_right_lamp_top_outer": { "x": 367, "y": 574, "confidence": 0.94 },
+        "front_right_lamp_top_inner": { "x": 404, "y": 593, "confidence": 0.88 },
+        "front_right_lamp_bottom_outer": { "x": 381, "y": 679, "confidence": 0.95 },
+        "front_right_lamp_bottom_inner": { "x": 404, "y": 675, "confidence": 0.91 },
+        "front_bumper_right_lip": { "x": 352, "y": 745, "confidence": 0.9 },
+        "front_bumper_left_lip": { "x": 697, "y": 694, "confidence": 0.95 },
+        "right_front_door_leading_at_belt": { "x": 237, "y": 519, "confidence": 0.91 },
+        "right_front_door_leading_at_sill": { "x": 229, "y": 654, "confidence": 0.85 },
+        "right_doors_join_at_belt": { "x": 151, "y": 488, "confidence": 0.92 },
+        "right_doors_join_at_sill": { "x": 142, "y": 610, "confidence": 0.82 },
+        "right_rear_door_trailing_at_belt": { "x": 89, "y": 479, "confidence": 0.82 },
+        "right_rear_door_trailing_near_arch": { "x": 79, "y": 529, "confidence": 0.8 }
+      }
+    },
+    {
+      "id": 13,
+      "file": "6cb323ed6dab33d30571d6b29a14ba79.jpg",
+      "view": "left side, oblique from front",
+      "points": {
+        "front_left_wheel_centre": { "x": 283, "y": 680, "confidence": 0.99 },
+        "rear_left_wheel_centre": { "x": 630, "y": 625, "confidence": 0.98 },
+        "front_left_tyre_contact": { "x": 279, "y": 751, "confidence": 0.87 },
+        "rear_left_tyre_contact": { "x": 618, "y": 679, "confidence": 0.88 },
+        "front_left_arch_crown": { "x": 287, "y": 579, "confidence": 0.91 },
+        "rear_left_arch_crown": { "x": 626, "y": 557, "confidence": 0.85 },
+        "roof_left_front": { "x": 418, "y": 431, "confidence": 0.88 },
+        "roof_left_mid": { "x": 509, "y": 428, "confidence": 0.84 },
+        "roof_left_rear": { "x": 648, "y": 432, "confidence": 0.86 },
+        "spoiler_left_tip": { "x": 676, "y": 438, "confidence": 0.94 },
+        "windscreen_right_top": { "x": 291, "y": 439, "confidence": 0.78 },
+        "windscreen_left_top": { "x": 404, "y": 439, "confidence": 0.81 },
+        "windscreen_right_base": { "x": 206, "y": 499, "confidence": 0.85 },
+        "windscreen_left_base": { "x": 339, "y": 504, "confidence": 0.88 },
+        "grille_right_top": { "x": 33, "y": 548, "confidence": 0.85 },
+        "grille_left_top": { "x": 121, "y": 559, "confidence": 0.92 },
+        "grille_right_bottom": { "x": 34, "y": 607, "confidence": 0.82 },
+        "grille_left_bottom": { "x": 102, "y": 628, "confidence": 0.93 },
+        "front_left_blade_outer": { "x": 207, "y": 557, "confidence": 0.92 },
+        "front_left_lamp_top_outer": { "x": 186, "y": 579, "confidence": 0.92 },
+        "front_left_lamp_bottom_outer": { "x": 171, "y": 659, "confidence": 0.93 },
+        "front_bumper_left_lip": { "x": 203, "y": 711, "confidence": 0.89 },
+        "front_bumper_right_lip": { "x": 25, "y": 676, "confidence": 0.82 },
+        "rear_bumper_left_corner": { "x": 711, "y": 573, "confidence": 0.9 },
+        "left_front_door_leading_at_belt": { "x": 357, "y": 536, "confidence": 0.91 },
+        "left_front_door_leading_at_sill": { "x": 372, "y": 666, "confidence": 0.92 },
+        "left_doors_join_at_roof": { "x": 474, "y": 435, "confidence": 0.81 },
+        "left_doors_join_at_belt": { "x": 502, "y": 510, "confidence": 0.95 },
+        "left_doors_join_mid": { "x": 508, "y": 576, "confidence": 0.93 },
+        "left_doors_join_at_sill": { "x": 505, "y": 636, "confidence": 0.91 },
+        "left_rear_door_trailing_at_belt": { "x": 613, "y": 497, "confidence": 0.9 },
+        "left_rear_door_trailing_near_arch": { "x": 611, "y": 555, "confidence": 0.89 },
+        "left_rear_door_trailing_at_sill": { "x": 585, "y": 629, "confidence": 0.84 },
+        "left_quarter_glass_rear_top": { "x": 668, "y": 440, "confidence": 0.82 },
+        "left_quarter_glass_rear_base": { "x": 701, "y": 493, "confidence": 0.92 }
+      }
+    },
+    {
+      "id": 15,
+      "file": "a9f04a86151cd7aabd959d58c09d4c86.jpg",
+      "view": "rear right detail",
+      "points": {
+        "rear_right_wheel_centre": { "x": 594, "y": 731, "confidence": 0.99 },
+        "rear_right_tyre_contact": { "x": 571, "y": 847, "confidence": 0.91 },
+        "roof_right_rear": { "x": 391, "y": 311, "confidence": 0.91 },
+        "roof_right_mid": { "x": 531, "y": 307, "confidence": 0.86 },
+        "spoiler_left_tip": { "x": 104, "y": 334, "confidence": 0.97 },
+        "spoiler_right_tip": { "x": 354, "y": 343, "confidence": 0.91 },
+        "rear_glass_left_top": { "x": 123, "y": 353, "confidence": 0.89 },
+        "rear_glass_right_top": { "x": 350, "y": 349, "confidence": 0.83 },
+        "rear_glass_left_base": { "x": 66, "y": 453, "confidence": 0.97 },
+        "rear_glass_right_base": { "x": 318, "y": 477, "confidence": 0.97 },
+        "rear_right_lamp_top_inner": { "x": 355, "y": 345, "confidence": 0.97 },
+        "rear_right_lamp_top_outer": { "x": 367, "y": 345, "confidence": 0.98 },
+        "rear_right_lamp_knee": { "x": 328, "y": 478, "confidence": 0.96 },
+        "rear_right_lamp_bottom_inner": { "x": 319, "y": 638, "confidence": 0.95 },
+        "rear_right_lamp_bottom_outer": { "x": 387, "y": 621, "confidence": 0.95 },
+        "rear_left_lamp_knee": { "x": 57, "y": 459, "confidence": 0.89 },
+        "rear_left_lamp_bottom_outer": { "x": 56, "y": 573, "confidence": 0.91 },
+        "rear_bumper_left_shoulder": { "x": 44, "y": 614, "confidence": 0.94 },
+        "rear_bumper_right_shoulder": { "x": 526, "y": 632, "confidence": 0.85 },
+        "rear_bumper_left_lip": { "x": 53, "y": 684, "confidence": 0.88 },
+        "rear_bumper_right_lip": { "x": 350, "y": 813, "confidence": 0.95 },
+        "right_rear_door_trailing_at_roof": { "x": 619, "y": 318, "confidence": 0.92 },
+        "right_rear_door_trailing_at_belt": { "x": 626, "y": 456, "confidence": 0.91 },
+        "right_rear_door_trailing_near_arch": { "x": 664, "y": 573, "confidence": 0.9 },
+        "right_rear_door_trailing_at_sill": { "x": 672, "y": 697, "confidence": 0.86 },
+        "right_exhaust_inboard_opening_centre": { "x": 263, "y": 794, "confidence": 0.93 },
+        "right_exhaust_outboard_opening_centre": { "x": 302, "y": 801, "confidence": 0.94 }
+      }
+    },
+    {
+      "id": 17,
+      "file": "cfafe41e75c4b61312002940b746165f.jpg",
+      "view": "front left three-quarter",
+      "points": {
+        "front_left_wheel_centre": { "x": 431, "y": 694, "confidence": 0.99 },
+        "rear_left_wheel_centre": { "x": 652, "y": 593, "confidence": 0.94 },
+        "front_left_tyre_contact": { "x": 425, "y": 781, "confidence": 0.85 },
+        "rear_left_tyre_contact": { "x": 641, "y": 667, "confidence": 0.87 },
+        "roof_left_rear": { "x": 655, "y": 405, "confidence": 0.82 },
+        "roof_left_mid": { "x": 560, "y": 395, "confidence": 0.86 },
+        "roof_left_front": { "x": 496, "y": 397, "confidence": 0.85 },
+        "roof_right_front": { "x": 311, "y": 405, "confidence": 0.86 },
+        "windscreen_right_top": { "x": 293, "y": 413, "confidence": 0.87 },
+        "windscreen_left_top": { "x": 495, "y": 410, "confidence": 0.87 },
+        "windscreen_right_base": { "x": 218, "y": 480, "confidence": 0.88 },
+        "windscreen_left_base": { "x": 453, "y": 489, "confidence": 0.92 },
+        "grille_right_top": { "x": 65, "y": 547, "confidence": 0.92 },
+        "grille_left_top": { "x": 271, "y": 561, "confidence": 0.95 },
+        "grille_right_bottom": { "x": 76, "y": 629, "confidence": 0.92 },
+        "grille_left_bottom": { "x": 240, "y": 647, "confidence": 0.96 },
+        "front_left_blade_outer": { "x": 376, "y": 554, "confidence": 0.95 },
+        "front_left_blade_inner": { "x": 274, "y": 564, "confidence": 0.93 },
+        "front_left_lamp_top_outer": { "x": 359, "y": 579, "confidence": 0.95 },
+        "front_left_lamp_top_inner": { "x": 324, "y": 596, "confidence": 0.9 },
+        "front_left_lamp_bottom_outer": { "x": 351, "y": 680, "confidence": 0.94 },
+        "front_left_lamp_bottom_inner": { "x": 327, "y": 675, "confidence": 0.92 },
+        "front_bumper_right_lip": { "x": 47, "y": 699, "confidence": 0.95 },
+        "front_bumper_left_lip": { "x": 377, "y": 742, "confidence": 0.88 },
+        "left_front_door_leading_at_belt": { "x": 486, "y": 524, "confidence": 0.86 },
+        "left_front_door_leading_at_sill": { "x": 499, "y": 653, "confidence": 0.84 },
+        "left_doors_join_at_belt": { "x": 578, "y": 491, "confidence": 0.93 },
+        "left_doors_join_at_sill": { "x": 585, "y": 611, "confidence": 0.84 },
+        "left_rear_door_trailing_at_belt": { "x": 646, "y": 473, "confidence": 0.82 },
+        "left_rear_door_trailing_near_arch": { "x": 649, "y": 522, "confidence": 0.79 }
+      }
+    },
+    {
+      "id": 18,
+      "file": "dd15097d1a88e15dc5a7394e7be9f10b.jpg",
+      "view": "left rear side",
+      "points": {
+        "rear_left_wheel_centre": { "x": 369, "y": 726, "confidence": 0.99 },
+        "rear_left_tyre_contact": { "x": 371, "y": 836, "confidence": 0.98 },
+        "rear_left_arch_crown": { "x": 370, "y": 590, "confidence": 0.94 },
+        "rear_left_arch_front_base": { "x": 237, "y": 724, "confidence": 0.95 },
+        "rear_left_arch_rear_base": { "x": 504, "y": 729, "confidence": 0.95 },
+        "roof_left_mid": { "x": 189, "y": 330, "confidence": 0.84 },
+        "roof_left_rear": { "x": 540, "y": 330, "confidence": 0.91 },
+        "spoiler_left_tip": { "x": 614, "y": 337, "confidence": 0.97 },
+        "left_quarter_glass_front_top": { "x": 298, "y": 347, "confidence": 0.95 },
+        "left_quarter_glass_rear_top": { "x": 555, "y": 347, "confidence": 0.94 },
+        "left_quarter_glass_front_base": { "x": 387, "y": 463, "confidence": 0.97 },
+        "left_quarter_glass_rear_base": { "x": 615, "y": 460, "confidence": 0.97 },
+        "left_rear_door_trailing_at_roof": { "x": 242, "y": 338, "confidence": 0.94 },
+        "left_rear_door_trailing_at_belt": { "x": 301, "y": 466, "confidence": 0.96 },
+        "left_rear_door_trailing_at_crease": { "x": 304, "y": 503, "confidence": 0.96 },
+        "left_rear_door_trailing_near_arch": { "x": 273, "y": 590, "confidence": 0.93 },
+        "left_rear_door_trailing_at_sill": { "x": 227, "y": 720, "confidence": 0.88 },
+        "fuel_flap_top_front": { "x": 511, "y": 534, "confidence": 0.83 },
+        "fuel_flap_bottom_rear": { "x": 571, "y": 580, "confidence": 0.85 },
+        "rear_left_lamp_knee": { "x": 655, "y": 462, "confidence": 0.84 },
+        "rear_left_lamp_bottom_outer": { "x": 663, "y": 574, "confidence": 0.94 },
+        "rear_bumper_left_corner": { "x": 683, "y": 619, "confidence": 0.95 },
+        "rear_bumper_left_lip": { "x": 665, "y": 718, "confidence": 0.96 }
+      }
+    },
+    {
+      "id": 19,
+      "file": "eb62d18f0c676ba3acb50d0b62f21b6b.jpg",
+      "view": "rear right three-quarter",
+      "points": {
+        "rear_right_wheel_centre": { "x": 397, "y": 679, "confidence": 0.99 },
+        "front_right_wheel_centre": { "x": 683, "y": 600, "confidence": 0.98 },
+        "rear_right_tyre_contact": { "x": 384, "y": 759, "confidence": 0.92 },
+        "front_right_tyre_contact": { "x": 671, "y": 656, "confidence": 0.89 },
+        "roof_right_rear": { "x": 253, "y": 394, "confidence": 0.89 },
+        "roof_right_mid": { "x": 406, "y": 393, "confidence": 0.87 },
+        "roof_right_front": { "x": 548, "y": 403, "confidence": 0.84 },
+        "spoiler_left_tip": { "x": 65, "y": 410, "confidence": 0.95 },
+        "spoiler_right_tip": { "x": 229, "y": 415, "confidence": 0.88 },
+        "rear_glass_left_top": { "x": 79, "y": 422, "confidence": 0.86 },
+        "rear_glass_right_top": { "x": 226, "y": 421, "confidence": 0.84 },
+        "rear_glass_left_base": { "x": 36, "y": 493, "confidence": 0.94 },
+        "rear_glass_right_base": { "x": 201, "y": 506, "confidence": 0.97 },
+        "rear_right_lamp_top_inner": { "x": 228, "y": 421, "confidence": 0.96 },
+        "rear_right_lamp_top_outer": { "x": 235, "y": 421, "confidence": 0.96 },
+        "rear_right_lamp_knee": { "x": 205, "y": 506, "confidence": 0.95 },
+        "rear_right_lamp_bottom_inner": { "x": 205, "y": 605, "confidence": 0.94 },
+        "rear_right_lamp_bottom_outer": { "x": 245, "y": 599, "confidence": 0.92 },
+        "rear_left_lamp_knee": { "x": 30, "y": 493, "confidence": 0.91 },
+        "rear_left_lamp_bottom_outer": { "x": 29, "y": 572, "confidence": 0.88 },
+        "rear_bumper_left_shoulder": { "x": 21, "y": 605, "confidence": 0.94 },
+        "rear_bumper_right_shoulder": { "x": 341, "y": 626, "confidence": 0.84 },
+        "rear_bumper_left_lip": { "x": 28, "y": 655, "confidence": 0.91 },
+        "rear_bumper_right_lip": { "x": 222, "y": 725, "confidence": 0.96 },
+        "right_front_door_leading_at_belt": { "x": 648, "y": 493, "confidence": 0.9 },
+        "right_front_door_leading_at_sill": { "x": 646, "y": 613, "confidence": 0.84 },
+        "right_doors_join_at_belt": { "x": 551, "y": 499, "confidence": 0.91 },
+        "right_doors_join_mid": { "x": 558, "y": 564, "confidence": 0.93 },
+        "right_doors_join_at_sill": { "x": 549, "y": 630, "confidence": 0.92 },
+        "right_rear_door_trailing_at_roof": { "x": 419, "y": 402, "confidence": 0.89 },
+        "right_rear_door_trailing_at_belt": { "x": 420, "y": 495, "confidence": 0.9 },
+        "right_rear_door_trailing_near_arch": { "x": 449, "y": 568, "confidence": 0.92 },
+        "right_rear_door_trailing_at_sill": { "x": 459, "y": 656, "confidence": 0.91 },
+        "right_quarter_glass_front_top": { "x": 396, "y": 408, "confidence": 0.96 },
+        "right_quarter_glass_front_base": { "x": 375, "y": 495, "confidence": 0.97 },
+        "right_quarter_glass_rear_base": { "x": 243, "y": 505, "confidence": 0.97 }
+      }
+    },
+    {
+      "id": 20,
+      "file": "ec37f4fe0b038c636c8997ec96b0065c.jpg",
+      "view": "right front detail",
+      "points": {
+        "front_right_wheel_centre": { "x": 371, "y": 567, "confidence": 0.99 },
+        "front_right_tyre_contact": { "x": 394, "y": 790, "confidence": 0.94 },
+        "front_right_arch_crown": { "x": 340, "y": 296, "confidence": 0.96 },
+        "right_front_door_leading_at_belt": { "x": 203, "y": 160, "confidence": 0.93 },
+        "right_front_door_leading_mid": { "x": 177, "y": 431, "confidence": 0.95 },
+        "right_front_door_leading_at_sill": { "x": 186, "y": 516, "confidence": 0.91 },
+        "front_right_blade_outer": { "x": 501, "y": 146, "confidence": 0.98 },
+        "front_right_lamp_top_outer": { "x": 558, "y": 195, "confidence": 0.94 },
+        "front_right_lamp_top_inner": { "x": 634, "y": 229, "confidence": 0.9 },
+        "front_right_lamp_bottom_outer": { "x": 584, "y": 486, "confidence": 0.94 },
+        "front_right_lamp_bottom_inner": { "x": 638, "y": 477, "confidence": 0.92 },
+        "right_marker_top_front": { "x": 455, "y": 343, "confidence": 0.98 },
+        "right_marker_bottom_front": { "x": 495, "y": 467, "confidence": 0.99 }
+      }
+    },
+    {
+      "id": 23,
+      "file": "f4a3a45a5b679eb499d4c2a3a25a917f.jpg",
+      "view": "front right detail",
+      "points": {
+        "front_right_wheel_centre": { "x": 200, "y": 701, "confidence": 0.99 },
+        "front_right_tyre_contact": { "x": 221, "y": 821, "confidence": 0.89 },
+        "front_right_arch_crown": { "x": 152, "y": 554, "confidence": 0.93 },
+        "roof_right_front": { "x": 72, "y": 273, "confidence": 0.89 },
+        "roof_left_front": { "x": 333, "y": 287, "confidence": 0.89 },
+        "windscreen_right_top": { "x": 81, "y": 291, "confidence": 0.88 },
+        "windscreen_left_top": { "x": 338, "y": 294, "confidence": 0.9 },
+        "windscreen_right_base": { "x": 146, "y": 403, "confidence": 0.93 },
+        "windscreen_left_base": { "x": 453, "y": 392, "confidence": 0.92 },
+        "grille_right_top": { "x": 431, "y": 521, "confidence": 0.96 },
+        "grille_left_top": { "x": 682, "y": 473, "confidence": 0.93 },
+        "grille_right_bottom": { "x": 471, "y": 634, "confidence": 0.98 },
+        "grille_left_bottom": { "x": 673, "y": 580, "confidence": 0.95 },
+        "front_right_blade_outer": { "x": 269, "y": 506, "confidence": 0.98 },
+        "front_right_blade_inner": { "x": 425, "y": 520, "confidence": 0.93 },
+        "front_right_lamp_top_outer": { "x": 300, "y": 541, "confidence": 0.94 },
+        "front_right_lamp_top_inner": { "x": 349, "y": 563, "confidence": 0.94 },
+        "front_right_lamp_bottom_outer": { "x": 316, "y": 691, "confidence": 0.97 },
+        "front_right_lamp_bottom_inner": { "x": 348, "y": 686, "confidence": 0.95 },
+        "front_bumper_right_lip": { "x": 278, "y": 779, "confidence": 0.91 },
+        "front_bumper_left_lip": { "x": 694, "y": 675, "confidence": 0.96 },
+        "right_front_door_leading_at_belt": { "x": 94, "y": 454, "confidence": 0.93 },
+        "right_front_door_leading_at_sill": { "x": 86, "y": 652, "confidence": 0.89 }
+      }
+    }
+  ],
+  "coverage": {
+    "front": {
+      "best_photos": [
+        "16e349fa461ae2499e41c51af8841f08.jpg",
+        "cfafe41e75c4b61312002940b746165f.jpg",
+        "4fd6104a9ed81975a7bdccfcb15c4a5e.jpg",
+        "f4a3a45a5b679eb499d4c2a3a25a917f.jpg"
+      ],
+      "known": "Head-on spacing of the main mesh, blades, tall light units, bumper pockets and lower lip. Opposite obliques show the return into the wings.",
+      "estimated": "True depth of each recess, underside, hidden mounting surfaces and lens curvature."
+    },
+    "rear": {
+      "best_photos": [
+        "eb62d18f0c676ba3acb50d0b62f21b6b.jpg",
+        "a9f04a86151cd7aabd959d58c09d4c86.jpg",
+        "dd15097d1a88e15dc5a7394e7be9f10b.jpg"
+      ],
+      "known": "Right obliques show the tailgate recess, glass, overhang, light columns, bumper step and lower valance. Left edge in 18.",
+      "estimated": "No straight rear view. Rectify the foreshortening, estimate transverse crown, exact widths, left details and hidden underside."
+    },
+    "top": {
+      "best_photos": [
+        "4fd6104a9ed81975a7bdccfcb15c4a5e.jpg",
+        "cfafe41e75c4b61312002940b746165f.jpg",
+        "6cb323ed6dab33d30571d6b29a14ba79.jpg",
+        "eb62d18f0c676ba3acb50d0b62f21b6b.jpg",
+        "a9f04a86151cd7aabd959d58c09d4c86.jpg"
+      ],
+      "known": "Roof silhouette, paired raised rails, leading roof edge, bonnet ridges and projecting rear spoiler.",
+      "estimated": "No overhead photo. Roof centre, cut lines, glazing above the cabin, aerial placement and plan curvature are unresolved."
+    },
+    "right": {
+      "best_photos": [
+        "eb62d18f0c676ba3acb50d0b62f21b6b.jpg",
+        "4fd6104a9ed81975a7bdccfcb15c4a5e.jpg",
+        "ec37f4fe0b038c636c8997ec96b0065c.jpg",
+        "a9f04a86151cd7aabd959d58c09d4c86.jpg",
+        "f4a3a45a5b679eb499d4c2a3a25a917f.jpg"
+      ],
+      "known": "Both right wheel faces, door gaps, sill, glass divisions and right corners across opposite angles.",
+      "estimated": "No orthographic profile. Estimate depth across the beltline, wheel offset, jambs and hidden glass travel."
+    },
+    "left": {
+      "best_photos": [
+        "6cb323ed6dab33d30571d6b29a14ba79.jpg",
+        "dd15097d1a88e15dc5a7394e7be9f10b.jpg",
+        "cfafe41e75c4b61312002940b746165f.jpg",
+        "53994a531a5a991de53694248a17b4a8.jpg"
+      ],
+      "known": "Broadside rear quarter, filler flap, side cut lines, two handles, front wing and both left wheel locations.",
+      "estimated": "Front and rear scales differ in 13. Recover lengths with perspective and the published wheelbase. Estimate jambs and underside of step."
+    },
+    "dashboard": {
+      "best_photos": [
+        "b025de37ae5411612f14721f4c68a577.jpg",
+        "44a3f7f9c55dc75ccc3f956d85462a53.jpg",
+        "074b5df5828fbdd13e0f44a7b5fc9b3a.jpg"
+      ],
+      "known": "Left-hand drive, wide dark screen band, slim vent strip, column, lower tilted display, rotary control and padded armrest.",
+      "estimated": "Passenger end, screen boundaries, concealed column controls and exact selector shape and travel."
+    },
+    "seat": {
+      "best_photos": [
+        "074b5df5828fbdd13e0f44a7b5fc9b3a.jpg",
+        "b025de37ae5411612f14721f4c68a577.jpg",
+        "44a3f7f9c55dc75ccc3f956d85462a53.jpg",
+        "dd15097d1a88e15dc5a7394e7be9f10b.jpg"
+      ],
+      "known": "Two bolstered front seats with rectangular quilting, separate head restraints, bright piping and outboard driver seat switches. Partial views of the back of a head restraint.",
+      "estimated": "Back shells, pivots and rail travel, rear seating configuration, dimensions and fixtures."
+    },
+    "front_light": {
+      "best_photos": [
+        "ec37f4fe0b038c636c8997ec96b0065c.jpg",
+        "f4a3a45a5b679eb499d4c2a3a25a917f.jpg",
+        "16e349fa461ae2499e41c51af8841f08.jpg",
+        "cfafe41e75c4b61312002940b746165f.jpg"
+      ],
+      "known": "Thin upper blade, tall outboard white strip, inboard stack of small optics and amber arch marker on each side.",
+      "estimated": "Glare obscures some upper divisions. Estimate exact optical count, internal depths and signalling pattern."
+    },
+    "rear_light": {
+      "best_photos": [
+        "a9f04a86151cd7aabd959d58c09d4c86.jpg",
+        "eb62d18f0c676ba3acb50d0b62f21b6b.jpg",
+        "dd15097d1a88e15dc5a7394e7be9f10b.jpg"
+      ],
+      "known": "Narrow sloping upper section, broader upright lower section, two bright red traces and an outer red return on the near side. Short strip under spoiler.",
+      "estimated": "Left face details, exact diode counts, light functions, intensity and animation."
+    },
+    "exhaust": {
+      "best_photos": [
+        "a9f04a86151cd7aabd959d58c09d4c86.jpg",
+        "eb62d18f0c676ba3acb50d0b62f21b6b.jpg"
+      ],
+      "known": "Two distinct dark rounded trapezoidal mouths at car right and a matching foreshortened outlet group at car left.",
+      "estimated": "Use a mirrored pair for four total. Far opening separation, depth, wall thickness, piping and muffler layout are uncertain."
+    }
+  }
+}

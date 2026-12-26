@@ -1,0 +1,2914 @@
+{
+  "03": {
+    "median": 2.037434248307851,
+    "rms": 3.2409269484143506,
+    "maximum": 9.322392054854856,
+    "points": {
+      "roof_right_shoulder": {
+        "projected": [
+          231.44585227702618,
+          337.6990681044467
+        ],
+        "confidence": 0.86,
+        "observed": [
+          232.0,
+          338.0
+        ],
+        "px": 0.6305867938978434
+      },
+      "roof_crown": {
+        "projected": [
+          368.2415507667891,
+          329.50109418387103
+        ],
+        "confidence": 0.97,
+        "observed": [
+          369.0,
+          328.0
+        ],
+        "px": 1.681823114423648
+      },
+      "roof_left_shoulder": {
+        "projected": [
+          505.03225748139494,
+          338.20347671162574
+        ],
+        "confidence": 0.86,
+        "observed": [
+          504.0,
+          338.0
+        ],
+        "px": 1.0521208486052545
+      },
+      "windscreen_right_top": {
+        "projected": [
+          223.02032634758453,
+          347.08209501217624
+        ],
+        "confidence": 0.89,
+        "observed": [
+          221.0,
+          349.0
+        ],
+        "px": 2.7856916722895773
+      },
+      "windscreen_left_top": {
+        "projected": [
+          513.4225544946814,
+          347.617288288876
+        ],
+        "confidence": 0.89,
+        "observed": [
+          515.0,
+          349.0
+        ],
+        "px": 2.097671565886607
+      },
+      "windscreen_right_base": {
+        "projected": [
+          182.521342727944,
+          438.5103299196767
+        ],
+        "confidence": 0.88,
+        "observed": [
+          180.0,
+          438.0
+        ],
+        "px": 2.5724707537061016
+      },
+      "windscreen_left_base": {
+        "projected": [
+          553.6251721611346,
+          439.19153279664533
+        ],
+        "confidence": 0.88,
+        "observed": [
+          556.0,
+          439.0
+        ],
+        "px": 2.382538997884558
+      },
+      "mirror_right_tip": {
+        "projected": [
+          107.00271321277279,
+          435.1225986739132
+        ],
+        "confidence": 0.97,
+        "observed": [
+          109.0,
+          435.0
+        ],
+        "px": 2.001045962809868
+      },
+      "mirror_left_tip": {
+        "projected": [
+          629.1388064348971,
+          436.0811740930825
+        ],
+        "confidence": 0.97,
+        "observed": [
+          630.0,
+          436.0
+        ],
+        "px": 0.8650107455762609
+      },
+      "grille_right_top": {
+        "projected": [
+          186.795857589239,
+          522.4886607723133
+        ],
+        "confidence": 0.93,
+        "observed": [
+          183.0,
+          523.0
+        ],
+        "px": 3.8301439455397186
+      },
+      "grille_left_top": {
+        "projected": [
+          549.1576638122,
+          523.1513807842011
+        ],
+        "confidence": 0.93,
+        "observed": [
+          553.0,
+          523.0
+        ],
+        "px": 3.8453170899033675
+      },
+      "grille_right_bottom": {
+        "projected": [
+          220.9014312928592,
+          628.9678260285671
+        ],
+        "confidence": 0.95,
+        "observed": [
+          217.0,
+          632.0
+        ],
+        "px": 4.9411785158944035
+      },
+      "grille_left_bottom": {
+        "projected": [
+          514.6686611457093,
+          629.5025914061303
+        ],
+        "confidence": 0.95,
+        "observed": [
+          519.0,
+          632.0
+        ],
+        "px": 4.999754589519664
+      },
+      "grille_bottom_mid": {
+        "projected": [
+          367.76574387182103,
+          643.9047895264332
+        ],
+        "confidence": 0.98,
+        "observed": [
+          368.0,
+          643.0
+        ],
+        "px": 0.9346229297062139
+      },
+      "front_right_blade_outer": {
+        "projected": [
+          111.75449885061272,
+          512.2301427355843
+        ],
+        "confidence": 0.92,
+        "observed": [
+          112.0,
+          514.0
+        ],
+        "px": 1.786803165084355
+      },
+      "front_right_blade_inner": {
+        "projected": [
+          181.28559599443162,
+          525.9468864421298
+        ],
+        "confidence": 0.88,
+        "observed": [
+          182.0,
+          524.0
+        ],
+        "px": 2.0738225338058345
+      },
+      "front_left_blade_outer": {
+        "projected": [
+          624.1975359288324,
+          513.1677600730711
+        ],
+        "confidence": 0.92,
+        "observed": [
+          624.0,
+          515.0
+        ],
+        "px": 1.8428574532535111
+      },
+      "front_left_blade_inner": {
+        "projected": [
+          554.6568798293323,
+          526.6296379127288
+        ],
+        "confidence": 0.88,
+        "observed": [
+          554.0,
+          525.0
+        ],
+        "px": 1.7570460542588395
+      },
+      "front_right_lamp_top_outer": {
+        "projected": [
+          109.7440778858051,
+          538.3566579931379
+        ],
+        "confidence": 0.94,
+        "observed": [
+          110.0,
+          537.0
+        ],
+        "px": 1.3805857593351256
+      },
+      "front_right_lamp_top_inner": {
+        "projected": [
+          141.84285662129295,
+          559.2270571507081
+        ],
+        "confidence": 0.87,
+        "observed": [
+          143.0,
+          557.0
+        ],
+        "px": 2.509733920439708
+      },
+      "front_right_lamp_bottom_inner": {
+        "projected": [
+          133.06372620416212,
+          660.6639693424837
+        ],
+        "confidence": 0.94,
+        "observed": [
+          132.0,
+          664.0
+        ],
+        "px": 3.501515955312745
+      },
+      "front_right_lamp_bottom_outer": {
+        "projected": [
+          107.86026196161089,
+          659.4065270394032
+        ],
+        "confidence": 0.93,
+        "observed": [
+          108.0,
+          660.0
+        ],
+        "px": 0.6097022833583756
+      },
+      "front_left_lamp_top_outer": {
+        "projected": [
+          626.1241546575611,
+          539.3003987468043
+        ],
+        "confidence": 0.94,
+        "observed": [
+          626.0,
+          537.0
+        ],
+        "px": 2.303746681667223
+      },
+      "front_left_lamp_top_inner": {
+        "projected": [
+          593.9590009721121,
+          560.0525953154254
+        ],
+        "confidence": 0.87,
+        "observed": [
+          594.0,
+          556.0
+        ],
+        "px": 4.052802698244201
+      },
+      "front_left_lamp_bottom_inner": {
+        "projected": [
+          602.3665939175327,
+          661.517077892207
+        ],
+        "confidence": 0.93,
+        "observed": [
+          602.0,
+          664.0
+        ],
+        "px": 2.50983929639712
+      },
+      "front_left_lamp_bottom_outer": {
+        "projected": [
+          627.569673170609,
+          660.3513160661249
+        ],
+        "confidence": 0.92,
+        "observed": [
+          627.0,
+          661.0
+        ],
+        "px": 0.8633182306538909
+      },
+      "front_bumper_right_shoulder": {
+        "projected": [
+          96.08577112805074,
+          665.5689609839679
+        ],
+        "confidence": 0.92,
+        "observed": [
+          97.0,
+          666.0
+        ],
+        "px": 1.010746785128455
+      },
+      "front_bumper_left_shoulder": {
+        "projected": [
+          639.3117686677165,
+          666.5562323118479
+        ],
+        "confidence": 0.92,
+        "observed": [
+          639.0,
+          666.0
+        ],
+        "px": 0.6376473060504335
+      },
+      "front_bumper_right_lip": {
+        "projected": [
+          97.08814130019204,
+          736.2639868167207
+        ],
+        "confidence": 0.9,
+        "observed": [
+          106.0,
+          739.0
+        ],
+        "px": 9.322392054854856
+      },
+      "front_bumper_left_lip": {
+        "projected": [
+          638.0482823808366,
+          737.2440786579955
+        ],
+        "confidence": 0.9,
+        "observed": [
+          629.0,
+          739.0
+        ],
+        "px": 9.217085971317841
+      },
+      "front_bumper_right_lip_step": {
+        "projected": [
+          209.02842323988523,
+          759.6379403357345
+        ],
+        "confidence": 0.96,
+        "observed": [
+          209.0,
+          759.0
+        ],
+        "px": 0.6385732162583876
+      },
+      "front_bumper_left_lip_step": {
+        "projected": [
+          526.0599440521435,
+          760.2117383895196
+        ],
+        "confidence": 0.96,
+        "observed": [
+          526.0,
+          760.0
+        ],
+        "px": 0.22006007130721472
+      },
+      "front_right_tyre_contact": {
+        "projected": [
+          160.1231453935856,
+          778.3922334112102
+        ],
+        "confidence": 0.72,
+        "observed": [
+          158.0,
+          777.0
+        ],
+        "px": 2.538909260606556
+      },
+      "front_left_tyre_contact": {
+        "projected": [
+          574.8085902361505,
+          779.1421505976728
+        ],
+        "confidence": 0.72,
+        "observed": [
+          575.0,
+          779.0
+        ],
+        "px": 0.2384208256751899
+      }
+    }
+  },
+  "07": {
+    "median": 3.507132920683442,
+    "rms": 7.973557098569151,
+    "maximum": 23.46851853177559,
+    "points": {
+      "front_right_wheel_centre": {
+        "projected": [
+          300.5661731995653,
+          694.6322563791807
+        ],
+        "confidence": 0.99,
+        "observed": [
+          304.0,
+          696.0
+        ],
+        "px": 3.696199278674712
+      },
+      "rear_right_wheel_centre": {
+        "projected": [
+          80.96557716431423,
+          610.7629858565514
+        ],
+        "confidence": 0.95,
+        "observed": [
+          81.0,
+          610.0
+        ],
+        "px": 0.7637619713720335
+      },
+      "front_right_tyre_contact": {
+        "projected": [
+          315.6621125502703,
+          777.0989798744322
+        ],
+        "confidence": 0.85,
+        "observed": [
+          317.0,
+          784.0
+        ],
+        "px": 7.029510765454178
+      },
+      "rear_right_tyre_contact": {
+        "projected": [
+          97.53225004579173,
+          667.8831502166036
+        ],
+        "confidence": 0.88,
+        "observed": [
+          98.0,
+          669.0
+        ],
+        "px": 1.2108441098401277
+      },
+      "roof_right_rear": {
+        "projected": [
+          74.60617517222673,
+          405.50058035204137
+        ],
+        "confidence": 0.85,
+        "observed": [
+          75.0,
+          408.0
+        ],
+        "px": 2.530256226466462
+      },
+      "roof_right_mid": {
+        "projected": [
+          145.24670342962665,
+          399.3767940952645
+        ],
+        "confidence": 0.85,
+        "observed": [
+          163.0,
+          393.0
+        ],
+        "px": 18.863802428169937
+      },
+      "roof_right_front": {
+        "projected": [
+          223.85254954394284,
+          397.34873127293156
+        ],
+        "confidence": 0.86,
+        "observed": [
+          226.0,
+          396.0
+        ],
+        "px": 2.535866618693435
+      },
+      "roof_left_front": {
+        "projected": [
+          429.49663954554666,
+          398.11159259759035
+        ],
+        "confidence": 0.81,
+        "observed": [
+          431.0,
+          405.0
+        ],
+        "px": 7.050549567061159
+      },
+      "windscreen_right_top": {
+        "projected": [
+          232.66110700318472,
+          406.1559012231792
+        ],
+        "confidence": 0.85,
+        "observed": [
+          230.0,
+          404.0
+        ],
+        "px": 3.424821245919921
+      },
+      "windscreen_left_top": {
+        "projected": [
+          433.31090497981154,
+          406.08379275060133
+        ],
+        "confidence": 0.87,
+        "observed": [
+          423.0,
+          408.0
+        ],
+        "px": 10.487450201328748
+      },
+      "windscreen_right_base": {
+        "projected": [
+          269.46040844001885,
+          484.6169261736922
+        ],
+        "confidence": 0.91,
+        "observed": [
+          246.0,
+          484.0
+        ],
+        "px": 23.46851853177559
+      },
+      "windscreen_left_base": {
+        "projected": [
+          517.7628007318475,
+          475.3348829944806
+        ],
+        "confidence": 0.88,
+        "observed": [
+          518.0,
+          477.0
+        ],
+        "px": 1.6819269112782353
+      },
+      "grille_right_top": {
+        "projected": [
+          454.79036926389085,
+          555.452532578572
+        ],
+        "confidence": 0.95,
+        "observed": [
+          453.0,
+          558.0
+        ],
+        "px": 3.11368148087149
+      },
+      "grille_left_top": {
+        "projected": [
+          675.6831771475416,
+          538.3146758129108
+        ],
+        "confidence": 0.91,
+        "observed": [
+          673.0,
+          536.0
+        ],
+        "px": 3.5436088559495116
+      },
+      "grille_right_bottom": {
+        "projected": [
+          488.6792687913538,
+          643.0912585917143
+        ],
+        "confidence": 0.96,
+        "observed": [
+          489.0,
+          643.0
+        ],
+        "px": 0.33346160013009474
+      },
+      "grille_left_bottom": {
+        "projected": [
+          666.2236826631613,
+          620.8833448811267
+        ],
+        "confidence": 0.87,
+        "observed": [
+          664.0,
+          615.0
+        ],
+        "px": 6.289555753526972
+      },
+      "front_right_blade_outer": {
+        "projected": [
+          347.8615448566049,
+          550.9642243621513
+        ],
+        "confidence": 0.95,
+        "observed": [
+          347.0,
+          550.0
+        ],
+        "px": 1.293053811915199
+      },
+      "front_right_blade_inner": {
+        "projected": [
+          454.21586196951887,
+          558.6947445830687
+        ],
+        "confidence": 0.9,
+        "observed": [
+          451.0,
+          560.0
+        ],
+        "px": 3.4706569854173717
+      },
+      "front_right_lamp_top_outer": {
+        "projected": [
+          366.76771415195856,
+          573.8877921467108
+        ],
+        "confidence": 0.94,
+        "observed": [
+          367.0,
+          574.0
+        ],
+        "px": 0.25796766762542345
+      },
+      "front_right_lamp_top_inner": {
+        "projected": [
+          402.7009872739143,
+          589.8911783037922
+        ],
+        "confidence": 0.88,
+        "observed": [
+          404.0,
+          593.0
+        ],
+        "px": 3.369303548412462
+      },
+      "front_right_lamp_bottom_outer": {
+        "projected": [
+          378.3996852200639,
+          679.8669135969676
+        ],
+        "confidence": 0.95,
+        "observed": [
+          381.0,
+          679.0
+        ],
+        "px": 2.7410173548085357
+      },
+      "front_right_lamp_bottom_inner": {
+        "projected": [
+          401.27394843243525,
+          678.3835580630625
+        ],
+        "confidence": 0.91,
+        "observed": [
+          404.0,
+          675.0
+        ],
+        "px": 4.345091749910208
+      },
+      "front_bumper_right_lip": {
+        "projected": [
+          355.6702403632765,
+          748.3384020976717
+        ],
+        "confidence": 0.9,
+        "observed": [
+          352.0,
+          745.0
+        ],
+        "px": 4.961410373065613
+      },
+      "front_bumper_left_lip": {
+        "projected": [
+          691.8492045934075,
+          691.6382888319558
+        ],
+        "confidence": 0.95,
+        "observed": [
+          697.0,
+          694.0
+        ],
+        "px": 5.666425060109644
+      },
+      "right_front_door_leading_at_belt": {
+        "projected": [
+          238.4109599201793,
+          519.2896886271893
+        ],
+        "confidence": 0.91,
+        "observed": [
+          237.0,
+          519.0
+        ],
+        "px": 1.4403914041243078
+      },
+      "right_front_door_leading_at_sill": {
+        "projected": [
+          230.48794943831905,
+          661.5684641101545
+        ],
+        "confidence": 0.85,
+        "observed": [
+          229.0,
+          654.0
+        ],
+        "px": 7.713341851473412
+      },
+      "right_doors_join_at_belt": {
+        "projected": [
+          151.08145359601374,
+          492.0928901968239
+        ],
+        "confidence": 0.92,
+        "observed": [
+          151.0,
+          488.0
+        ],
+        "px": 4.093700630427259
+      },
+      "right_doors_join_at_sill": {
+        "projected": [
+          148.43583517094606,
+          626.3652652899534
+        ],
+        "confidence": 0.82,
+        "observed": [
+          142.0,
+          610.0
+        ],
+        "px": 17.58527458864775
+      },
+      "right_rear_door_trailing_at_belt": {
+        "projected": [
+          89.37143118818688,
+          476.72627843027044
+        ],
+        "confidence": 0.82,
+        "observed": [
+          89.0,
+          479.0
+        ],
+        "px": 2.3038600010007912
+      },
+      "right_rear_door_trailing_near_arch": {
+        "projected": [
+          87.67169467081271,
+          539.49994718493
+        ],
+        "confidence": 0.8,
+        "observed": [
+          79.0,
+          529.0
+        ],
+        "px": 13.61789922675742
+      }
+    }
+  },
+  "13": {
+    "median": 3.670049177630582,
+    "rms": 8.433192161115349,
+    "maximum": 34.701466210173926,
+    "points": {
+      "front_left_wheel_centre": {
+        "projected": [
+          282.98618061392824,
+          679.5367167493912
+        ],
+        "confidence": 0.99,
+        "observed": [
+          283.0,
+          680.0
+        ],
+        "px": 0.46348931565470464
+      },
+      "rear_left_wheel_centre": {
+        "projected": [
+          628.7213517325356,
+          625.1563075937341
+        ],
+        "confidence": 0.98,
+        "observed": [
+          630.0,
+          625.0
+        ],
+        "px": 1.2881667034001
+      },
+      "front_left_tyre_contact": {
+        "projected": [
+          277.0362948351833,
+          748.3224569185775
+        ],
+        "confidence": 0.87,
+        "observed": [
+          279.0,
+          751.0
+        ],
+        "px": 3.320448000978397
+      },
+      "rear_left_tyre_contact": {
+        "projected": [
+          617.0565541126969,
+          678.7349902651056
+        ],
+        "confidence": 0.88,
+        "observed": [
+          618.0,
+          679.0
+        ],
+        "px": 0.9799593368390461
+      },
+      "front_left_arch_crown": {
+        "projected": [
+          290.5214897059227,
+          585.9496309258108
+        ],
+        "confidence": 0.91,
+        "observed": [
+          287.0,
+          579.0
+        ],
+        "px": 7.790908788703984
+      },
+      "rear_left_arch_crown": {
+        "projected": [
+          634.3850701708375,
+          558.0006049847386
+        ],
+        "confidence": 0.85,
+        "observed": [
+          626.0,
+          557.0
+        ],
+        "px": 8.444561096075525
+      },
+      "roof_left_front": {
+        "projected": [
+          419.45442615690763,
+          429.604592768947
+        ],
+        "confidence": 0.88,
+        "observed": [
+          418.0,
+          431.0
+        ],
+        "px": 2.015568601256761
+      },
+      "roof_left_mid": {
+        "projected": [
+          543.696271496632,
+          428.6004176611704
+        ],
+        "confidence": 0.84,
+        "observed": [
+          509.0,
+          428.0
+        ],
+        "px": 34.701466210173926
+      },
+      "roof_left_rear": {
+        "projected": [
+          661.7632144282575,
+          431.72492656359987
+        ],
+        "confidence": 0.86,
+        "observed": [
+          648.0,
+          432.0
+        ],
+        "px": 13.765962980976216
+      },
+      "spoiler_left_tip": {
+        "projected": [
+          677.6192228474451,
+          438.8154013288274
+        ],
+        "confidence": 0.94,
+        "observed": [
+          676.0,
+          438.0
+        ],
+        "px": 1.8129428994708803
+      },
+      "windscreen_right_top": {
+        "projected": [
+          288.38133669157753,
+          442.700589906416
+        ],
+        "confidence": 0.78,
+        "observed": [
+          291.0,
+          439.0
+        ],
+        "px": 4.533405251943178
+      },
+      "windscreen_left_top": {
+        "projected": [
+          409.39330296514777,
+          437.5445372370402
+        ],
+        "confidence": 0.81,
+        "observed": [
+          404.0,
+          439.0
+        ],
+        "px": 5.586241019525953
+      },
+      "windscreen_right_base": {
+        "projected": [
+          203.13751087064938,
+          500.9895267266551
+        ],
+        "confidence": 0.85,
+        "observed": [
+          206.0,
+          499.0
+        ],
+        "px": 3.485980581088386
+      },
+      "windscreen_left_base": {
+        "projected": [
+          340.0665055757608,
+          505.2168835440272
+        ],
+        "confidence": 0.88,
+        "observed": [
+          339.0,
+          504.0
+        ],
+        "px": 1.6180975566550686
+      },
+      "grille_right_top": {
+        "projected": [
+          28.648187955508263,
+          548.4585174388633
+        ],
+        "confidence": 0.85,
+        "observed": [
+          33.0,
+          548.0
+        ],
+        "px": 4.375900628707775
+      },
+      "grille_left_top": {
+        "projected": [
+          122.37871993718602,
+          560.0539048385093
+        ],
+        "confidence": 0.92,
+        "observed": [
+          121.0,
+          559.0
+        ],
+        "px": 1.7353916197295522
+      },
+      "grille_right_bottom": {
+        "projected": [
+          27.98243908257274,
+          610.7684579478595
+        ],
+        "confidence": 0.82,
+        "observed": [
+          34.0,
+          607.0
+        ],
+        "px": 7.100163005152294
+      },
+      "grille_left_bottom": {
+        "projected": [
+          102.36769944876352,
+          628.131850735205
+        ],
+        "confidence": 0.93,
+        "observed": [
+          102.0,
+          628.0
+        ],
+        "px": 0.39062450127341275
+      },
+      "front_left_blade_outer": {
+        "projected": [
+          207.28740515314792,
+          557.5928072085571
+        ],
+        "confidence": 0.92,
+        "observed": [
+          207.0,
+          557.0
+        ],
+        "px": 0.6588035432306636
+      },
+      "front_left_lamp_top_outer": {
+        "projected": [
+          184.80146415116243,
+          575.4054950538615
+        ],
+        "confidence": 0.92,
+        "observed": [
+          186.0,
+          579.0
+        ],
+        "px": 3.789057137173168
+      },
+      "front_left_lamp_bottom_outer": {
+        "projected": [
+          172.91167872761787,
+          659.6619425178405
+        ],
+        "confidence": 0.93,
+        "observed": [
+          171.0,
+          659.0
+        ],
+        "px": 2.0230381742695194
+      },
+      "front_bumper_left_lip": {
+        "projected": [
+          195.25188404481474,
+          716.2129122012466
+        ],
+        "confidence": 0.89,
+        "observed": [
+          203.0,
+          711.0
+        ],
+        "px": 9.33850922111778
+      },
+      "front_bumper_right_lip": {
+        "projected": [
+          43.14990087927089,
+          666.9852777986133
+        ],
+        "confidence": 0.82,
+        "observed": [
+          25.0,
+          676.0
+        ],
+        "px": 20.265342787516136
+      },
+      "rear_bumper_left_corner": {
+        "projected": [
+          715.1321480498093,
+          565.9532438764758
+        ],
+        "confidence": 0.9,
+        "observed": [
+          711.0,
+          573.0
+        ],
+        "px": 8.16893012394947
+      },
+      "left_front_door_leading_at_belt": {
+        "projected": [
+          360.51516403530786,
+          534.4811889419075
+        ],
+        "confidence": 0.91,
+        "observed": [
+          357.0,
+          536.0
+        ],
+        "px": 3.8292512617097856
+      },
+      "left_front_door_leading_at_sill": {
+        "projected": [
+          376.4602734576151,
+          657.4759744523515
+        ],
+        "confidence": 0.92,
+        "observed": [
+          372.0,
+          666.0
+        ],
+        "px": 9.62044961806206
+      },
+      "left_doors_join_at_roof": {
+        "projected": [
+          474.3615183681344,
+          434.87791367057133
+        ],
+        "confidence": 0.81,
+        "observed": [
+          474.0,
+          435.0
+        ],
+        "px": 0.38157646983523946
+      },
+      "left_doors_join_at_belt": {
+        "projected": [
+          500.7720036664574,
+          512.3278569229154
+        ],
+        "confidence": 0.95,
+        "observed": [
+          502.0,
+          510.0
+        ],
+        "px": 2.6318990954744717
+      },
+      "left_doors_join_mid": {
+        "projected": [
+          504.53426379618753,
+          577.2074491839454
+        ],
+        "confidence": 0.93,
+        "observed": [
+          508.0,
+          576.0
+        ],
+        "px": 3.670049177630582
+      },
+      "left_doors_join_at_sill": {
+        "projected": [
+          507.2178488700199,
+          633.669938602734
+        ],
+        "confidence": 0.91,
+        "observed": [
+          505.0,
+          636.0
+        ],
+        "px": 3.216836913068166
+      },
+      "left_rear_door_trailing_at_belt": {
+        "projected": [
+          608.9311149824225,
+          498.82599013119705
+        ],
+        "confidence": 0.9,
+        "observed": [
+          613.0,
+          497.0
+        ],
+        "px": 4.459827939001183
+      },
+      "left_rear_door_trailing_near_arch": {
+        "projected": [
+          605.3849931920573,
+          557.2682324905808
+        ],
+        "confidence": 0.89,
+        "observed": [
+          611.0,
+          555.0
+        ],
+        "px": 6.0558385120946605
+      },
+      "left_rear_door_trailing_at_sill": {
+        "projected": [
+          584.0861038354561,
+          627.6293119946016
+        ],
+        "confidence": 0.84,
+        "observed": [
+          585.0,
+          629.0
+        ],
+        "px": 1.6474197424187382
+      },
+      "left_quarter_glass_rear_top": {
+        "projected": [
+          670.4114020495281,
+          441.516084478117
+        ],
+        "confidence": 0.82,
+        "observed": [
+          668.0,
+          440.0
+        ],
+        "px": 2.848398144441114
+      },
+      "left_quarter_glass_rear_base": {
+        "projected": [
+          697.3424663794941,
+          493.7808631928745
+        ],
+        "confidence": 0.92,
+        "observed": [
+          701.0,
+          493.0
+        ],
+        "px": 3.7399598274736956
+      }
+    }
+  },
+  "15": {
+    "median": 4.3103918693275425,
+    "rms": 33.159530772697885,
+    "maximum": 121.93930481093076,
+    "points": {
+      "rear_right_wheel_centre": {
+        "projected": [
+          592.6540320765017,
+          731.5781411862263
+        ],
+        "confidence": 0.99,
+        "observed": [
+          594.0,
+          731.0
+        ],
+        "px": 1.4648811836792066
+      },
+      "rear_right_tyre_contact": {
+        "projected": [
+          567.4170520422688,
+          838.6519699481069
+        ],
+        "confidence": 0.91,
+        "observed": [
+          571.0,
+          847.0
+        ],
+        "px": 9.084443946391074
+      },
+      "roof_right_rear": {
+        "projected": [
+          397.35485600013516,
+          313.0625240685134
+        ],
+        "confidence": 0.91,
+        "observed": [
+          391.0,
+          311.0
+        ],
+        "px": 6.681182553683965
+      },
+      "roof_right_mid": {
+        "projected": [
+          644.5608228550107,
+          313.744160379349
+        ],
+        "confidence": 0.86,
+        "observed": [
+          531.0,
+          307.0
+        ],
+        "px": 113.76090799008898
+      },
+      "spoiler_left_tip": {
+        "projected": [
+          98.60587172037862,
+          344.89431731709124
+        ],
+        "confidence": 0.97,
+        "observed": [
+          104.0,
+          334.0
+        ],
+        "px": 12.156593671850892
+      },
+      "spoiler_right_tip": {
+        "projected": [
+          353.6080588173148,
+          330.6374270584551
+        ],
+        "confidence": 0.91,
+        "observed": [
+          354.0,
+          343.0
+        ],
+        "px": 12.368784403719822
+      },
+      "rear_glass_left_top": {
+        "projected": [
+          121.99516375721817,
+          356.03703735865923
+        ],
+        "confidence": 0.89,
+        "observed": [
+          123.0,
+          353.0
+        ],
+        "px": 3.198951670891539
+      },
+      "rear_glass_right_top": {
+        "projected": [
+          351.77909840906386,
+          346.29924657766054
+        ],
+        "confidence": 0.83,
+        "observed": [
+          350.0,
+          349.0
+        ],
+        "px": 3.2340779516597733
+      },
+      "rear_glass_left_base": {
+        "projected": [
+          64.77576938965575,
+          457.132884885871
+        ],
+        "confidence": 0.97,
+        "observed": [
+          66.0,
+          453.0
+        ],
+        "px": 4.3103918693275425
+      },
+      "rear_glass_right_base": {
+        "projected": [
+          318.79680039019826,
+          475.41385776846107
+        ],
+        "confidence": 0.97,
+        "observed": [
+          318.0,
+          477.0
+        ],
+        "px": 1.7750318421063291
+      },
+      "rear_right_lamp_top_inner": {
+        "projected": [
+          355.798809707405,
+          345.4780980571828
+        ],
+        "confidence": 0.97,
+        "observed": [
+          355.0,
+          345.0
+        ],
+        "px": 0.9309536513309477
+      },
+      "rear_right_lamp_top_outer": {
+        "projected": [
+          367.50073851663353,
+          345.4003083666867
+        ],
+        "confidence": 0.98,
+        "observed": [
+          367.0,
+          345.0
+        ],
+        "px": 0.641081781428654
+      },
+      "rear_right_lamp_knee": {
+        "projected": [
+          327.3690434810097,
+          478.8221740780665
+        ],
+        "confidence": 0.96,
+        "observed": [
+          328.0,
+          478.0
+        ],
+        "px": 1.0363765452290092
+      },
+      "rear_right_lamp_bottom_inner": {
+        "projected": [
+          320.39871979015675,
+          637.1148142876355
+        ],
+        "confidence": 0.95,
+        "observed": [
+          319.0,
+          638.0
+        ],
+        "px": 1.6552857145370592
+      },
+      "rear_right_lamp_bottom_outer": {
+        "projected": [
+          384.7861673818936,
+          625.2445603712202
+        ],
+        "confidence": 0.95,
+        "observed": [
+          387.0,
+          621.0
+        ],
+        "px": 4.787206660039349
+      },
+      "rear_left_lamp_knee": {
+        "projected": [
+          55.04085618406344,
+          458.5483009866865
+        ],
+        "confidence": 0.89,
+        "observed": [
+          57.0,
+          459.0
+        ],
+        "px": 2.0105413425619556
+      },
+      "rear_left_lamp_bottom_outer": {
+        "projected": [
+          51.737092972028734,
+          560.4293672018484
+        ],
+        "confidence": 0.91,
+        "observed": [
+          56.0,
+          573.0
+        ],
+        "px": 13.273778108552616
+      },
+      "rear_bumper_left_shoulder": {
+        "projected": [
+          71.46391395124095,
+          603.357880315714
+        ],
+        "confidence": 0.94,
+        "observed": [
+          44.0,
+          614.0
+        ],
+        "px": 29.453714212231944
+      },
+      "rear_bumper_right_shoulder": {
+        "projected": [
+          416.7006774760743,
+          686.0634086382273
+        ],
+        "confidence": 0.85,
+        "observed": [
+          526.0,
+          632.0
+        ],
+        "px": 121.93930481093076
+      },
+      "rear_bumper_left_lip": {
+        "projected": [
+          49.371790353595486,
+          695.9896096487334
+        ],
+        "confidence": 0.88,
+        "observed": [
+          53.0,
+          684.0
+        ],
+        "px": 12.526557578491586
+      },
+      "rear_bumper_right_lip": {
+        "projected": [
+          351.2906064505611,
+          803.2019486354804
+        ],
+        "confidence": 0.95,
+        "observed": [
+          350.0,
+          813.0
+        ],
+        "px": 9.882685644701715
+      },
+      "right_rear_door_trailing_at_roof": {
+        "projected": [
+          625.010570591787,
+          319.95768878325
+        ],
+        "confidence": 0.92,
+        "observed": [
+          619.0,
+          318.0
+        ],
+        "px": 6.321353036408992
+      },
+      "right_rear_door_trailing_at_belt": {
+        "projected": [
+          628.6537564146424,
+          457.30244423480656
+        ],
+        "confidence": 0.91,
+        "observed": [
+          626.0,
+          456.0
+        ],
+        "px": 2.956143449333385
+      },
+      "right_rear_door_trailing_near_arch": {
+        "projected": [
+          662.6309591216791,
+          572.2668863312821
+        ],
+        "confidence": 0.9,
+        "observed": [
+          664.0,
+          573.0
+        ],
+        "px": 1.552974107245422
+      },
+      "right_rear_door_trailing_at_sill": {
+        "projected": [
+          676.5985769092316,
+          697.0279979690935
+        ],
+        "confidence": 0.86,
+        "observed": [
+          672.0,
+          697.0
+        ],
+        "px": 4.598662139839315
+      },
+      "right_exhaust_inboard_opening_centre": {
+        "projected": [
+          262.7403846790041,
+          794.8971818056868
+        ],
+        "confidence": 0.93,
+        "observed": [
+          263.0,
+          794.0
+        ],
+        "px": 0.9339889224992531
+      },
+      "right_exhaust_outboard_opening_centre": {
+        "projected": [
+          301.7511938232493,
+          802.0905555326833
+        ],
+        "confidence": 0.94,
+        "observed": [
+          302.0,
+          801.0
+        ],
+        "px": 1.1185776161963352
+      }
+    }
+  },
+  "17": {
+    "median": 4.771146880357286,
+    "rms": 7.07364903117729,
+    "maximum": 23.240681621671484,
+    "points": {
+      "front_left_wheel_centre": {
+        "projected": [
+          429.8929232285398,
+          692.5352600389651
+        ],
+        "confidence": 0.99,
+        "observed": [
+          431.0,
+          694.0
+        ],
+        "px": 1.8360506886682428
+      },
+      "rear_left_wheel_centre": {
+        "projected": [
+          653.748396309391,
+          603.6639933326688
+        ],
+        "confidence": 0.94,
+        "observed": [
+          652.0,
+          593.0
+        ],
+        "px": 10.806370503267845
+      },
+      "front_left_tyre_contact": {
+        "projected": [
+          417.6809436172516,
+          773.1514813363743
+        ],
+        "confidence": 0.85,
+        "observed": [
+          425.0,
+          781.0
+        ],
+        "px": 10.731627628050198
+      },
+      "rear_left_tyre_contact": {
+        "projected": [
+          639.0382391837888,
+          660.4151852696959
+        ],
+        "confidence": 0.87,
+        "observed": [
+          641.0,
+          667.0
+        ],
+        "px": 6.8708289552608415
+      },
+      "roof_left_rear": {
+        "projected": [
+          656.5098172374369,
+          400.1272046152894
+        ],
+        "confidence": 0.82,
+        "observed": [
+          655.0,
+          405.0
+        ],
+        "px": 5.101341289476598
+      },
+      "roof_left_mid": {
+        "projected": [
+          583.1394814281283,
+          397.16649059014895
+        ],
+        "confidence": 0.86,
+        "observed": [
+          560.0,
+          395.0
+        ],
+        "px": 23.240681621671484
+      },
+      "roof_left_front": {
+        "projected": [
+          502.08263962598346,
+          398.6804509919725
+        ],
+        "confidence": 0.85,
+        "observed": [
+          496.0,
+          397.0
+        ],
+        "px": 6.310500800729341
+      },
+      "roof_right_front": {
+        "projected": [
+          302.6907246075217,
+          404.166776102084
+        ],
+        "confidence": 0.86,
+        "observed": [
+          311.0,
+          405.0
+        ],
+        "px": 8.350947228434851
+      },
+      "windscreen_right_top": {
+        "projected": [
+          298.9998935638711,
+          412.1719165391539
+        ],
+        "confidence": 0.87,
+        "observed": [
+          293.0,
+          413.0
+        ],
+        "px": 6.056768527516053
+      },
+      "windscreen_left_top": {
+        "projected": [
+          493.4811564982847,
+          407.63741806984797
+        ],
+        "confidence": 0.87,
+        "observed": [
+          495.0,
+          410.0
+        ],
+        "px": 2.8086792197372286
+      },
+      "windscreen_right_base": {
+        "projected": [
+          217.1453580756798,
+          482.80832898628125
+        ],
+        "confidence": 0.88,
+        "observed": [
+          218.0,
+          480.0
+        ],
+        "px": 2.9354939131248785
+      },
+      "windscreen_left_base": {
+        "projected": [
+          456.92523076314023,
+          486.3718954715264
+        ],
+        "confidence": 0.92,
+        "observed": [
+          453.0,
+          489.0
+        ],
+        "px": 4.723808839960184
+      },
+      "grille_right_top": {
+        "projected": [
+          62.29470949913542,
+          549.661094821081
+        ],
+        "confidence": 0.92,
+        "observed": [
+          65.0,
+          547.0
+        ],
+        "px": 3.7947361358666267
+      },
+      "grille_left_top": {
+        "projected": [
+          273.30415955980277,
+          561.6657591351195
+        ],
+        "confidence": 0.95,
+        "observed": [
+          271.0,
+          561.0
+        ],
+        "px": 2.3984133303135176
+      },
+      "grille_right_bottom": {
+        "projected": [
+          73.33667178835884,
+          629.5404952157176
+        ],
+        "confidence": 0.92,
+        "observed": [
+          76.0,
+          629.0
+        ],
+        "px": 2.7176188550157754
+      },
+      "grille_left_bottom": {
+        "projected": [
+          243.03892874694805,
+          647.3145958854236
+        ],
+        "confidence": 0.96,
+        "observed": [
+          240.0,
+          647.0
+        ],
+        "px": 3.055169144278706
+      },
+      "front_left_blade_outer": {
+        "projected": [
+          377.47734920588226,
+          554.4373702001182
+        ],
+        "confidence": 0.95,
+        "observed": [
+          376.0,
+          554.0
+        ],
+        "px": 1.5407314393080789
+      },
+      "front_left_blade_inner": {
+        "projected": [
+          273.81053494160983,
+          564.8311109694126
+        ],
+        "confidence": 0.93,
+        "observed": [
+          274.0,
+          564.0
+        ],
+        "px": 0.8524332535916224
+      },
+      "front_left_lamp_top_outer": {
+        "projected": [
+          359.1459991991384,
+          577.3114288213976
+        ],
+        "confidence": 0.95,
+        "observed": [
+          359.0,
+          579.0
+        ],
+        "px": 1.6948712019960994
+      },
+      "front_left_lamp_top_inner": {
+        "projected": [
+          324.76099198879007,
+          593.713920376259
+        ],
+        "confidence": 0.9,
+        "observed": [
+          324.0,
+          596.0
+        ],
+        "px": 2.4094125535255273
+      },
+      "front_left_lamp_bottom_outer": {
+        "projected": [
+          350.4140418124539,
+          680.3922611242933
+        ],
+        "confidence": 0.94,
+        "observed": [
+          351.0,
+          680.0
+        ],
+        "px": 0.7051352970772271
+      },
+      "front_left_lamp_bottom_inner": {
+        "projected": [
+          328.36734822365395,
+          679.4658546231644
+        ],
+        "confidence": 0.92,
+        "observed": [
+          327.0,
+          675.0
+        ],
+        "px": 4.670492338069804
+      },
+      "front_bumper_right_lip": {
+        "projected": [
+          52.048550132426215,
+          698.3946197949598
+        ],
+        "confidence": 0.95,
+        "observed": [
+          47.0,
+          699.0
+        ],
+        "px": 5.084716671779782
+      },
+      "front_bumper_left_lip": {
+        "projected": [
+          374.6521516760552,
+          746.2077791267232
+        ],
+        "confidence": 0.88,
+        "observed": [
+          377.0,
+          742.0
+        ],
+        "px": 4.818484920754387
+      },
+      "left_front_door_leading_at_belt": {
+        "projected": [
+          487.95117160414736,
+          519.5423425271682
+        ],
+        "confidence": 0.86,
+        "observed": [
+          486.0,
+          524.0
+        ],
+        "px": 4.865981994821193
+      },
+      "left_front_door_leading_at_sill": {
+        "projected": [
+          500.01447000839073,
+          658.3361425070333
+        ],
+        "confidence": 0.84,
+        "observed": [
+          499.0,
+          653.0
+        ],
+        "px": 5.4317185359048
+      },
+      "left_doors_join_at_belt": {
+        "projected": [
+          577.3780872208131,
+          489.3983123133279
+        ],
+        "confidence": 0.93,
+        "observed": [
+          578.0,
+          491.0
+        ],
+        "px": 1.7181906036738297
+      },
+      "left_doors_join_at_sill": {
+        "projected": [
+          583.6907831977709,
+          621.2864429522081
+        ],
+        "confidence": 0.84,
+        "observed": [
+          585.0,
+          611.0
+        ],
+        "px": 10.369424152009115
+      },
+      "left_rear_door_trailing_at_belt": {
+        "projected": [
+          641.2715696978828,
+          471.6971453990492
+        ],
+        "confidence": 0.82,
+        "observed": [
+          646.0,
+          473.0
+        ],
+        "px": 4.904638950340675
+      },
+      "left_rear_door_trailing_near_arch": {
+        "projected": [
+          644.2287037105916,
+          533.6978538553399
+        ],
+        "confidence": 0.79,
+        "observed": [
+          649.0,
+          522.0
+        ],
+        "px": 12.633489347848919
+      }
+    }
+  },
+  "18": {
+    "median": 1.946001317336965,
+    "rms": 5.852368611759416,
+    "maximum": 17.339994775977292,
+    "points": {
+      "rear_left_wheel_centre": {
+        "projected": [
+          368.60293044339465,
+          728.1915889724402
+        ],
+        "confidence": 0.99,
+        "observed": [
+          369.0,
+          726.0
+        ],
+        "px": 2.227268833550215
+      },
+      "rear_left_tyre_contact": {
+        "projected": [
+          370.70488215757626,
+          835.6360163479122
+        ],
+        "confidence": 0.98,
+        "observed": [
+          371.0,
+          836.0
+        ],
+        "px": 0.46859218933310237
+      },
+      "rear_left_arch_crown": {
+        "projected": [
+          368.1055246158658,
+          589.555158291089
+        ],
+        "confidence": 0.94,
+        "observed": [
+          370.0,
+          590.0
+        ],
+        "px": 1.946001317336965
+      },
+      "rear_left_arch_front_base": {
+        "projected": [
+          236.90018725754618,
+          724.3995452036245
+        ],
+        "confidence": 0.95,
+        "observed": [
+          237.0,
+          724.0
+        ],
+        "px": 0.4118239348258954
+      },
+      "rear_left_arch_rear_base": {
+        "projected": [
+          504.04111572376837,
+          728.8461880095666
+        ],
+        "confidence": 0.95,
+        "observed": [
+          504.0,
+          729.0
+        ],
+        "px": 0.1592125345005096
+      },
+      "roof_left_mid": {
+        "projected": [
+          190.04223836439485,
+          330.28600340244157
+        ],
+        "confidence": 0.84,
+        "observed": [
+          189.0,
+          330.0
+        ],
+        "px": 1.0807676690318782
+      },
+      "roof_left_rear": {
+        "projected": [
+          545.7030936340977,
+          326.96117541183406
+        ],
+        "confidence": 0.91,
+        "observed": [
+          540.0,
+          330.0
+        ],
+        "px": 6.462177023026222
+      },
+      "spoiler_left_tip": {
+        "projected": [
+          597.9590482355743,
+          340.81942085681845
+        ],
+        "confidence": 0.97,
+        "observed": [
+          614.0,
+          337.0
+        ],
+        "px": 16.489393839378444
+      },
+      "left_quarter_glass_front_top": {
+        "projected": [
+          298.69691004381286,
+          345.6415477952031
+        ],
+        "confidence": 0.95,
+        "observed": [
+          298.0,
+          347.0
+        ],
+        "px": 1.5267861677015482
+      },
+      "left_quarter_glass_rear_top": {
+        "projected": [
+          554.5772830105052,
+          346.5810638810053
+        ],
+        "confidence": 0.94,
+        "observed": [
+          555.0,
+          347.0
+        ],
+        "px": 0.5951446252852097
+      },
+      "left_quarter_glass_front_base": {
+        "projected": [
+          387.1237001661428,
+          462.4598657839283
+        ],
+        "confidence": 0.97,
+        "observed": [
+          387.0,
+          463.0
+        ],
+        "px": 0.5541179499665514
+      },
+      "left_quarter_glass_rear_base": {
+        "projected": [
+          617.0395606403429,
+          458.56327013201195
+        ],
+        "confidence": 0.97,
+        "observed": [
+          615.0,
+          460.0
+        ],
+        "px": 2.4947946446961873
+      },
+      "left_rear_door_trailing_at_roof": {
+        "projected": [
+          246.5453795523347,
+          335.0578668824686
+        ],
+        "confidence": 0.94,
+        "observed": [
+          242.0,
+          338.0
+        ],
+        "px": 5.414482667444554
+      },
+      "left_rear_door_trailing_at_belt": {
+        "projected": [
+          304.48099917478527,
+          465.9180595534136
+        ],
+        "confidence": 0.96,
+        "observed": [
+          301.0,
+          466.0
+        ],
+        "px": 3.481963453519076
+      },
+      "left_rear_door_trailing_at_crease": {
+        "projected": [
+          303.95671596158536,
+          503.2848924304874
+        ],
+        "confidence": 0.96,
+        "observed": [
+          304.0,
+          503.0
+        ],
+        "px": 0.2881617686829601
+      },
+      "left_rear_door_trailing_near_arch": {
+        "projected": [
+          273.51417287900006,
+          584.0522901395365
+        ],
+        "confidence": 0.93,
+        "observed": [
+          273.0,
+          590.0
+        ],
+        "px": 5.969893326832092
+      },
+      "left_rear_door_trailing_at_sill": {
+        "projected": [
+          229.867670080916,
+          722.1719233450467
+        ],
+        "confidence": 0.88,
+        "observed": [
+          227.0,
+          720.0
+        ],
+        "px": 3.5973299417400866
+      },
+      "fuel_flap_top_front": {
+        "projected": [
+          511.07589778847375,
+          534.080903189669
+        ],
+        "confidence": 0.83,
+        "observed": [
+          511.0,
+          534.0
+        ],
+        "px": 0.11093151217678111
+      },
+      "fuel_flap_bottom_rear": {
+        "projected": [
+          571.1749039182371,
+          580.127022947381
+        ],
+        "confidence": 0.85,
+        "observed": [
+          571.0,
+          580.0
+        ],
+        "px": 0.21616246153305585
+      },
+      "rear_left_lamp_knee": {
+        "projected": [
+          650.4886799097947,
+          457.55908664037554
+        ],
+        "confidence": 0.84,
+        "observed": [
+          655.0,
+          462.0
+        ],
+        "px": 6.330380748737107
+      },
+      "rear_left_lamp_bottom_outer": {
+        "projected": [
+          645.8835723100351,
+          576.7754858971219
+        ],
+        "confidence": 0.94,
+        "observed": [
+          663.0,
+          574.0
+        ],
+        "px": 17.339994775977292
+      },
+      "rear_bumper_left_corner": {
+        "projected": [
+          682.6651537506916,
+          620.1541030400859
+        ],
+        "confidence": 0.95,
+        "observed": [
+          683.0,
+          619.0
+        ],
+        "px": 1.201697065741407
+      },
+      "rear_bumper_left_lip": {
+        "projected": [
+          665.4940724545788,
+          722.6848837439256
+        ],
+        "confidence": 0.96,
+        "observed": [
+          665.0,
+          718.0
+        ],
+        "px": 4.710864388248961
+      }
+    }
+  },
+  "19": {
+    "median": 3.839839733727646,
+    "rms": 14.99566363774384,
+    "maximum": 76.23637252153482,
+    "points": {
+      "rear_right_wheel_centre": {
+        "projected": [
+          397.70394755636903,
+          677.2097173161214
+        ],
+        "confidence": 0.99,
+        "observed": [
+          397.0,
+          679.0
+        ],
+        "px": 1.9237084629208616
+      },
+      "front_right_wheel_centre": {
+        "projected": [
+          682.3917790238811,
+          601.9792622369555
+        ],
+        "confidence": 0.98,
+        "observed": [
+          683.0,
+          600.0
+        ],
+        "px": 2.070606616049772
+      },
+      "rear_right_tyre_contact": {
+        "projected": [
+          383.74640351074663,
+          751.0630355508716
+        ],
+        "confidence": 0.92,
+        "observed": [
+          384.0,
+          759.0
+        ],
+        "px": 7.941014786920448
+      },
+      "front_right_tyre_contact": {
+        "projected": [
+          672.0132952052137,
+          655.9231796092613
+        ],
+        "confidence": 0.89,
+        "observed": [
+          671.0,
+          656.0
+        ],
+        "px": 1.0162030040018135
+      },
+      "roof_right_rear": {
+        "projected": [
+          257.85526100675264,
+          398.7682424433093
+        ],
+        "confidence": 0.89,
+        "observed": [
+          253.0,
+          394.0
+        ],
+        "px": 6.805122735253859
+      },
+      "roof_right_mid": {
+        "projected": [
+          438.35017457864507,
+          399.48730998679366
+        ],
+        "confidence": 0.87,
+        "observed": [
+          406.0,
+          393.0
+        ],
+        "px": 32.99422655758983
+      },
+      "roof_right_front": {
+        "projected": [
+          558.472146598462,
+          404.3578795110261
+        ],
+        "confidence": 0.84,
+        "observed": [
+          548.0,
+          403.0
+        ],
+        "px": 10.559814920070528
+      },
+      "spoiler_left_tip": {
+        "projected": [
+          60.20444018355835,
+          414.9443719053153
+        ],
+        "confidence": 0.95,
+        "observed": [
+          65.0,
+          410.0
+        ],
+        "px": 6.887975572774699
+      },
+      "spoiler_right_tip": {
+        "projected": [
+          226.34316006644497,
+          410.21619369436485
+        ],
+        "confidence": 0.88,
+        "observed": [
+          229.0,
+          415.0
+        ],
+        "px": 5.47207467075947
+      },
+      "rear_glass_left_top": {
+        "projected": [
+          77.11634303121002,
+          422.9603342354944
+        ],
+        "confidence": 0.86,
+        "observed": [
+          79.0,
+          422.0
+        ],
+        "px": 2.1143333275369827
+      },
+      "rear_glass_right_top": {
+        "projected": [
+          226.8067166800312,
+          420.2225267395198
+        ],
+        "confidence": 0.84,
+        "observed": [
+          226.0,
+          421.0
+        ],
+        "px": 1.1203822885971746
+      },
+      "rear_glass_left_base": {
+        "projected": [
+          34.51108124028036,
+          493.4815220089654
+        ],
+        "confidence": 0.94,
+        "observed": [
+          36.0,
+          493.0
+        ],
+        "px": 1.564845844856012
+      },
+      "rear_glass_right_base": {
+        "projected": [
+          201.6864968281636,
+          505.1271353988185
+        ],
+        "confidence": 0.97,
+        "observed": [
+          201.0,
+          506.0
+        ],
+        "px": 1.1104821056975334
+      },
+      "rear_right_lamp_top_inner": {
+        "projected": [
+          227.25890737994735,
+          420.02205878348013
+        ],
+        "confidence": 0.96,
+        "observed": [
+          228.0,
+          421.0
+        ],
+        "px": 1.2270237546457137
+      },
+      "rear_right_lamp_top_outer": {
+        "projected": [
+          234.72148035411573,
+          420.1201524562772
+        ],
+        "confidence": 0.96,
+        "observed": [
+          235.0,
+          421.0
+        ],
+        "px": 0.9228785907900083
+      },
+      "rear_right_lamp_knee": {
+        "projected": [
+          206.6265547382254,
+          507.29496211727445
+        ],
+        "confidence": 0.95,
+        "observed": [
+          205.0,
+          506.0
+        ],
+        "px": 2.079088069712154
+      },
+      "rear_right_lamp_bottom_inner": {
+        "projected": [
+          201.37640186357152,
+          611.6276319147303
+        ],
+        "confidence": 0.94,
+        "observed": [
+          205.0,
+          605.0
+        ],
+        "px": 7.553540113845908
+      },
+      "rear_right_lamp_bottom_outer": {
+        "projected": [
+          244.2099903033104,
+          603.197379333321
+        ],
+        "confidence": 0.92,
+        "observed": [
+          245.0,
+          599.0
+        ],
+        "px": 4.271078152955517
+      },
+      "rear_left_lamp_knee": {
+        "projected": [
+          27.5035544261753,
+          494.4785816941626
+        ],
+        "confidence": 0.91,
+        "observed": [
+          30.0,
+          493.0
+        ],
+        "px": 2.901455553576798
+      },
+      "rear_left_lamp_bottom_outer": {
+        "projected": [
+          25.539458756546082,
+          567.2224989642455
+        ],
+        "confidence": 0.88,
+        "observed": [
+          29.0,
+          572.0
+        ],
+        "px": 5.899140771695594
+      },
+      "rear_bumper_left_shoulder": {
+        "projected": [
+          40.54054585578598,
+          598.1959626172229
+        ],
+        "confidence": 0.94,
+        "observed": [
+          21.0,
+          605.0
+        ],
+        "px": 20.691250736683433
+      },
+      "rear_bumper_right_shoulder": {
+        "projected": [
+          266.79724067192274,
+          643.4909977800488
+        ],
+        "confidence": 0.84,
+        "observed": [
+          341.0,
+          626.0
+        ],
+        "px": 76.23637252153482
+      },
+      "rear_bumper_left_lip": {
+        "projected": [
+          22.717137397321324,
+          664.2381761566478
+        ],
+        "confidence": 0.91,
+        "observed": [
+          28.0,
+          655.0
+        ],
+        "px": 10.642017476965389
+      },
+      "rear_bumper_right_lip": {
+        "projected": [
+          222.95200321172973,
+          722.1667949055795
+        ],
+        "confidence": 0.96,
+        "observed": [
+          222.0,
+          725.0
+        ],
+        "px": 2.9888729016460025
+      },
+      "right_front_door_leading_at_belt": {
+        "projected": [
+          650.7671315217278,
+          497.21624570969664
+        ],
+        "confidence": 0.9,
+        "observed": [
+          648.0,
+          493.0
+        ],
+        "px": 5.043187954367266
+      },
+      "right_front_door_leading_at_sill": {
+        "projected": [
+          643.4124000184329,
+          606.674581118454
+        ],
+        "confidence": 0.84,
+        "observed": [
+          646.0,
+          613.0
+        ],
+        "px": 6.834222537467262
+      },
+      "right_doors_join_at_belt": {
+        "projected": [
+          547.2943143234061,
+          493.87310965431783
+        ],
+        "confidence": 0.91,
+        "observed": [
+          551.0,
+          499.0
+        ],
+        "px": 6.325907915102974
+      },
+      "right_doors_join_mid": {
+        "projected": [
+          553.8385017224609,
+          564.1815149257645
+        ],
+        "confidence": 0.93,
+        "observed": [
+          558.0,
+          564.0
+        ],
+        "px": 4.165455027033172
+      },
+      "right_doors_join_at_sill": {
+        "projected": [
+          547.881205864246,
+          626.7293595923973
+        ],
+        "confidence": 0.92,
+        "observed": [
+          549.0,
+          630.0
+        ],
+        "px": 3.456702040101427
+      },
+      "right_rear_door_trailing_at_roof": {
+        "projected": [
+          422.0134337048125,
+          403.80803504511397
+        ],
+        "confidence": 0.89,
+        "observed": [
+          419.0,
+          402.0
+        ],
+        "px": 3.5142244404221206
+      },
+      "right_rear_door_trailing_at_belt": {
+        "projected": [
+          420.9970556114991,
+          494.64779566829895
+        ],
+        "confidence": 0.9,
+        "observed": [
+          420.0,
+          495.0
+        ],
+        "px": 1.0574345292692167
+      },
+      "right_rear_door_trailing_near_arch": {
+        "projected": [
+          445.49343917739924,
+          570.9014542353734
+        ],
+        "confidence": 0.92,
+        "observed": [
+          449.0,
+          568.0
+        ],
+        "px": 4.551308106749629
+      },
+      "right_rear_door_trailing_at_sill": {
+        "projected": [
+          459.5767529817198,
+          655.1573435377152
+        ],
+        "confidence": 0.91,
+        "observed": [
+          459.0,
+          656.0
+        ],
+        "px": 1.0211336422589485
+      },
+      "right_quarter_glass_front_top": {
+        "projected": [
+          398.4670187956335,
+          411.35881144374406
+        ],
+        "confidence": 0.96,
+        "observed": [
+          396.0,
+          408.0
+        ],
+        "px": 4.167468782442782
+      },
+      "right_quarter_glass_front_base": {
+        "projected": [
+          375.4914310727286,
+          496.1369255762067
+        ],
+        "confidence": 0.97,
+        "observed": [
+          375.0,
+          495.0
+        ],
+        "px": 1.2385896273891839
+      },
+      "right_quarter_glass_rear_base": {
+        "projected": [
+          245.03751903068112,
+          506.66522202753214
+        ],
+        "confidence": 0.97,
+        "observed": [
+          243.0,
+          505.0
+        ],
+        "px": 2.6314346279864136
+      }
+    }
+  },
+  "23": {
+    "median": 4.437900020459343,
+    "rms": 7.193991635308915,
+    "maximum": 18.166597099750778,
+    "points": {
+      "front_right_wheel_centre": {
+        "projected": [
+          195.11579442863268,
+          702.6611486056817
+        ],
+        "confidence": 0.99,
+        "observed": [
+          200.0,
+          701.0
+        ],
+        "px": 5.158961014926714
+      },
+      "front_right_tyre_contact": {
+        "projected": [
+          216.86644268087517,
+          812.507800902194
+        ],
+        "confidence": 0.89,
+        "observed": [
+          221.0,
+          821.0
+        ],
+        "px": 9.444773243824686
+      },
+      "front_right_arch_crown": {
+        "projected": [
+          169.29187160738527,
+          548.430760689432
+        ],
+        "confidence": 0.93,
+        "observed": [
+          152.0,
+          554.0
+        ],
+        "px": 18.166597099750778
+      },
+      "roof_right_front": {
+        "projected": [
+          63.87213832470121,
+          280.6761497140667
+        ],
+        "confidence": 0.89,
+        "observed": [
+          72.0,
+          273.0
+        ],
+        "px": 11.179687376915199
+      },
+      "roof_left_front": {
+        "projected": [
+          336.10293946474326,
+          285.39223936049376
+        ],
+        "confidence": 0.89,
+        "observed": [
+          333.0,
+          287.0
+        ],
+        "px": 3.4947285439368088
+      },
+      "windscreen_right_top": {
+        "projected": [
+          77.19953331421061,
+          293.29159541843626
+        ],
+        "confidence": 0.88,
+        "observed": [
+          81.0,
+          291.0
+        ],
+        "px": 4.437900020459343
+      },
+      "windscreen_left_top": {
+        "projected": [
+          341.99395319160595,
+          296.0367904540601
+        ],
+        "confidence": 0.9,
+        "observed": [
+          338.0,
+          294.0
+        ],
+        "px": 4.483322144402494
+      },
+      "windscreen_right_base": {
+        "projected": [
+          138.77089279780415,
+          405.9390600557866
+        ],
+        "confidence": 0.93,
+        "observed": [
+          146.0,
+          403.0
+        ],
+        "px": 7.803721224669701
+      },
+      "windscreen_left_base": {
+        "projected": [
+          457.41750554864353,
+          388.4759729880855
+        ],
+        "confidence": 0.92,
+        "observed": [
+          453.0,
+          392.0
+        ],
+        "px": 5.650939891115399
+      },
+      "grille_right_top": {
+        "projected": [
+          423.4426485897784,
+          512.9243286820886
+        ],
+        "confidence": 0.96,
+        "observed": [
+          431.0,
+          521.0
+        ],
+        "px": 11.060290573602291
+      },
+      "grille_left_top": {
+        "projected": [
+          683.5771398844417,
+          476.4304679891834
+        ],
+        "confidence": 0.93,
+        "observed": [
+          682.0,
+          473.0
+        ],
+        "px": 3.775643102824858
+      },
+      "grille_right_bottom": {
+        "projected": [
+          468.68478627402123,
+          632.2146585791729
+        ],
+        "confidence": 0.98,
+        "observed": [
+          471.0,
+          634.0
+        ],
+        "px": 2.923637902661911
+      },
+      "grille_left_bottom": {
+        "projected": [
+          674.9482041115543,
+          584.6184313353621
+        ],
+        "confidence": 0.95,
+        "observed": [
+          673.0,
+          580.0
+        ],
+        "px": 5.012525038314661
+      },
+      "front_right_blade_outer": {
+        "projected": [
+          269.94168310379615,
+          507.77949747956234
+        ],
+        "confidence": 0.98,
+        "observed": [
+          269.0,
+          506.0
+        ],
+        "px": 2.013300362028444
+      },
+      "front_right_blade_inner": {
+        "projected": [
+          423.5761728811403,
+          517.8741383361952
+        ],
+        "confidence": 0.93,
+        "observed": [
+          425.0,
+          520.0
+        ],
+        "px": 2.558626873546695
+      },
+      "front_right_lamp_top_outer": {
+        "projected": [
+          300.0630739204671,
+          541.4064149662454
+        ],
+        "confidence": 0.94,
+        "observed": [
+          300.0,
+          541.0
+        ],
+        "px": 0.41128025023253234
+      },
+      "front_right_lamp_top_inner": {
+        "projected": [
+          350.85741188202974,
+          562.6095784329174
+        ],
+        "confidence": 0.94,
+        "observed": [
+          349.0,
+          563.0
+        ],
+        "px": 1.8980010272780423
+      },
+      "front_right_lamp_bottom_outer": {
+        "projected": [
+          319.33133564556596,
+          691.1832528613387
+        ],
+        "confidence": 0.97,
+        "observed": [
+          316.0,
+          691.0
+        ],
+        "px": 3.336372100741639
+      },
+      "front_right_lamp_bottom_inner": {
+        "projected": [
+          350.53110060071435,
+          686.8831953381364
+        ],
+        "confidence": 0.95,
+        "observed": [
+          348.0,
+          686.0
+        ],
+        "px": 2.6807656100902193
+      },
+      "front_bumper_right_lip": {
+        "projected": [
+          286.3885273388845,
+          786.5121344473177
+        ],
+        "confidence": 0.91,
+        "observed": [
+          278.0,
+          779.0
+        ],
+        "px": 11.260530843161463
+      },
+      "front_bumper_left_lip": {
+        "projected": [
+          687.267557496631,
+          665.3701161230272
+        ],
+        "confidence": 0.96,
+        "observed": [
+          694.0,
+          675.0
+        ],
+        "px": 11.749912576064181
+      },
+      "right_front_door_leading_at_belt": {
+        "projected": [
+          95.75453075293302,
+          455.4663551443467
+        ],
+        "confidence": 0.93,
+        "observed": [
+          94.0,
+          454.0
+        ],
+        "px": 2.2866078746343477
+      },
+      "right_front_door_leading_at_sill": {
+        "projected": [
+          87.16455879756114,
+          652.5190294900988
+        ],
+        "confidence": 0.89,
+        "observed": [
+          86.0,
+          652.0
+        ],
+        "px": 1.274985805634418
+      }
+    }
+  }
+}

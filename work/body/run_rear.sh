@@ -1,0 +1,7 @@
+#!/bin/bash
+# Relaunches Codex for part 3 (rear). Run from anywhere in Git Bash.
+cd /c/Users/C4/Desktop/cadd || exit 1
+W=work/body
+args=(-i "$(ls a9f04a86*.jpg)" -i "$(ls eb62d18f*.jpg)" -i "$(ls dd15097d*.jpg)" -i $W/compare/round46/side_15.png -i $W/compare/round46/side_19.png)
+echo "Read work/body/prompt.md, then follow work/body/review-7.md. To save usage: do not read report.md or build_body.py whole, search them for the rear parts and the latest round and read only those; combine small commands into one step; keep printed output short; open only the images you need. Do not skip any check to save usage. Attached in order: photo 15, photo 19, photo 18, then the current comparisons for 15 and 19 (photo left, model right). This round covers only the rear; leave every other part as it is. The current version is backed up in work/body/v7; do not change v2 to v7. Put new renders in compare/round47 onwards and refresh compare/side_XX.png. If report.md shows that a stopped run already did part of this review, continue from the saved files. Memory is tight (about 2 GB free) and the job may be stopped at any time: one Blender at a time, one view per run, and save build_body.py and body.blend in a working state at each step, noting it in report.md." | codex exec -m gpt-6.3-astra --effort high -s workspace-write --skip-git-repo-check -C "C:/Users/C4/Desktop/cadd" -o $W/codex-summary-10.md "${args[@]}" - > $W/codex-log-10.txt 2>&1
+echo "exit $?"; grep -n "^ERROR" $W/codex-log-10.txt | tail -2; cat $W/codex-summary-10.md

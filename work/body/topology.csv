@@ -1,0 +1,916 @@
+﻿object,quads,triangles,ngons
+Front door.L,464,0,0
+Rear door.L,464,0,0
+Handle cup.L,240,0,0
+Door pull.L,192,0,0
+Pull highlight.L,80,0,0
+Pull undercut.L,64,0,0
+Latch split.L,128,0,0
+Handle cup.L.001,240,0,0
+Door pull.L.001,192,0,0
+Pull highlight.L.001,80,0,0
+Pull undercut.L.001,64,0,0
+Latch split.L.001,128,0,0
+Front wing.L,2492,0,0
+Wheelhouse • Front wing.L,84,0,0
+Rolled arch • Front wing.L,96,0,0
+Marker gasket.L,200,0,0
+Amber side marker.L,200,0,0
+Arch surround.L,1388,0,0
+Rear quarter.L,376,0,0
+Wheelhouse • Rear quarter.L,84,0,0
+Rolled arch • Rear quarter.L,96,0,0
+Rear splash shield.L,240,0,0
+Sill.L,240,0,0
+Running step.L,240,0,0
+Step edge.L,24,0,0
+Forward door moulding.L,236,0,0
+Forward sill glint.L,112,0,0
+Aft door moulding.L,236,0,0
+Aft sill glint.L,112,0,0
+Front door.R,464,0,0
+Rear door.R,464,0,0
+Handle cup.R,240,0,0
+Door pull.R,192,0,0
+Pull highlight.R,80,0,0
+Pull undercut.R,64,0,0
+Latch split.R,128,0,0
+Handle cup.R.001,240,0,0
+Door pull.R.001,192,0,0
+Pull highlight.R.001,80,0,0
+Pull undercut.R.001,64,0,0
+Latch split.R.001,128,0,0
+Front wing.R,2492,0,0
+Wheelhouse • Front wing.R,84,0,0
+Rolled arch • Front wing.R,96,0,0
+Marker gasket.R,200,0,0
+Amber side marker.R,200,0,0
+Arch surround.R,1388,0,0
+Rear quarter.R,376,0,0
+Wheelhouse • Rear quarter.R,84,0,0
+Rolled arch • Rear quarter.R,96,0,0
+Rear splash shield.R,240,0,0
+Sill.R,240,0,0
+Running step.R,240,0,0
+Step edge.R,24,0,0
+Forward door moulding.R,236,0,0
+Forward sill glint.R,112,0,0
+Aft door moulding.R,236,0,0
+Aft sill glint.R,112,0,0
+Front subframe,240,0,0
+Rear subframe,240,0,0
+Undertray,240,0,0
+Floor,240,0,0
+Shut line 0.L,60,0,0
+Jamb liner 0.L,10,0,0
+Shut line 1.L,60,0,0
+Jamb liner 1.L,10,0,0
+Shut line 2.L,60,0,0
+Jamb liner 2.L,10,0,0
+Filler door seam,384,0,0
+Shut line 0.R,60,0,0
+Jamb liner 0.R,10,0,0
+Shut line 1.R,60,0,0
+Jamb liner 1.R,10,0,0
+Shut line 2.R,60,0,0
+Jamb liner 2.R,10,0,0
+Bonnet,1318,0,0
+Bonnet reveal,398,0,0
+Wing crown.L,709,0,0
+Wing crown.R,709,0,0
+Cowl,164,0,0
+Windscreen,270,0,0
+Windscreen • channel,464,0,0
+Rear glass,270,0,0
+Rear glass • channel,464,0,0
+Wiper.L,32,0,0
+A post.L,152,0,0
+Front glass.L,270,0,0
+Front glass.L • channel,464,0,0
+B pillar.L,152,0,0
+Rear door glass.L,270,0,0
+Rear door glass.L • channel,464,0,0
+Divider.L,152,0,0
+Vent glass.L,270,0,0
+Vent glass.L • channel,464,0,0
+C pillar.L,152,0,0
+Quarter glass.L,270,0,0
+Quarter glass.L • channel,464,0,0
+D pillar.L,152,0,0
+A pillar.L,134,0,0
+Belt shoulder.L,204,0,0
+Belt rail.L,120,0,0
+Wiper.R,32,0,0
+A post.R,152,0,0
+Front glass.R,270,0,0
+Front glass.R • channel,464,0,0
+B pillar.R,152,0,0
+Rear door glass.R,270,0,0
+Rear door glass.R • channel,464,0,0
+Divider.R,152,0,0
+Vent glass.R,270,0,0
+Vent glass.R • channel,464,0,0
+C pillar.R,152,0,0
+Quarter glass.R,270,0,0
+Quarter glass.R • channel,464,0,0
+D pillar.R,152,0,0
+A pillar.R,134,0,0
+Belt shoulder.R,204,0,0
+Belt rail.R,120,0,0
+Roof,582,0,0
+Roof cant.L,168,0,0
+Drip rail.L,120,0,0
+Roof rail.L,304,0,0
+Roof cant.R,168,0,0
+Drip rail.R,120,0,0
+Roof rail.R,304,0,0
+Spoiler,540,0,0
+Spoiler end.L,90,0,0
+Spoiler end.R,90,0,0
+Spoiler undercut,320,0,0
+High stop inset,240,0,0
+High stop,24,0,0
+Mirror mount.L,84,0,0
+Mirror stalk.L,48,0,0
+Mirror housing.L,520,0,0
+Mirror glass.L,160,0,0
+Mirror break.L,72,0,0
+Mirror repeater.L,18,0,0
+Mirror mount.R,84,0,0
+Mirror stalk.R,48,0,0
+Mirror housing.R,520,0,0
+Mirror glass.R,160,0,0
+Mirror break.R,72,0,0
+Mirror repeater.R,18,0,0
+Front bumper,698,0,0
+Front splitter,632,0,0
+Lip highlight,100,0,0
+Grille cavity,348,0,0
+Grille frame,624,0,0
+Grille inlay,416,0,0
+Grille • interlocking vanes,10440,0,0
+Front mask.L,322,0,0
+Lamp bezel.L,336,0,0
+Front light housing.L,12,0,0
+Louvre frame.L,147,0,0
+Louvre cavity.L,24,0,0
+Recess vane 00.L,30,0,0
+Recess vane 01.L,30,0,0
+Recess vane 02.L,30,0,0
+Recess vane 03.L,30,0,0
+Recess vane 04.L,30,0,0
+Recess vane 05.L,30,0,0
+Recess vane 06.L,30,0,0
+Recess vane 07.L,30,0,0
+Recess vane 08.L,30,0,0
+Recess vane 09.L,30,0,0
+Recess vane 10.L,30,0,0
+Recess vane 11.L,30,0,0
+Inner cheek.L,6,0,0
+Cheek crown.L,1,0,0
+Blade soffit.L,1,0,0
+Cheek return.L,2,0,0
+Cheek seat.L,1,0,0
+Corner return.L,6,0,0
+Wing abutment.L,6,0,0
+Wing shut face.L,6,0,0
+Angled brow.L,75,0,0
+Brow closure.L,2,0,0
+Blade header.L,105,0,0
+Bonnet corner gap.L,21,0,0
+Upper blade.L,192,0,0
+Blade crown.L,192,0,0
+Blade undercut.L,128,0,0
+Blade back.L,192,0,0
+Blade cap.L,2,0,0
+Corner landing.L,5,0,0
+Lamp sill.L,10,0,0
+Lamp foot.L,15,0,0
+Sill end.L,1,0,0
+Ledge chamfer.L,10,0,0
+Landing edge.L,15,0,0
+Ledge diagonal.L,1,0,0
+Sill tie.L,1,0,0
+Pocket tie.L,1,0,0
+Pocket return.L,1,0,0
+Sill return.L,1,0,0
+Headlamp clear cover.L,6,0,0
+Bezel arris.L,72,0,0
+Inner bezel line.L,48,0,0
+Louvre reveal.L,42,0,0
+Guide bed.L,15,0,0
+Daylight guide.L,35,0,0
+Guide inlay.L,15,0,0
+Guide outer rail.L,15,0,0
+Guide lens.L,15,0,0
+Guide flute 00.L,9,0,0
+Guide flute 01.L,9,0,0
+Guide flute 02.L,9,0,0
+Guide flute 03.L,9,0,0
+Guide flute 04.L,9,0,0
+Guide flute 05.L,9,0,0
+Guide flute 06.L,9,0,0
+Guide flute 07.L,9,0,0
+Guide flute 08.L,9,0,0
+Guide flute 09.L,9,0,0
+Guide flute 10.L,9,0,0
+Guide flute 11.L,9,0,0
+Guide flute 12.L,9,0,0
+Guide flute 13.L,9,0,0
+Guide flute 14.L,9,0,0
+Guide flute 15.L,9,0,0
+Guide flute 16.L,9,0,0
+Guide flute 17.L,9,0,0
+Guide flute 18.L,9,0,0
+Guide flute 19.L,9,0,0
+Guide flute 20.L,9,0,0
+Guide flute 21.L,9,0,0
+Guide flute 22.L,9,0,0
+Guide flute 23.L,9,0,0
+Guide flute 24.L,9,0,0
+Guide flute 25.L,9,0,0
+Guide flute 26.L,9,0,0
+Guide flute 27.L,9,0,0
+Guide flute 28.L,9,0,0
+Guide flute 29.L,9,0,0
+Guide flute 30.L,9,0,0
+Guide flute 31.L,9,0,0
+Guide flute 32.L,9,0,0
+Guide flute 33.L,9,0,0
+Guide flute 34.L,9,0,0
+Guide flute 35.L,9,0,0
+Guide flute 36.L,9,0,0
+Guide flute 37.L,9,0,0
+Guide flute 38.L,9,0,0
+Guide flute 39.L,9,0,0
+Guide flute 40.L,9,0,0
+Guide flute 41.L,9,0,0
+Guide flute 42.L,9,0,0
+Guide flute 43.L,9,0,0
+Guide flute 44.L,9,0,0
+Optic well 00.L,32,0,0
+Projector 00.L,49,0,0
+Optic partition 00.L,3,0,0
+Optic well 01.L,32,0,0
+Projector 01.L,49,0,0
+Optic partition 01.L,3,0,0
+Optic well 02.L,32,0,0
+Projector 02.L,49,0,0
+Optic partition 02.L,3,0,0
+Optic well 03.L,32,0,0
+Projector 03.L,49,0,0
+Optic partition 03.L,3,0,0
+Optic well 04.L,32,0,0
+Projector 04.L,49,0,0
+Optic partition 04.L,3,0,0
+Optic well 05.L,32,0,0
+Projector 05.L,49,0,0
+Optic partition 05.L,3,0,0
+Optic well 06.L,32,0,0
+Projector 06.L,49,0,0
+Optic well 07.L,32,0,0
+Projector 07.L,49,0,0
+Optic well 08.L,32,0,0
+Projector 08.L,49,0,0
+Blade glazing.L,96,0,0
+Blade ribbon.L,96,0,0
+Blade pinstripe.L,96,0,0
+Brow arris.L,96,0,0
+Wing to apron seam.L,896,0,0
+Corner heel.L,138,0,0
+Lower cheek.L,192,0,0
+Outer pocket inset.L,68,0,0
+Corner pocket.L,94,0,0
+Corner bezel.L,144,0,0
+Duct slat.L,24,0,0
+Duct slat.L.001,24,0,0
+Duct slat.L.002,24,0,0
+Duct slat.L.003,24,0,0
+Duct slat.L.004,24,0,0
+Duct vane.L,83,0,0
+Vane shoulder.L,54,0,0
+Vane bevel.L,9,0,0
+Fascia sensor.L,240,0,0
+Sensor centre.L,240,0,0
+Fascia sensor.L.001,240,0,0
+Sensor centre.L.001,240,0,0
+Intake perimeter.L,84,0,0
+Frame arris.L,112,0,0
+Front mask.R,322,0,0
+Lamp bezel.R,336,0,0
+Front light housing.R,12,0,0
+Louvre frame.R,147,0,0
+Louvre cavity.R,24,0,0
+Recess vane 00.R,30,0,0
+Recess vane 01.R,30,0,0
+Recess vane 02.R,30,0,0
+Recess vane 03.R,30,0,0
+Recess vane 04.R,30,0,0
+Recess vane 05.R,30,0,0
+Recess vane 06.R,30,0,0
+Recess vane 07.R,30,0,0
+Recess vane 08.R,30,0,0
+Recess vane 09.R,30,0,0
+Recess vane 10.R,30,0,0
+Recess vane 11.R,30,0,0
+Inner cheek.R,6,0,0
+Cheek crown.R,1,0,0
+Blade soffit.R,1,0,0
+Cheek return.R,2,0,0
+Cheek seat.R,1,0,0
+Corner return.R,6,0,0
+Wing abutment.R,6,0,0
+Wing shut face.R,6,0,0
+Angled brow.R,75,0,0
+Brow closure.R,2,0,0
+Blade header.R,105,0,0
+Bonnet corner gap.R,21,0,0
+Upper blade.R,192,0,0
+Blade crown.R,192,0,0
+Blade undercut.R,128,0,0
+Blade back.R,192,0,0
+Blade cap.R,2,0,0
+Corner landing.R,5,0,0
+Lamp sill.R,10,0,0
+Lamp foot.R,15,0,0
+Sill end.R,1,0,0
+Ledge chamfer.R,10,0,0
+Landing edge.R,15,0,0
+Ledge diagonal.R,1,0,0
+Sill tie.R,1,0,0
+Pocket tie.R,1,0,0
+Pocket return.R,1,0,0
+Sill return.R,1,0,0
+Headlamp clear cover.R,6,0,0
+Bezel arris.R,72,0,0
+Inner bezel line.R,48,0,0
+Louvre reveal.R,42,0,0
+Guide bed.R,15,0,0
+Daylight guide.R,35,0,0
+Guide inlay.R,15,0,0
+Guide outer rail.R,15,0,0
+Guide lens.R,15,0,0
+Guide flute 00.R,9,0,0
+Guide flute 01.R,9,0,0
+Guide flute 02.R,9,0,0
+Guide flute 03.R,9,0,0
+Guide flute 04.R,9,0,0
+Guide flute 05.R,9,0,0
+Guide flute 06.R,9,0,0
+Guide flute 07.R,9,0,0
+Guide flute 08.R,9,0,0
+Guide flute 09.R,9,0,0
+Guide flute 10.R,9,0,0
+Guide flute 11.R,9,0,0
+Guide flute 12.R,9,0,0
+Guide flute 13.R,9,0,0
+Guide flute 14.R,9,0,0
+Guide flute 15.R,9,0,0
+Guide flute 16.R,9,0,0
+Guide flute 17.R,9,0,0
+Guide flute 18.R,9,0,0
+Guide flute 19.R,9,0,0
+Guide flute 20.R,9,0,0
+Guide flute 21.R,9,0,0
+Guide flute 22.R,9,0,0
+Guide flute 23.R,9,0,0
+Guide flute 24.R,9,0,0
+Guide flute 25.R,9,0,0
+Guide flute 26.R,9,0,0
+Guide flute 27.R,9,0,0
+Guide flute 28.R,9,0,0
+Guide flute 29.R,9,0,0
+Guide flute 30.R,9,0,0
+Guide flute 31.R,9,0,0
+Guide flute 32.R,9,0,0
+Guide flute 33.R,9,0,0
+Guide flute 34.R,9,0,0
+Guide flute 35.R,9,0,0
+Guide flute 36.R,9,0,0
+Guide flute 37.R,9,0,0
+Guide flute 38.R,9,0,0
+Guide flute 39.R,9,0,0
+Guide flute 40.R,9,0,0
+Guide flute 41.R,9,0,0
+Guide flute 42.R,9,0,0
+Guide flute 43.R,9,0,0
+Guide flute 44.R,9,0,0
+Optic well 00.R,32,0,0
+Projector 00.R,49,0,0
+Optic partition 00.R,3,0,0
+Optic well 01.R,32,0,0
+Projector 01.R,49,0,0
+Optic partition 01.R,3,0,0
+Optic well 02.R,32,0,0
+Projector 02.R,49,0,0
+Optic partition 02.R,3,0,0
+Optic well 03.R,32,0,0
+Projector 03.R,49,0,0
+Optic partition 03.R,3,0,0
+Optic well 04.R,32,0,0
+Projector 04.R,49,0,0
+Optic partition 04.R,3,0,0
+Optic well 05.R,32,0,0
+Projector 05.R,49,0,0
+Optic partition 05.R,3,0,0
+Optic well 06.R,32,0,0
+Projector 06.R,49,0,0
+Optic well 07.R,32,0,0
+Projector 07.R,49,0,0
+Optic well 08.R,32,0,0
+Projector 08.R,49,0,0
+Blade glazing.R,96,0,0
+Blade ribbon.R,96,0,0
+Blade pinstripe.R,96,0,0
+Brow arris.R,96,0,0
+Wing to apron seam.R,896,0,0
+Corner heel.R,138,0,0
+Lower cheek.R,192,0,0
+Outer pocket inset.R,68,0,0
+Corner pocket.R,94,0,0
+Corner bezel.R,144,0,0
+Duct slat.R,24,0,0
+Duct slat.R.001,24,0,0
+Duct slat.R.002,24,0,0
+Duct slat.R.003,24,0,0
+Duct slat.R.004,24,0,0
+Duct vane.R,83,0,0
+Vane shoulder.R,54,0,0
+Vane bevel.R,9,0,0
+Fascia sensor.R,240,0,0
+Sensor centre.R,240,0,0
+Fascia sensor.R.001,240,0,0
+Sensor centre.R.001,240,0,0
+Intake perimeter.R,84,0,0
+Frame arris.R,112,0,0
+Lower intake,236,0,0
+Lower grille,7236,0,0
+Front blank,110,0,0
+Bridge under grille,292,0,0
+Liftgate,614,0,0
+Plate backing,240,0,0
+Rear bumper,1076,0,0
+Bumper waist,320,0,0
+Rear diffuser,404,0,0
+Diffuser blade,278,0,0
+Loading tread,304,0,0
+Load sill rib,80,0,0
+Load sill rib.001,80,0,0
+Load sill rib.002,80,0,0
+Load sill rib.003,80,0,0
+Load sill rib.004,80,0,0
+Load sill rib.005,80,0,0
+Rear light housing.L,384,0,0
+Garnet bezel.L,144,0,0
+Stop guide.L,144,0,0
+Stop filament.L,134,0,0
+Garnet bezel.L.001,124,0,0
+Stop guide.L.001,124,0,0
+Stop filament.L.001,114,0,0
+Garnet bezel.L.002,84,0,0
+Stop guide.L.002,84,0,0
+Stop filament.L.002,84,0,0
+Side marker pip.L,74,0,0
+Lower divider.L,84,0,0
+Lamp heel.L,44,0,0
+Outer bevel.L,184,0,0
+Tail crystal.L,114,0,0
+Upper refractor.L,114,0,0
+Crystal facet.L,6,0,0
+Crystal facet.L.001,6,0,0
+Crystal facet.L.002,6,0,0
+Crystal facet.L.003,6,0,0
+Crystal facet.L.004,6,0,0
+Crystal facet.L.005,6,0,0
+Crystal facet.L.006,6,0,0
+Crystal facet.L.007,6,0,0
+Crystal facet.L.008,6,0,0
+Crystal facet.L.009,6,0,0
+Crystal facet.L.010,6,0,0
+Crystal facet.L.011,6,0,0
+Crystal facet.L.012,6,0,0
+Crystal facet.L.013,6,0,0
+Crystal facet.L.014,6,0,0
+Crystal facet.L.015,6,0,0
+Crystal facet.L.016,6,0,0
+Crystal facet.L.017,6,0,0
+Crystal facet.L.018,6,0,0
+Crystal facet.L.019,6,0,0
+Crystal facet.L.020,6,0,0
+Crystal facet.L.021,6,0,0
+Crystal facet.L.022,6,0,0
+Crystal facet.L.023,6,0,0
+Crystal facet.L.024,6,0,0
+Crystal facet.L.025,6,0,0
+Crystal facet.L.026,6,0,0
+Crystal facet.L.027,6,0,0
+Upper ruby edge.L,104,0,0
+Upper ruby edge.L.001,104,0,0
+Tail smoked cover.L,176,0,0
+Tail clear cover.L,80,0,0
+Tail cover return.L,48,0,0
+Tail cover return.L.001,48,0,0
+Tail heel.L,134,0,0
+Tail return.L,152,0,0
+Bumper side.L,152,0,0
+Valance corner.L,92,0,0
+Spoiler bracket.L,74,0,0
+Reflector surround.L,48,0,0
+Reflector.L,36,0,0
+Parking insert.L,240,0,0
+Parking insert.L.001,240,0,0
+Parking insert.L.002,240,0,0
+Diffuser return.L,72,0,0
+Exhaust recess.L,54,0,0
+Tailpipe 0.L,112,0,0
+Exhaust throat.L,64,0,0
+Tailpipe 1.L,112,0,0
+Exhaust throat.L.001,64,0,0
+Diffuser fin.L,27,0,0
+Fin cheek.L,25,0,0
+Fin cheek.L.001,25,0,0
+Diffuser fin.L.001,27,0,0
+Fin cheek.L.002,25,0,0
+Fin cheek.L.003,25,0,0
+Diffuser fin.L.002,27,0,0
+Fin cheek.L.004,25,0,0
+Fin cheek.L.005,25,0,0
+Rear light housing.R,384,0,0
+Garnet bezel.R,144,0,0
+Stop guide.R,144,0,0
+Stop filament.R,134,0,0
+Garnet bezel.R.001,124,0,0
+Stop guide.R.001,124,0,0
+Stop filament.R.001,114,0,0
+Garnet bezel.R.002,84,0,0
+Stop guide.R.002,84,0,0
+Stop filament.R.002,84,0,0
+Side marker pip.R,74,0,0
+Lower divider.R,84,0,0
+Lamp heel.R,44,0,0
+Outer bevel.R,184,0,0
+Tail crystal.R,114,0,0
+Upper refractor.R,114,0,0
+Crystal facet.R,6,0,0
+Crystal facet.R.001,6,0,0
+Crystal facet.R.002,6,0,0
+Crystal facet.R.003,6,0,0
+Crystal facet.R.004,6,0,0
+Crystal facet.R.005,6,0,0
+Crystal facet.R.006,6,0,0
+Crystal facet.R.007,6,0,0
+Crystal facet.R.008,6,0,0
+Crystal facet.R.009,6,0,0
+Crystal facet.R.010,6,0,0
+Crystal facet.R.011,6,0,0
+Crystal facet.R.012,6,0,0
+Crystal facet.R.013,6,0,0
+Crystal facet.R.014,6,0,0
+Crystal facet.R.015,6,0,0
+Crystal facet.R.016,6,0,0
+Crystal facet.R.017,6,0,0
+Crystal facet.R.018,6,0,0
+Crystal facet.R.019,6,0,0
+Crystal facet.R.020,6,0,0
+Crystal facet.R.021,6,0,0
+Crystal facet.R.022,6,0,0
+Crystal facet.R.023,6,0,0
+Crystal facet.R.024,6,0,0
+Crystal facet.R.025,6,0,0
+Crystal facet.R.026,6,0,0
+Crystal facet.R.027,6,0,0
+Upper ruby edge.R,104,0,0
+Upper ruby edge.R.001,104,0,0
+Tail smoked cover.R,176,0,0
+Tail clear cover.R,80,0,0
+Tail cover return.R,48,0,0
+Tail cover return.R.001,48,0,0
+Tail heel.R,134,0,0
+Tail return.R,152,0,0
+Bumper side.R,152,0,0
+Valance corner.R,92,0,0
+Spoiler bracket.R,74,0,0
+Reflector surround.R,48,0,0
+Reflector.R,36,0,0
+Parking insert.R,240,0,0
+Parking insert.R.001,240,0,0
+Parking insert.R.002,240,0,0
+Diffuser return.R,72,0,0
+Exhaust recess.R,54,0,0
+Tailpipe 0.R,112,0,0
+Exhaust throat.R,64,0,0
+Tailpipe 1.R,112,0,0
+Exhaust throat.R.001,64,0,0
+Diffuser fin.R,27,0,0
+Fin cheek.R,25,0,0
+Fin cheek.R.001,25,0,0
+Diffuser fin.R.001,27,0,0
+Fin cheek.R.002,25,0,0
+Fin cheek.R.003,25,0,0
+Diffuser fin.R.002,27,0,0
+Fin cheek.R.004,25,0,0
+Fin cheek.R.005,25,0,0
+Rim • barrel / Front.L,3456,0,0
+Rim • flange / Front.L,2160,0,0
+Rim • deep ledge / Front.L,1008,0,0
+Rim • throat / Front.L,864,0,0
+Rim • drop centre / Front.L,768,0,0
+Blade A 1 / Front.L,154,0,0
+Blade A 2 / Front.L,154,0,0
+Blade A 3 / Front.L,154,0,0
+Blade A 4 / Front.L,154,0,0
+Blade A 5 / Front.L,154,0,0
+Blade A 6 / Front.L,154,0,0
+Blade B 1 / Front.L,154,0,0
+Blade B 2 / Front.L,154,0,0
+Blade B 3 / Front.L,154,0,0
+Blade B 4 / Front.L,154,0,0
+Blade B 5 / Front.L,154,0,0
+Blade B 6 / Front.L,154,0,0
+Hub • socket 1 / Front.L,224,0,0
+Lug • hex 1 / Front.L,30,0,0
+Hub • socket 2 / Front.L,224,0,0
+Lug • hex 2 / Front.L,30,0,0
+Hub • socket 3 / Front.L,224,0,0
+Lug • hex 3 / Front.L,30,0,0
+Hub • socket 4 / Front.L,224,0,0
+Lug • hex 4 / Front.L,30,0,0
+Hub • socket 5 / Front.L,224,0,0
+Lug • hex 5 / Front.L,30,0,0
+Hub • socket 6 / Front.L,224,0,0
+Lug • hex 6 / Front.L,30,0,0
+Hub • backing / Front.L,576,0,0
+Cap • seat / Front.L,576,0,0
+Cap • chamfer / Front.L,576,0,0
+Cap • plain dome / Front.L,324,0,0
+Rotor • friction 0 / Front.L,768,0,0
+Rotor • friction 1 / Front.L,768,0,0
+Rotor • bell / Front.L,864,0,0
+Rotor • outer land / Front.L,384,0,0
+Rotor • sweep 00 / Front.L,320,0,0
+Rotor • sweep 01 / Front.L,320,0,0
+Rotor • sweep 02 / Front.L,320,0,0
+Rotor • sweep 03 / Front.L,320,0,0
+Rotor • sweep 04 / Front.L,320,0,0
+Rotor • sweep 05 / Front.L,320,0,0
+Rotor • sweep 06 / Front.L,320,0,0
+Rotor • cooling vanes / Front.L,176,0,0
+Caliper • carrier / Front.L,224,0,0
+Caliper • pad / Front.L,224,0,0
+Caliper • arch / Front.L,224,0,0
+Caliper • bridge / Front.L,224,0,0
+Caliper • cylinder 1 / Front.L,224,0,0
+Caliper • piston rim 1 / Front.L,224,0,0
+Caliper • cylinder 2 / Front.L,224,0,0
+Caliper • piston rim 2 / Front.L,224,0,0
+Caliper • cylinder 3 / Front.L,224,0,0
+Caliper • piston rim 3 / Front.L,224,0,0
+Caliper • end -1 / Front.L,224,0,0
+Caliper • end 1 / Front.L,224,0,0
+Caliper • pad joint -1 / Front.L,224,0,0
+Caliper • pad joint 1 / Front.L,224,0,0
+Caliper • bridge joint / Front.L,224,0,0
+Caliper • outer rib / Front.L,224,0,0
+Tyre • casing / Front.L,39104,0,0
+Tyre • relief 0 / Front.L,864,0,0
+Tyre • relief 1 / Front.L,864,0,0
+Tyre • relief 2 / Front.L,864,0,0
+Tyre • relief 3 / Front.L,864,0,0
+Tyre • relief 4 / Front.L,864,0,0
+Tyre • relief 5 / Front.L,864,0,0
+Tyre • relief 6 / Front.L,864,0,0
+Tyre • relief 7 / Front.L,864,0,0
+Tyre • relief 8 / Front.L,864,0,0
+Tyre • size relief / Front.L,870,0,0
+Brake • dust shield / Front.L,768,0,0
+Arch • back / Front.L,240,0,0
+Arch • return -1 / Front.L,12,0,0
+Arch • return 1 / Front.L,12,0,0
+Rim • barrel / Rear.L,3456,0,0
+Rim • flange / Rear.L,2160,0,0
+Rim • deep ledge / Rear.L,1008,0,0
+Rim • throat / Rear.L,864,0,0
+Rim • drop centre / Rear.L,768,0,0
+Blade A 1 / Rear.L,154,0,0
+Blade A 2 / Rear.L,154,0,0
+Blade A 3 / Rear.L,154,0,0
+Blade A 4 / Rear.L,154,0,0
+Blade A 5 / Rear.L,154,0,0
+Blade A 6 / Rear.L,154,0,0
+Blade B 1 / Rear.L,154,0,0
+Blade B 2 / Rear.L,154,0,0
+Blade B 3 / Rear.L,154,0,0
+Blade B 4 / Rear.L,154,0,0
+Blade B 5 / Rear.L,154,0,0
+Blade B 6 / Rear.L,154,0,0
+Hub • socket 1 / Rear.L,224,0,0
+Lug • hex 1 / Rear.L,30,0,0
+Hub • socket 2 / Rear.L,224,0,0
+Lug • hex 2 / Rear.L,30,0,0
+Hub • socket 3 / Rear.L,224,0,0
+Lug • hex 3 / Rear.L,30,0,0
+Hub • socket 4 / Rear.L,224,0,0
+Lug • hex 4 / Rear.L,30,0,0
+Hub • socket 5 / Rear.L,224,0,0
+Lug • hex 5 / Rear.L,30,0,0
+Hub • socket 6 / Rear.L,224,0,0
+Lug • hex 6 / Rear.L,30,0,0
+Hub • backing / Rear.L,576,0,0
+Cap • seat / Rear.L,576,0,0
+Cap • chamfer / Rear.L,576,0,0
+Cap • plain dome / Rear.L,324,0,0
+Rotor • friction 0 / Rear.L,768,0,0
+Rotor • friction 1 / Rear.L,768,0,0
+Rotor • bell / Rear.L,864,0,0
+Rotor • outer land / Rear.L,384,0,0
+Rotor • sweep 00 / Rear.L,320,0,0
+Rotor • sweep 01 / Rear.L,320,0,0
+Rotor • sweep 02 / Rear.L,320,0,0
+Rotor • sweep 03 / Rear.L,320,0,0
+Rotor • sweep 04 / Rear.L,320,0,0
+Rotor • sweep 05 / Rear.L,320,0,0
+Rotor • sweep 06 / Rear.L,320,0,0
+Rotor • cooling vanes / Rear.L,176,0,0
+Caliper • carrier / Rear.L,224,0,0
+Caliper • pad / Rear.L,224,0,0
+Caliper • arch / Rear.L,224,0,0
+Caliper • bridge / Rear.L,224,0,0
+Caliper • cylinder 1 / Rear.L,224,0,0
+Caliper • piston rim 1 / Rear.L,224,0,0
+Caliper • cylinder 2 / Rear.L,224,0,0
+Caliper • piston rim 2 / Rear.L,224,0,0
+Caliper • cylinder 3 / Rear.L,224,0,0
+Caliper • piston rim 3 / Rear.L,224,0,0
+Caliper • end -1 / Rear.L,224,0,0
+Caliper • end 1 / Rear.L,224,0,0
+Caliper • pad joint -1 / Rear.L,224,0,0
+Caliper • pad joint 1 / Rear.L,224,0,0
+Caliper • bridge joint / Rear.L,224,0,0
+Caliper • outer rib / Rear.L,224,0,0
+Tyre • casing / Rear.L,39104,0,0
+Tyre • relief 0 / Rear.L,864,0,0
+Tyre • relief 1 / Rear.L,864,0,0
+Tyre • relief 2 / Rear.L,864,0,0
+Tyre • relief 3 / Rear.L,864,0,0
+Tyre • relief 4 / Rear.L,864,0,0
+Tyre • relief 5 / Rear.L,864,0,0
+Tyre • relief 6 / Rear.L,864,0,0
+Tyre • relief 7 / Rear.L,864,0,0
+Tyre • relief 8 / Rear.L,864,0,0
+Tyre • size relief / Rear.L,870,0,0
+Brake • dust shield / Rear.L,768,0,0
+Arch • back / Rear.L,240,0,0
+Arch • return -1 / Rear.L,12,0,0
+Arch • return 1 / Rear.L,12,0,0
+Rim • barrel / Front.R,3456,0,0
+Rim • flange / Front.R,2160,0,0
+Rim • deep ledge / Front.R,1008,0,0
+Rim • throat / Front.R,864,0,0
+Rim • drop centre / Front.R,768,0,0
+Blade A 1 / Front.R,154,0,0
+Blade A 2 / Front.R,154,0,0
+Blade A 3 / Front.R,154,0,0
+Blade A 4 / Front.R,154,0,0
+Blade A 5 / Front.R,154,0,0
+Blade A 6 / Front.R,154,0,0
+Blade B 1 / Front.R,154,0,0
+Blade B 2 / Front.R,154,0,0
+Blade B 3 / Front.R,154,0,0
+Blade B 4 / Front.R,154,0,0
+Blade B 5 / Front.R,154,0,0
+Blade B 6 / Front.R,154,0,0
+Hub • socket 1 / Front.R,224,0,0
+Lug • hex 1 / Front.R,30,0,0
+Hub • socket 2 / Front.R,224,0,0
+Lug • hex 2 / Front.R,30,0,0
+Hub • socket 3 / Front.R,224,0,0
+Lug • hex 3 / Front.R,30,0,0
+Hub • socket 4 / Front.R,224,0,0
+Lug • hex 4 / Front.R,30,0,0
+Hub • socket 5 / Front.R,224,0,0
+Lug • hex 5 / Front.R,30,0,0
+Hub • socket 6 / Front.R,224,0,0
+Lug • hex 6 / Front.R,30,0,0
+Hub • backing / Front.R,576,0,0
+Cap • seat / Front.R,576,0,0
+Cap • chamfer / Front.R,576,0,0
+Cap • plain dome / Front.R,324,0,0
+Rotor • friction 0 / Front.R,768,0,0
+Rotor • friction 1 / Front.R,768,0,0
+Rotor • bell / Front.R,864,0,0
+Rotor • outer land / Front.R,384,0,0
+Rotor • sweep 00 / Front.R,320,0,0
+Rotor • sweep 01 / Front.R,320,0,0
+Rotor • sweep 02 / Front.R,320,0,0
+Rotor • sweep 03 / Front.R,320,0,0
+Rotor • sweep 04 / Front.R,320,0,0
+Rotor • sweep 05 / Front.R,320,0,0
+Rotor • sweep 06 / Front.R,320,0,0
+Rotor • cooling vanes / Front.R,176,0,0
+Caliper • carrier / Front.R,224,0,0
+Caliper • pad / Front.R,224,0,0
+Caliper • arch / Front.R,224,0,0
+Caliper • bridge / Front.R,224,0,0
+Caliper • cylinder 1 / Front.R,224,0,0
+Caliper • piston rim 1 / Front.R,224,0,0
+Caliper • cylinder 2 / Front.R,224,0,0
+Caliper • piston rim 2 / Front.R,224,0,0
+Caliper • cylinder 3 / Front.R,224,0,0
+Caliper • piston rim 3 / Front.R,224,0,0
+Caliper • end -1 / Front.R,224,0,0
+Caliper • end 1 / Front.R,224,0,0
+Caliper • pad joint -1 / Front.R,224,0,0
+Caliper • pad joint 1 / Front.R,224,0,0
+Caliper • bridge joint / Front.R,224,0,0
+Caliper • outer rib / Front.R,224,0,0
+Tyre • casing / Front.R,39104,0,0
+Tyre • relief 0 / Front.R,864,0,0
+Tyre • relief 1 / Front.R,864,0,0
+Tyre • relief 2 / Front.R,864,0,0
+Tyre • relief 3 / Front.R,864,0,0
+Tyre • relief 4 / Front.R,864,0,0
+Tyre • relief 5 / Front.R,864,0,0
+Tyre • relief 6 / Front.R,864,0,0
+Tyre • relief 7 / Front.R,864,0,0
+Tyre • relief 8 / Front.R,864,0,0
+Tyre • size relief / Front.R,870,0,0
+Brake • dust shield / Front.R,768,0,0
+Arch • back / Front.R,240,0,0
+Arch • return -1 / Front.R,12,0,0
+Arch • return 1 / Front.R,12,0,0
+Rim • barrel / Rear.R,3456,0,0
+Rim • flange / Rear.R,2160,0,0
+Rim • deep ledge / Rear.R,1008,0,0
+Rim • throat / Rear.R,864,0,0
+Rim • drop centre / Rear.R,768,0,0
+Blade A 1 / Rear.R,154,0,0
+Blade A 2 / Rear.R,154,0,0
+Blade A 3 / Rear.R,154,0,0
+Blade A 4 / Rear.R,154,0,0
+Blade A 5 / Rear.R,154,0,0
+Blade A 6 / Rear.R,154,0,0
+Blade B 1 / Rear.R,154,0,0
+Blade B 2 / Rear.R,154,0,0
+Blade B 3 / Rear.R,154,0,0
+Blade B 4 / Rear.R,154,0,0
+Blade B 5 / Rear.R,154,0,0
+Blade B 6 / Rear.R,154,0,0
+Hub • socket 1 / Rear.R,224,0,0
+Lug • hex 1 / Rear.R,30,0,0
+Hub • socket 2 / Rear.R,224,0,0
+Lug • hex 2 / Rear.R,30,0,0
+Hub • socket 3 / Rear.R,224,0,0
+Lug • hex 3 / Rear.R,30,0,0
+Hub • socket 4 / Rear.R,224,0,0
+Lug • hex 4 / Rear.R,30,0,0
+Hub • socket 5 / Rear.R,224,0,0
+Lug • hex 5 / Rear.R,30,0,0
+Hub • socket 6 / Rear.R,224,0,0
+Lug • hex 6 / Rear.R,30,0,0
+Hub • backing / Rear.R,576,0,0
+Cap • seat / Rear.R,576,0,0
+Cap • chamfer / Rear.R,576,0,0
+Cap • plain dome / Rear.R,324,0,0
+Rotor • friction 0 / Rear.R,768,0,0
+Rotor • friction 1 / Rear.R,768,0,0
+Rotor • bell / Rear.R,864,0,0
+Rotor • outer land / Rear.R,384,0,0
+Rotor • sweep 00 / Rear.R,320,0,0
+Rotor • sweep 01 / Rear.R,320,0,0
+Rotor • sweep 02 / Rear.R,320,0,0
+Rotor • sweep 03 / Rear.R,320,0,0
+Rotor • sweep 04 / Rear.R,320,0,0
+Rotor • sweep 05 / Rear.R,320,0,0
+Rotor • sweep 06 / Rear.R,320,0,0
+Rotor • cooling vanes / Rear.R,176,0,0
+Caliper • carrier / Rear.R,224,0,0
+Caliper • pad / Rear.R,224,0,0
+Caliper • arch / Rear.R,224,0,0
+Caliper • bridge / Rear.R,224,0,0
+Caliper • cylinder 1 / Rear.R,224,0,0
+Caliper • piston rim 1 / Rear.R,224,0,0
+Caliper • cylinder 2 / Rear.R,224,0,0
+Caliper • piston rim 2 / Rear.R,224,0,0
+Caliper • cylinder 3 / Rear.R,224,0,0
+Caliper • piston rim 3 / Rear.R,224,0,0
+Caliper • end -1 / Rear.R,224,0,0
+Caliper • end 1 / Rear.R,224,0,0
+Caliper • pad joint -1 / Rear.R,224,0,0
+Caliper • pad joint 1 / Rear.R,224,0,0
+Caliper • bridge joint / Rear.R,224,0,0
+Caliper • outer rib / Rear.R,224,0,0
+Tyre • casing / Rear.R,39104,0,0
+Tyre • relief 0 / Rear.R,864,0,0
+Tyre • relief 1 / Rear.R,864,0,0
+Tyre • relief 2 / Rear.R,864,0,0
+Tyre • relief 3 / Rear.R,864,0,0
+Tyre • relief 4 / Rear.R,864,0,0
+Tyre • relief 5 / Rear.R,864,0,0
+Tyre • relief 6 / Rear.R,864,0,0
+Tyre • relief 7 / Rear.R,864,0,0
+Tyre • relief 8 / Rear.R,864,0,0
+Tyre • size relief / Rear.R,870,0,0
+Brake • dust shield / Rear.R,768,0,0
+Arch • back / Rear.R,240,0,0
+Arch • return -1 / Rear.R,12,0,0
+Arch • return 1 / Rear.R,12,0,0

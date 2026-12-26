@@ -1,0 +1,100 @@
+﻿// CPU depth-buffer plotter for the quad mesh. No display driver required.
+using System;
+using System.IO;
+using System.Drawing;
+using System.Drawing.Imaging;
+using System.Drawing.Drawing2D;
+using System.Runtime.InteropServices;
+class HiddenLines {
+    const int SS=3;
+    const int W=1600*SS;
+    static int H;
+    static float[] depth;
+    static byte[] ink;
+    struct P { public float x,y,z; }
+    static float Len(float x,float y) { return (float)Math.Sqrt(x*x+y*y); }
+    // Only the four real perimeter edges are inked. Depth is interpolated
+    // on each half independently to handle slightly non-planar quads.
+    static void Fill(P a,P b,P c,byte ab,byte bc) {
+        float x=b.x-a.x,y=b.y-a.y,v=c.x-a.x,w=c.y-a.y;
+        float den=x*w-y*v;
+        if(Math.Abs(den)<1e-6) return;
+        int x0=Math.Max(0,(int)Math.Ceiling(Math.Min(a.x,Math.Min(b.x,c.x))));
+        int x1=Math.Min(W-1,(int)Math.Max(a.x,Math.Max(b.x,c.x)));
+        int y0=Math.Max(0,(int)Math.Ceiling(Math.Min(a.y,Math.Min(b.y,c.y))));
+        int y1=Math.Min(H-1,(int)Math.Max(a.y,Math.Max(b.y,c.y)));
+        float inv=1/den, wa=Len(x,y)*Math.Abs(inv)*SS,wb=Len(x-v,y-w)*Math.Abs(inv)*SS;
+        wa*=ab==0?.28f:(ab==1?.55f:.84f);
+        wb*=bc==0?.28f:(bc==1?.55f:.84f);
+        for(int j=y0;j<=y1;j++){
+            float yy=j-a.y;
+            for(int i=x0;i<=x1;i++){
+                float xx=i-a.x;
+                float u=(xx*w-yy*v)*inv,t=(yy*x-xx*y)*inv,s=1-u-t;
+                if(u<-.00001f||t<-.00001f||s<-.00001f) continue;
+                int k=j*W+i;
+                float z=a.z*s+b.z*u+c.z*t;
+                if(z<=depth[k]) continue;
+                depth[k]=z;
+                ink[k]=(byte)Math.Max(t<wa?(ab>0?250:186):0,s<wb?(bc>0?250:186):0);
+            }
+        }
+    }
+    static void Main(string[] args){
+        using (BinaryReader r=new BinaryReader(File.OpenRead(args[0]))){
+            int n=r.ReadInt32(),m=r.ReadInt32();
+            int[] f=new int[m*4];
+            for(int i=0;i<f.Length;i++)f[i]=r.ReadInt32();
+            byte[] e=r.ReadBytes(m*4);
+            P[] p=new P[n];
+            while(r.BaseStream.Position<r.BaseStream.Length){
+                string name=r.ReadString();
+                H=r.ReadInt32()*SS;
+                int rw=r.ReadInt32(),rh=r.ReadInt32();
+                depth=new float[H*W]; ink=new byte[H*W];
+                for(int i=0;i<n;i++){
+                    p[i].x=r.ReadSingle()*SS-.5f;p[i].y=r.ReadSingle()*SS-.5f;p[i].z=r.ReadSingle()+30000;
+                }
+                for(int i=0;i<f.Length;i+=4){
+                    P a=p[f[i]],b=p[f[i+1]],c=p[f[i+2]],d=p[f[i+3]];
+                    Fill(a,b,c,e[i],e[i+1]); Fill(c,d,a,e[i+2],e[i+3]);
+                }
+                for(int k=W+2;k<depth.Length-2*W-2;k++){
+                    float z=depth[k];
+                    if(Math.Abs(z-depth[k+1])>24 || Math.Abs(z-depth[k+W])>24){
+                        if(Math.Abs(z-depth[k+1])>24)ink[k-1]=ink[k]=ink[k+1]=ink[k+2]=255;
+                        if(Math.Abs(z-depth[k+W])>24)ink[k-W]=ink[k]=ink[k+W]=ink[k+2*W]=255;
+                    }
+                }
+                using(Bitmap bmp=new Bitmap(W/SS,H/SS,PixelFormat.Format24bppRgb)){
+                    var b=bmp.LockBits(new Rectangle(0,0,bmp.Width,bmp.Height),ImageLockMode.WriteOnly,bmp.PixelFormat);
+                    byte[] row=new byte[b.Stride];
+                    for(int j=0;j<H;j+=SS) {
+                        for(int i=0;i<W;i+=SS){
+                            int total=0;
+                            for(int y=0;y<SS;y++)for(int x=0;x<SS;x++)total+=ink[(j+y)*W+i+x];
+                            byte gray=(byte)(255-total/(SS*SS));
+                            int l=i/SS*3;
+                            row[l]=row[l+1]=row[l+2]=gray;
+                        }
+                        Marshal.Copy(row,0,IntPtr.Add(b.Scan0,(j/SS)*b.Stride),b.Stride);
+                    }
+                    bmp.UnlockBits(b);
+                    bmp.Save("views/"+name+".png",ImageFormat.Png);
+                    if(rw>0){
+                        using(var compare=new Bitmap(bmp.Width,bmp.Height*2))
+                        using(var g=Graphics.FromImage(compare))
+                        using(var src=new Bitmap("ref/"+(name=="left"?"side_left":name)+".png")){
+                            int[] crop=name=="left"?new[]{27,76,2111,634}:name=="front"?new[]{40,25,1455,956}:name=="rear"?new[]{74,51,1387,924}:new[]{29,19,1874,777};
+                            g.Clear(Color.White);
+                            g.InterpolationMode=InterpolationMode.HighQualityBicubic;
+                            g.DrawImage(src,new Rectangle((bmp.Width-rw)/2,(bmp.Height-rh)/2,rw,rh),new Rectangle(crop[0],crop[1],crop[2],crop[3]),GraphicsUnit.Pixel);
+                            g.DrawImageUnscaled(bmp,0,bmp.Height);
+                            compare.Save("views/compare_"+name+".png",ImageFormat.Png);
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

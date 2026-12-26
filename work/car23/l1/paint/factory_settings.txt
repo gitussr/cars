@@ -1,0 +1,1 @@
+{'name': 'Factory Racing', 'red': '#C41F1E', 'cream': '#E5D4BE', 'navy': '#0E1F3A', 'number': '23', 'word': 'TURBOBREAK', 'files': {'L': 'factory_left.png', 'R': 'factory_right.png', 'band': 'factory_band.png', 'end': 'factory_wing.png', 'banner': 'factory_screen.png'}}
