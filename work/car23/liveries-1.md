@@ -7,7 +7,7 @@ At most 30 commands, 4 render rounds. Do not open other briefs, `codex-*` logs, 
 
 ## Rules
 - Folder `work/car23`. Change only `paint_car23.py`, plus new files `liveries.json` (all settings: name, colours, wheel and bumper finish, art images) and the art images in `paint/art/`. Do not edit `build_car23.py`, `rails.py`, `check_match.py`, `lights_car23.py`, `car23.blend`, `ref/`. Livery 01, the lights and flames must keep working exactly as now.
-- One option picks the livery, e.g. `-- --livery night_raid --views front34,rear34`. Same UVs and same texture layout for all, so the game can swap a livery by swapping images and a few colour values.
+- `liveries.json` and the `--livery` option may already exist (chocolate looks): extend them and keep those looks. One option picks the livery, e.g. `-- --livery night_raid --views front34,rear34`. Same UVs and same texture layout for all, so the game can swap a livery by swapping images and a few colour values.
 - Run: `& ../../tools/blender/blender-4.5.18-windows-x64/blender.exe --background --factory-startup --python-exit-code 1 --python paint_car23.py -- ...`. One Blender at a time, 6 GB RAM. Draw art with system `python` (PIL). Install nothing.
 - TURBOBREAK is the correct spelling; the reference sheet's "TurboBrake" is wrong. Words and 23 upright and not mirrored on both sides, not cut by panel edges. Art clean at panel joints.
 - No real company names or logos: no Gulf, NOS, Brembo, Sparco, Goodyear, Ford, Mercedes. "Kade" and "Island Crew" are the game's own names and are fine.

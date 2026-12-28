@@ -10,7 +10,7 @@ FRONT = dict(on=True, ice=(.46,.76,1), blue=(.085,.41,1), ring=10, core=22,
              fog=.42, halo=.59, mist=.83, pool=265, length=2.65)
 TAIL = dict(on=True, red=(1,0,0), led=2.55, ribs=.34, spill=3.5, pool=135)
 FIRE = dict(on=True, amber=(1,.135,.006), hot=(.18,.49,1), flame=10., throat=.83,
-            spill=39, length=.445)
+            spill=39, length=.45)
 STUDIO = .69
 
 Z=Vector((0,0,1))
@@ -240,7 +240,7 @@ def rear(side,s,index):
     mesh('TailGlow_Prism_'+key,p,verts,faces,flute)
     strip('Glass',[(.029,.089,.014,.002),(.028,.088,.014,.006),(.025,.085,.012,.007)],redglass,True)
     if t['on']:
-        lamp('TailGlow_Spill_'+key,p+Vector((0,-.059,-.035)),t['red'],t['spill'],.069)
+        lamp('TailGlow_Spill_'+key,p+Vector((0,-.065,-.012)),t['red'],t['spill']*.35,.092)
         if index==2:
             lamp('TailGlow_Pool_'+side,p+Vector((0,-.18,-.13)),t['red'],t['pool'],.14,(.14*s,-.51,-1),1.85)
             bounce=lamp('TailGlow_Reflection_'+side,p+Vector((0,-.24,-.39)),t['red'],
@@ -298,13 +298,10 @@ def exhaust(s,side,fire):
     a=vertices(ob)
     front=vertices(bpy.data.objects['Pipe_Front_'+side])
     s=1 if front[:,0].mean()>0 else -1
-    # The outlet is cut on the bias. Fit its tangent using opposed points on the rolled lip.
-    tip=a[a[:,1].argmin()]
-    outer=a[(a[:,1]<a[:,1].min()+.14)]
-    lip=outer[np.argmax(outer[:,0]*s-outer[:,1]*.63)]
-    axis=direction((s*(lip[1]-tip[1]),-abs(lip[0]-tip[0]),0))
+    angle=35*pi/180
+    axis=Vector((s*sin(angle),-cos(angle),0))
     d=a@np.array(axis)
-    edge=a[d>d.max()-.005]
+    edge=a[d>d.max()-.0001]
     p=vec((edge.max(0)+edge.min(0))/2)
     p.z=(a[:,2].min()+a[:,2].max())*.5
     p+=axis*(d.max()-p.dot(axis))
@@ -324,18 +321,27 @@ def exhaust(s,side,fire):
             r=1-(i//96)/24
             row.color=(.22+.68*r**6+.54*(1-r)**2,.011+.064*r**7,.001,1)
         lathe('Flame_Ember_'+side,p,axis,tube(.068,-.007,.0024),ember)
-        # Two UV sheets cross on the jet axis, one nearly vertical for side views.
-        flow=direction((s*.69,-1,.085))
-        across=flow.cross(Z).normalized()
-        up=across.cross(flow)
+        flow=axis
+        across=Vector((s*cos(angle),sin(angle),0))
+        # Support plane of the tyre parallel to the jet. Clip the full cards,
+        # including their transparent margins, with 7 mm to spare.
+        inward=(-across+.29*Z).normalized()
+        tyre=vertices(bpy.data.objects['Tyre_R'+side])
+        clearance=float(((tyre-np.array(p))@np.array(inward)).min())-.007
+        assert clearance>.05
         verts=[];uv=[]
-        for angle in (.32,1.76):
-            v=up*cos(angle)+across*sin(angle)
+        for i,theta in enumerate((.09,.41,.88,1.14,1.63,2.09,2.36,2.93)):
+            v=Z*cos(theta)+across*sin(theta)
+            radius=min(.104,clearance/max(.01,abs(v.dot(inward))))
+            start=-.012+.004*(i%4)
+            end=f['length']*(1-.027*((i*3)%5))
             for x,y in [(0,-1),(1,-1),(1,1),(0,1)]:
-                start=-.028 if angle<1 else .005
-                verts.append(flow*((f['length']-.022-start)*x+start)+v*y*(.11+x*.024))
-                uv.append((x,.5+(.5 if angle<1 else -.5)*y))
-        jet=mesh('Flame_'+side,p,verts,[(0,1,2,3),(4,5,6,7)],fire,uv)
+                verts.append(flow*((end-start)*x+start)+v*y*radius)
+                uv.append((x,.5+(.5 if i%2 else -.5)*y))
+        jet=mesh('Flame_'+side,p,verts,[tuple(range(k,k+4)) for k in range(0,len(verts),4)],fire,uv)
+        for i,(distance,r) in enumerate(((.012,.052),(.048,.046),(.081,.041),(.119,.032),(.164,.027))):
+            disk=card('Flame_Core_'+side+str(i),p+axis*distance,core,-r,r,r,r)
+            cards.append((disk,None))
         jet.visible_shadow=False
         jet.visible_diffuse=False
         lamp('Flame_Light_'+side,p+flow*.185,f['amber'],f['spill'],.085)
@@ -343,35 +349,24 @@ def exhaust(s,side,fire):
     return p
 
 def tread(rubber):
-    # Wheel-local physical coordinates keep the rings circular on both tyre sizes.
+    def compound(name,color,roughness):
+        m=rubber.copy()
+        m.name=name
+        bs=m.node_tree.nodes['Principled BSDF']
+        bs.inputs['Base Color'].default_value=(*color,1)
+        bs.inputs['Roughness'].default_value=roughness
+        return m
+    floor=compound('Recessed rubber',(.003,.0032,.004),.81)
+    road=compound('Scrubbed tread',(.025,.026,.028),.49)
     for ob in bpy.context.scene.objects:
         if not ob.name.startswith('Tyre_'):continue
-        a=vertices(ob)
-        a-=(a.min(0)+a.max(0))/2
-        r=np.hypot(a[:,1],a[:,2])
-        attr=ob.data.attributes.new('Tread coordinates','FLOAT_VECTOR','POINT')
-        for i,v in enumerate(a):attr.data[i].vector=(v[0],r[i],0)
-    tree=rubber.node_tree
-    def node(name):return tree.nodes.new('ShaderNode'+name)
-    def op(name,a,b):
-        n=node('Math');n.operation=name
-        tree.links.new(a,n.inputs[0])
-        if isinstance(b,(float,int)):n.inputs[1].default_value=b
-        else:tree.links.new(b,n.inputs[1])
-        return n.outputs[0]
-    coords=node('Attribute');coords.attribute_name='Tread coordinates'
-    xyz=node('SeparateXYZ');tree.links.new(coords.outputs['Vector'],xyz.inputs[0])
-    x,r=xyz.outputs[:2]
-    def stripe(v,freq):
-        return op('POWER',op('MULTIPLY',op('ADD',op('COSINE',op('MULTIPLY',v,freq),0),1),.5),18)
-    rings=op('MULTIPLY',stripe(r,185),.25)
-    grooves=op('MULTIPLY',stripe(x,116),op('GREATER_THAN',r,.363))
-    bump=node('Bump')
-    bump.invert=True
-    bump.inputs['Distance'].default_value=.0035
-    bump.inputs['Strength'].default_value=.68
-    tree.links.new(op('ADD',rings,grooves),bump.inputs['Height'])
-    tree.links.new(bump.outputs[0],tree.nodes['Principled BSDF'].inputs['Normal'])
+        m=ob.data
+        m.materials.append(floor)
+        m.materials.append(road)
+        indices=np.empty(len(m.polygons),np.int32)
+        m.attributes['Rubber zone'].data.foreach_get('value',indices)
+        m.polygons.foreach_set('material_index',indices)
+        m.set_sharp_from_angle(angle=55*pi/180)
 
 def install(scene,out,mat,nickel,smoke,rubber,components):
     global group,directory,chrome,titanium,carbon,orb,cover,ruby,diode,flute,guide,redglass
@@ -412,7 +407,9 @@ def install(scene,out,mat,nickel,smoke,rubber,components):
     x,y=grid(256,256)
     fireglow=emit('Local haze',FIRE['amber'],.88,texture('overrun_glow',FIRE['amber'],np.exp(-5*((2*x-1)**2+y*y))))
     ember=emit('Hot lip',FIRE['amber'],FIRE['throat']*.56)
-    fire=emit('Overrun',FIRE['amber'],FIRE['flame'],flame_texture())
+    global core
+    core=emit('Jet core',(1,.58,.19),2.6,texture('jet_core',(1,1,1),np.exp(-4*((2*x-1)**2+y*y))))
+    fire=emit('Overrun',FIRE['amber'],FIRE['flame']*.29,flame_texture())
     halo,mist=optics()
     tread(rubber)
     for s,side in [(1,'R'),(-1,'L')]:
@@ -422,4 +419,5 @@ def install(scene,out,mat,nickel,smoke,rubber,components):
         pipe=exhaust(s,side,fire)
     return dict(light_front=(head+Vector((.07,0,-.082)),Vector((-.78,1.32,.175))),
                 light_rear=(back+Vector((0,0,-.055)),Vector((-.48,-1.16,.145))),
-                exhaust_flame=(pipe+Vector((-.063,-.10,.025)),Vector((-1.33,-.59,.29))))
+                tyre=(bpy.data.objects['Tyre_FL'].parent.location+Vector((-.055,.29,-.076)),Vector((-.94,1.06,-.055))),
+                exhaust_flame=(pipe+Vector((-.105,-.15,.014)),Vector((-1.36,-.27,.24))))

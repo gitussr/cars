@@ -1,21 +1,29 @@
 ﻿"""Factory Racing. Run in Blender from this directory. Options after --:
    -- draft left right    or    -- front34 rear34    (default: all finals).
+   -- --livery chocolate --views front34,rear34
 System Python runs the artwork pass, using the same file and settings.
 """
-import os, sys, math, subprocess
+import argparse, json, os, sys, math, subprocess
 from pathlib import Path
 ROOT=Path(__file__).resolve().parent
 OUT=ROOT/'paint'
-LIVERY=dict(name='Factory Racing', red='#C41F1E', cream='#E5D4BE',
-            navy='#0E1F3A', number='23', word='TURBOBREAK',
-            files=dict(L='factory_left.png',R='factory_right.png',band='factory_band.png',
-                       end='factory_wing.png',banner='factory_screen.png'))
-C=LIVERY
+SETTINGS=ROOT/'liveries.json'
+looks=json.loads(SETTINGS.read_text(encoding='utf-8'))
+parser=argparse.ArgumentParser()
+parser.add_argument('--livery',choices=looks,default='01')
+parser.add_argument('--views',default='')
+parser.add_argument('--artwork',action='store_true')
+parser.add_argument('views_pos',nargs='*')
+argv=sys.argv[sys.argv.index('--')+1:] if '--' in sys.argv else []
+opts=parser.parse_args(sys.argv[1:] if '--artwork' in sys.argv else argv)
+look=opts.livery
+C=looks[look]
+prefix='' if look=='01' else look+'_'
 def path(key):return OUT/C['files'][key]
 
 def artwork():
     from PIL import Image, ImageDraw, ImageFont
-    red,ivory,blue=[C[k] for k in ('red','cream','navy')]
+    red,ivory,blue=[C[k] for k in ('body','cream','ink')]
     def letters(im,txt,box,fill,font='ariblk',slant=.20,stroke=0):
         # Shear before scaling. Keep identical bounds on either flank.
         f=ImageFont.truetype('C:/Windows/Fonts/'+font+'.ttf',460)
@@ -30,27 +38,38 @@ def artwork():
         if stroke:
             for i in range(24):
                 a=i*math.pi/12
-                im.paste(ivory,(x+round(stroke*math.cos(a)),y+round(stroke*math.sin(a))),m)
+                im.paste(ivory,(x+round(stroke*math.cos(a)),y+round(4*stroke*math.sin(a))),m)
         im.paste(fill,(x,y),m)
+    im=Image.new('RGB',(2048,256),'#080C15')
+    letters(im,C['word'],(275,46,1773,209),'white','ariblk',.33)
+    im.save(path('banner'))
+    if C['layout']=='plain':return
     im=Image.new('RGB',(4096,16),red)
     dr=ImageDraw.Draw(im)
     for w,c in [(352,ivory),(344,red),(328,ivory),(128,blue),(9,ivory)]:
         dr.rectangle((2048-2*w,0,2047+2*w,15),c)
     im.save(path('band'))
-    im=Image.new('RGB',(2048,256),'#080C15')
-    letters(im,C['word'],(275,46,1773,209),'white','ariblk',.33)
-    im.save(path('banner'))
     im=Image.new('RGB',(1024,600),red)
     letters(im,C['number'],(273,185,742,416),ivory,'impact',.29)
     im.save(path('end'))
     for side in 'LR':
-        im=Image.new('RGB',(4096,1024),red)
+        im=Image.new('RGB',(4096,4096),red)
         dr=ImageDraw.Draw(im)
-        def xy(y,z):return (2048-y if side=='L' else 2048+y,1060-z)
-        def poly(pts,c):dr.polygon([xy(*p) for p in pts],c)
+        def xy(y,z):return (2048-y if side=='L' else 2048+y,4*(1060-z))
+        def poly(pts,c):
+            # Four horizontal subpixel samples per texel, in bounded tiles.
+            points=[xy(*p) for p in pts]
+            top=max(0,int(min(v for u,v in points))-2)
+            bottom=min(4096,int(max(v for u,v in points))+3)
+            for left in range(0,4096,1000):
+                w=min(1000,4096-left)
+                mask=Image.new('L',(4*(w+8),bottom-top))
+                ImageDraw.Draw(mask).polygon([(4*(u-left+4),v-top) for u,v in points],255)
+                mask=mask.resize((w+8,bottom-top),Image.Resampling.LANCZOS)
+                im.paste(c,(left,top,left+w,bottom),mask.crop((4,0,w+4,bottom-top)))
         def label(t,a,b,c,d,*args):
             l,r=sorted([xy(a,0)[0],xy(b,0)[0]])
-            letters(im,t,(l,1060-d,r,1060-c),*args)
+            letters(im,t,(l,4*(1060-d),r,4*(1060-c)),*args)
         # Outline the haunch, kick up the rear of the door panel.
         upper=[(1670,839),(1440,865),(1080,883),(512,901),(-465,901),(-840,915),
                (-1200,924),(-1450,918),(-1650,891),(-1880,843),(-1988,806)]
@@ -71,17 +90,19 @@ def artwork():
         poly([(-309,514),(-613,550),(-603,530)],blue)
         im.save(path(side))
 
-if __name__=='__main__' and '--artwork' in sys.argv:
+if opts.artwork:
+    for k in C['files']:path(k).parent.mkdir(parents=True,exist_ok=True)
     artwork()
     sys.exit(0)
 
 import bpy,bmesh
 from mathutils import Vector
 from math import sin,cos,pi
-cache=OUT/'factory_settings.txt'
-if not cache.exists() or cache.read_text()!=repr(C) or any(not path(k).exists() for k in C['files']):
-    subprocess.run(['python',str(Path(__file__).resolve()),'--artwork'],check=True,cwd=ROOT)
-    cache.write_text(repr(C))
+inputs=[Path(__file__),SETTINGS,ROOT/'car23.blend',ROOT/'lights_car23.py']
+art_time=max(p.stat().st_mtime_ns for p in inputs[:2])
+if any(not path(k).exists() or path(k).stat().st_mtime_ns<art_time for k in C['files']):
+    subprocess.run(['python',str(Path(__file__).resolve()),'--artwork','--livery',look],check=True,cwd=ROOT)
+render_time=max(p.stat().st_mtime_ns for p in inputs+[path(k) for k in C['files']])
 bpy.ops.wm.open_mainfile(filepath=str(ROOT/'car23.blend'))
 scene=bpy.context.scene
 objects=bpy.data.objects
@@ -90,14 +111,14 @@ def rgb(h):
         f=int(n,16)/255
         return f/12.92 if f<=.04045 else ((f+.055)/1.055)**2.4
     return tuple(linear(h[i:i+2]) for i in (1,3,5))+(1,)
-def mat(name,h,rough=.35,metal=0,coat=0,tex=None,em=0):
+def mat(name,h,rough=.35,metal=0,coat=0,tex=None,em=0,coat_rough=.15):
     m=bpy.data.materials.new(name)
     m.diffuse_color=rgb(h)
     m.use_nodes=True
     tree=m.node_tree
     p=tree.nodes.get('Principled BSDF')
     for k,v in [('Base Color',rgb(h)),('Metallic',metal),('Roughness',rough),
-                ('Coat Weight',coat),('Coat Roughness',.15),('Emission Color',rgb(h)),('Emission Strength',em)]:
+                ('Coat Weight',coat),('Coat Roughness',coat_rough),('Emission Color',rgb(h)),('Emission Strength',em)]:
         p.inputs[k].default_value=v
     if tex:
         t=tree.nodes.new('ShaderNodeTexImage')
@@ -105,12 +126,14 @@ def mat(name,h,rough=.35,metal=0,coat=0,tex=None,em=0):
         t.image=bpy.data.images.load(str(path(tex)))
         t.image.pack()
         t.extension='EXTEND'
+        t.interpolation='Linear'
         tree.links.new(t.outputs[0],p.inputs['Base Color'])
     return m
 def paint(tex=None):
-    return mat(C['name']+' / '+(tex or 'Scarlet'),C['red'],.24,.18,.46,tex)
-red=paint()
-paints={k:paint(k) for k in ('L','R','band','end')}
+    label=tex or ('Scarlet' if look=='01' else 'Body')
+    return mat(C['name']+' / '+label,C['body'],tex=tex,**C['paint'])
+body=paint()
+paints={k:paint(k) for k in ('L','R','band','end')} if C['layout']=='racing' else {}
 black=mat('Satin black','#14161B',.34,.32)
 shadow=mat('Light trap','#040507',.74)
 rubber=mat('Track rubber','#1A1B20',.63)
@@ -118,7 +141,8 @@ chrome=mat('Bright nickel','#E2DEDA',.18,.94)
 steel=mat('Stainless steel','#B5B4B1',.29,.87)
 iron=mat('Gunmetal','#40424A',.31,.8)
 blade=mat('Smoked chrome','#646672',.24,.91)
-bronze=mat('Cast bronze','#AE7740',.31,.85)
+bronze=mat('Cast bronze',**C['wheel'])
+bumper=mat('Bumper',**C['bumper'])
 glass=mat('Smoked glazing','#080C15',.19,.06,.04)
 glass.node_tree.nodes.get('Principled BSDF').inputs['Specular IOR Level'].default_value=.27
 banner=mat('Screen print','#11131A',.29,.06,.2,'banner')
@@ -277,6 +301,10 @@ def screen_print(o):
 def assign(o):
     n=o.name
     mesh=o.data
+    # The cowl grid runs back to front relative to the bonnet.
+    if n=='Cowl' and mesh.polygons[0].normal.z<0:
+        mesh.flip_normals()
+        mesh.update()
     smooth(o,44)
     mesh.materials.clear()
     if n=='Windscreen':
@@ -288,16 +316,26 @@ def assign(o):
     tex=None
     default=black
     if key in ('Fender','Shoulder','Door') and n!='Shoulder_Deck':tex=s
-    if n in ('Nose','Roof','Trunk','Rear_Deck','Shoulder_Deck','Hood','Hood_Scoop','Scoop_Ramp','Belt','Tail_Panel','Rear_Bumper','Splitter','Spoiler'):tex='band'
+    if n in ('Nose','Roof','Trunk','Rear_Deck','Shoulder_Deck','Hood','Cowl','Hood_Scoop','Scoop_Ramp','Belt','Tail_Panel','Rear_Bumper','Air_Dam','Spoiler'):tex='band'
+    if n=='Splitter':
+        mesh.materials.append(black)
+        return
     if key=='Endplate':tex='end'
-    if key=='Mirror':default=red
+    if key=='Mirror':default=body
+    if n in ('Hood_Seam','Trunk_Seam') or key=='Door' and n.startswith('Door_Trim_'):
+        default=shadow
     if n.startswith('Side_Scoop'):tex=s
     if key in ('Rivets','Disc','Pipe') or n.startswith('Side_Exhaust') or n in ('Hood_Pins','Splitter_Stays','Fuel_Cap'):default=steel
     if key=='Rim':default=bronze
-    if key=='Caliper':default=red
+    if key=='Caliper':default=body
     if key=='Tyre':default=rubber
     if key in ('Lugs','Hub'):default=iron
-    if n=='Front_Bumper':default=blade
+    if n=='Front_Bumper' or (n=='Rear_Bumper' and C['rear_bumper']=='bumper'):
+        default=bumper
+        tex=None
+    if tex and C['layout']=='plain':
+        default=body
+        tex=None
     if tex:
         default=paints[tex]
         uv=mesh.uv_layers.new(name='Factory projection')
@@ -310,22 +348,21 @@ def assign(o):
             points.append(pt)
         for i,l in enumerate(mesh.loops):uv.data[i].uv=points[l.vertex_index]
     mesh.materials.append(default)
-    if n in ('Splitter','Hood_Scoop') or key in ('Mirror','Endplate'):
+    if n=='Hood_Scoop' or key in ('Mirror','Endplate'):
         parts={}
         for group in components(mesh):
             for k in group:parts[k]=len(group)
         largest=max(parts.values())
     if key=='Rim':
         outer=max(abs((o.matrix_world@v.co).x) for v in mesh.vertices)
-    if not (key in ('Rim','Taillight','Mirror','Endplate') or n in ('Splitter','Hood_Scoop','Nose') or n.startswith(('Door_Trim','Side_Scoop'))):return
+    if not (key in ('Rim','Taillight','Mirror','Endplate') or n in ('Hood_Scoop','Nose') or n.startswith(('Door_Trim','Side_Scoop'))):return
     for p in mesh.polygons:
         pt=o.matrix_world@p.center
         x,y,z=pt
         m=default
         if n=='Nose' and .506<z<.735 and y<2.105-.08*(x/.83)**2 and abs(x)<.806:m=black
-        if n=='Splitter' and parts[p.vertices[0]]==largest:m=black
         if n=='Hood_Scoop' and (parts[p.vertices[0]]!=largest or (y>1.31 and y<1.389 and abs(x)<.168 and z<1.08)):m=black
-        if key=='Endplate' and x*sign<.826:m=red
+        if key=='Endplate' and x*sign<.826:m=body
         if key=='Endplate' and parts[p.vertices[0]]!=largest:m=steel
         if key=='Mirror':
             if parts[p.vertices[0]]!=largest:m=black
@@ -333,7 +370,7 @@ def assign(o):
         if key=='Rim' and abs(x)>outer-.005:m=chrome
         if n.startswith('Door_Trim'):
             if -.67<y<-.47 and z>.819:m=blade
-            elif z<.755 or abs(x)<.77:m=black
+            elif z<.755 or abs(x)<.77:m=shadow
         if n.startswith('Side_Scoop') and abs(x)<.774:m=black
         if key=='Taillight':
             dx=abs(abs(x)-(.491+.101*(int(n[-1])-1)))
@@ -347,6 +384,58 @@ def assign(o):
 
 for o in list(scene.objects):
     if o.type=='MESH':assign(o)
+
+def fair_reflections(side):
+    # Smooth along the long edges of the shoulder and upper flank only.
+    # Keep the section curvature, the arch returns and the shut lines.
+    import numpy as np
+    shared={}
+    for name in ('Shoulder_'+side,'Door_'+side,'Fender_F'+side,'Fender_R'+side,'Shoulder_Deck'):
+        o=objects[name]
+        m=o.data
+        p=np.array([o.matrix_world@v.co for v in m.vertices])
+        x,y,z=p.T
+        normals=np.array([c.vector[:] for c in m.corner_normals])
+        ids=np.array([l.vertex_index for l in m.loops])
+        field=np.zeros_like(p)
+        np.add.at(field,ids,normals)
+        def unit(v):
+            return v/np.maximum(1e-9,np.linalg.norm(v,axis=1,keepdims=True))
+        field=unit(field)
+        def fade(a):
+            t=np.clip(a,0,1)
+            return t*t*(3-2*t)
+        w=fade((y+.27)/.32)*fade((1.36-y)/.34)+fade((-y-.35)/.30)*fade((1.72+y)/.36)
+        w*=fade((z-.79)/.125)*fade((abs(x)-.609)/.076)
+        if name=='Shoulder_Deck':
+            w*=x<0 if side=='L' else x>0
+        i,j=np.array([e.vertices[:] for e in m.edges]).T
+        delta=abs(p[i]-p[j])
+        ok=(delta[:,1]>1.8*np.hypot(delta[:,0],delta[:,2])) & ((field[i]*field[j]).sum(axis=1)>.966)
+        a,b=i[ok],j[ok]
+        src,dst=np.r_[a,b],np.r_[b,a]
+        # Linear interpolation at each irregularly spaced station avoids
+        # pulling the highlight towards the denser end of the rail.
+        weight=1/np.maximum(abs(y[src]-y[dst]),.004)
+        total=np.bincount(src,weight,minlength=len(p))
+        two=np.bincount(src,minlength=len(p))==2
+        reg=field.copy()
+        for _ in range(9):
+            avg=np.zeros_like(p)
+            np.add.at(avg,src,reg[dst]*weight[:,None])
+            reg[two]=.5*(reg[two]+avg[two]/total[two,None])
+        target=unit(field+(unit(reg)-field)*w[:,None])
+        for k in np.flatnonzero(w>0):
+            key=tuple(p[k].round(6))
+            if name.startswith('Shoulder_') and name!='Shoulder_Deck':
+                shared[key]=target[k]
+            elif key in shared and shared[key]@field[k]>.97:
+                target[k]=shared[key]
+        use=(w[ids]>0)&((normals*field[ids]).sum(axis=1)>.9999)
+        normals[use]=target[ids[use]]
+        m.normals_split_custom_set(normals.tolist())
+
+for side in 'LR':fair_reflections(side)
 fit_windows()
 
 
@@ -409,7 +498,13 @@ def area(name,xyz,power,w,h,color,target=(0,0,.65),along_y=True):
     d.energy=power;d.color=color
     if name in ('Vertical fill','Rim'):o.visible_glossy=False
     return o
+tyres=bpy.data.collections.new('Tyre light receivers')
+for o in scene.objects:
+    if o.name.startswith('Tyre_'):tyres.objects.link(o)
 for s in [-1,1]:
+    for end in [-1,1]:
+        fill=area('Low satin strip',(s*2.05,end*2.55,.51),95,.86,.34,(.87,.92,1),(s*.82,end*1.31,.32))
+        fill.light_linking.receiver_collection=tyres
     area('Shoulder strip',(s*3.25,0,3.5),390,5.8,.52,(1,.95,.91))
     area('Vertical fill',(s*4.9,.15,1.55),125,4.2,1.75,(.79,.88,1))
     area('Cross strip',(0,s*4.6,2.9),310,3.8,.68,(1,.92,.85))
@@ -418,6 +513,72 @@ area('Ceiling',(0,0,5.6),420,2.9,4.9,(.95,.97,1))
 sys.path.insert(0,str(ROOT))
 import lights_car23 as lights
 details=lights.install(scene,OUT,mat,chrome,blade,rubber,components)
+if look=='chocolate_plain':
+    details['bonnet']=(Vector((-.18,1.51,.96)),Vector((-1.61,2.32,1.59)))
+
+def tyre_lettering():
+    import bmesh
+    import numpy as np
+    from math import sin,cos,pi
+    white=mat('Tyre_Letters','#FFFFFF',.68)
+    font=bpy.data.fonts.load('C:/Windows/Fonts/ariblk.ttf',check_existing=True)
+    curve=bpy.data.curves.new('Sidewall type','FONT')
+    curve.font=font
+    curve.body='TURBOBREAK'
+    curve.space_character=1.11
+    curve.resolution_u=12
+    curve.extrude=.01
+    source=bpy.data.objects.new('Sidewall pattern',curve)
+    scene.collection.objects.link(source)
+    bpy.context.view_layer.update()
+    bm=bmesh.new()
+    bm.from_mesh(source.to_mesh())
+    source.to_mesh_clear()
+    bpy.data.objects.remove(source,do_unlink=True)
+    bpy.data.curves.remove(curve)
+    bmesh.ops.remove_doubles(bm,verts=list(bm.verts),dist=.000001)
+    # Lay out the entire word in mm, then cut across the strokes before
+    # bending them so even the long straight edges follow the circle.
+    mid=301.5
+    span=mid*pi*110/180
+    coords=np.array([v.co[:] for v in bm.verts])
+    lo,hi=coords.min(0),coords.max(0)
+    for v in bm.verts:
+        x,y,z=(np.array(v.co[:])-lo)/(hi-lo)-.5
+        v.co=(x*span+y*45*.24,mid+y*45,z*1.2+.4)
+    for cut in range(-292,293,5):
+        bmesh.ops.bisect_plane(bm,geom=bm.verts[:]+bm.edges[:]+bm.faces[:],
+                               plane_co=(cut,0,0),plane_no=(1,0,0),dist=.00001)
+    bm.verts.index_update()
+    pattern=[v.co[:] for v in bm.verts]
+    faces=[tuple(v.index for v in f.verts) for f in bm.faces]
+    bm.free()
+    for side,sign in [('L',-1),('R',1)]:
+        for axle in 'FR':
+            tyre=bpy.data.objects['Tyre_'+axle+side]
+            wheel=tyre.parent
+            wall=max(sign*v.co.x for v in tyre.data.vertices)
+            vertices=[]
+            polygons=[]
+            for angle in (0,pi):
+                base=len(vertices)
+                for x,r,h in pattern:
+                    a=angle+x/mid
+                    vertices.append((sign*(wall+h*.001),sign*r*.001*sin(a),r*.001*cos(a)))
+                polygons.extend(tuple(base+i for i in face) for face in faces)
+            mesh=bpy.data.meshes.new('Sidewall_'+axle+side)
+            mesh.from_pydata(vertices,[],polygons)
+            mesh.update()
+            mesh.materials.append(white)
+            obj=bpy.data.objects.new(mesh.name,mesh)
+            scene.collection.objects.link(obj)
+            obj.parent=wheel
+            if axle=='F':
+                details['tyre_text' if sign<0 else 'tyre_text_right']=(
+                    wheel.matrix_world.translation.copy(),Vector((sign*3.03,0,0)))
+    bpy.context.view_layer.update()
+
+tyre_lettering()
 cam=bpy.data.objects.new('Review camera',bpy.data.cameras.new('Studio lens'))
 studio.objects.link(cam);scene.camera=cam
 camera=cam.data
@@ -469,9 +630,15 @@ def compose(name):
 scene.render.engine='CYCLES'
 cy=scene.cycles
 cy.device='CPU';cy.samples=32;cy.use_denoising=True;cy.use_adaptive_sampling=True
-cy.time_limit=80
-cy.adaptive_threshold=.11;cy.adaptive_min_samples=4
+# Albedo from glossy paths at the vents reintroduced sample noise into
+# otherwise clean reflections. Keep fine graphics through primary samples.
+cy.denoising_input_passes='RGB'
+cy.time_limit=0
+cy.adaptive_threshold=.045;cy.adaptive_min_samples=16
+cy.caustics_reflective=False
+cy.caustics_refractive=False
 cy.max_bounces=3;cy.diffuse_bounces=1;cy.glossy_bounces=2;cy.sample_clamp_indirect=4
+cy.transparent_max_bounces=24
 r=scene.render
 r.threads_mode='FIXED';r.threads=max(1,(os.cpu_count() or 2)-1)
 r.resolution_x=1600;r.resolution_y=900;r.resolution_percentage=100
@@ -480,22 +647,26 @@ r.film_transparent=False
 scene.view_settings.view_transform='AgX'
 scene.view_settings.look='AgX - Medium High Contrast'
 scene.view_settings.exposure=-1.22
-args=sys.argv[sys.argv.index('--')+1:] if '--' in sys.argv else []
+args=opts.views_pos+[k.strip() for k in opts.views.split(',') if k.strip()]
 draft='draft' in args
 jobs=[k for k in args if k in views or k in details]
 if set(args)-{'draft',*jobs}:raise ValueError('Unknown view '+str(args))
 if not jobs:jobs=['front34','front','rear34','rear','left',*details]
 compose('front34')
-r.filepath=str(OUT/'front34.png')
+r.filepath=str(OUT/(prefix+'front34.png'))
 bpy.ops.object.select_all(action='DESELECT')
 bpy.context.view_layer.objects.active=objects['Door_L']
 bpy.context.preferences.filepaths.save_version=0
-bpy.ops.wm.save_as_mainfile(filepath=str(ROOT/'car23_painted.blend'))
+if look=='01':bpy.ops.wm.save_as_mainfile(filepath=str(ROOT/'car23_painted.blend'))
 if draft:
     cy.samples=6;r.resolution_percentage=65
 for name in jobs:
     compose(name)
-    r.filepath=str(OUT/(('draft_' if draft else '')+name+'.png'))
+    output=OUT/(prefix+('draft_' if draft else '')+name+'.png')
+    if output.exists() and output.stat().st_mtime_ns>=render_time:
+        print('Skipping',output.name,flush=True)
+        continue
+    r.filepath=str(output)
     print('Rendering',name,flush=True)
     bpy.ops.render.render(write_still=True)
 

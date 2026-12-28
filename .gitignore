@@ -15,3 +15,20 @@ __pycache__/
 # Local settings
 .claude/
 .env*
+
+# Heavy models inside the backup folders of 28 December; the build scripts next to them are kept
+work/car23/pre6/*.blend
+work/car23/t1/*.blend
+work/car23/f1/*.blend
+work/car23/w1/*.blend
+work/car23/c1/*.blend
+work/car23/s1/*.blend
+work/car23/b1/*.blend
+work/car23/q1/*.blend
+work/car23/i1/*.blend
+work/hound/[hmkfn][0-9]/*.blend
+work/hound/f1/*.glb
+
+# Scratch output of running jobs
+work/hound/Lout.txt
+work/hound/Lerr.txt
