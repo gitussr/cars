@@ -57,7 +57,11 @@ class InteriorWire {
                         if(z==0){sum+=249;continue;}
                         float a=shade[p]-wire[p];
                         if(px>2&&px<W-3&&py>2&&py<H-3){
-                            foreach(int delta in near)if(z-zbuf[p+delta]>3.2f){a=34;break;}
+                            // Ignore a continuous depth slope on receding surfaces.
+                            foreach(int delta in near){
+                                float step=z-zbuf[p+delta];
+                                if(step>3.2f && step-Math.Max(0,zbuf[p-delta]-z)>3.2f){a=34;break;}
+                            }
                         }
                         if(px>39&&px<W-40&&py>39&&py<H-40){
                             foreach(int delta in rays){
