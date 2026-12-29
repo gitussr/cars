@@ -40,7 +40,7 @@ These are targets. Reduce hidden parts, stitches, screws, seats and tyres first;
 - **Car 23:** its nose points to +Y in Blender. Turn the whole car 180 degrees about the vertical axis at the export root.
 - Leave out studio, floor, walls, cameras and lights. In `suv.blend`: collections `06 / Photo stations`, `07 / Softboxes`, `BH / Views`, `BH / Cabin lights`. In `car23.blend`: collection `Studio`, all lights, `Wall trim*`, and the light effects `Beam_*`, `TailGlow_*`, `Flame_Light_*`; make lights and flame in the game instead. The collections named "lighting receivers" are real car parts: keep them.
 - glTF cannot store Blender's procedural materials (16 in the SUV, 12 in car 23). Bake them to textures or replace them with plain values. Glass becomes a simple transparent material (see the example script).
-- **Must stay visible:** the fine leather grain on the SUV's steering wheel and dashboard top. Bake it as a normal map (with UVs), colour dark cocoa brown, about sRGB 74, 46, 33. The user asked for this specially. In `pictures/cockpit_leather.png` the grain was strengthened in the finished photo, not in the model, so the game needs a somewhat stronger normal map plus slight darkening in the creases to look the same from the driver's seat. `pictures/leather_close.png` shows the true model.
+- **Must stay visible:** the fine leather grain on the SUV's steering wheel and dashboard top. Bake it as a normal map (with UVs), colour dark cocoa brown, about sRGB 74, 46, 33. The user asked for this specially. In `pictures/cockpit.png` the grain was strengthened in the finished photo, not in the model, so the game needs a somewhat stronger normal map plus slight darkening in the creases to look the same from the driver's seat. `pictures/leather_close.png` shows the true model.
 - Textures: at most 2048 px for garage, 1024 px for drive. Car 23's side paintings may stay 4096 px in the garage file.
 
 ## Nodes to create, same names in all four files
@@ -56,7 +56,7 @@ These are targets. Reduce hidden parts, stitches, screws, seats and tyres first;
 
 Wheel radius: SUV 0.419 m, car 23 front 0.392 and rear 0.395 m.
 
-**Steering wheel, SUV:** object `D31 Steering wheel | 350 mm` with its stitches (a separate object) and the two `GT |` parts. Its origin is at 0,0,0, so move the pivot to the hub centre: (0.45, -0.294, 1.292) in Blender; it turns about the direction (0, 0.94, 0.342). **Car 23:** `D31   Steering wheel  |  350 mm`, pivot already right, turns about its local Y in Blender.
+**Steering wheel, SUV:** object `D31 Steering wheel | 350 mm` with its stitches (a separate object), `D31 | Steel spokes` and the two `GT |` parts. The spokes must stay shiny polished steel (`Spoke_Steel`: metallic 1, low roughness), as in `pictures/steering_wheel.png`. Its origin is at 0,0,0, so move the pivot to the hub centre: (0.45, -0.294, 1.292) in Blender; it turns about the direction (0, 0.94, 0.342). **Car 23:** `D31   Steering wheel  |  350 mm`, pivot already right, turns about its local Y in Blender.
 
 Optional, only if it is easy: car 23's needles (`D12 ... | pointer`, local Y), pedals (`C08`, local X) and gear lever (`C05`) have correct pivots and could be separate nodes. In the SUV the pivots of such parts sit at 0,0,0 and would have to be set first.
 
