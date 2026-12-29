@@ -7,7 +7,7 @@ canvas{display:block;touch-action:none}
 button{font:inherit;color:#eceef2;background:#20232b;border:1px solid #4a4f5c;padding:9px 14px;cursor:pointer}
 .g button+button{border-left:0}
 button[aria-pressed=true]{background:#eceef2;color:#14161b}
-#engine[aria-pressed=true]{background:#b3161b;border-color:#b3161b;color:#fff}
+#engine[aria-pressed=true],.held{background:#b3161b;border-color:#b3161b;color:#fff}
 button:focus-visible{outline:3px solid #e2474c;outline-offset:2px}
 #msg{position:fixed;top:16px;left:18px;background:#20232b;padding:6px 12px}
 body.clean #bar{opacity:0}body.clean #bar:focus-within{opacity:1}
@@ -19,7 +19,7 @@ body.clean #bar{opacity:0}body.clean #bar:focus-within{opacity:1}
 <div class="g" id="view"><button data-v="front">Front</button><button data-v="side">Side</button><button data-v="rear">Rear</button><button data-v="top">Top</button><button data-v="hound">Hound</button></div>
 <div class="g" id="light"><button data-v="bright">Bright</button><button data-v="dark">Studio</button><button data-v="night">Night</button></div>
 <div class="g" id="hound"><button data-v="silver">Silver</button><button data-v="gold">Gold</button><button data-v="none">No hound</button></div>
-<button id="engine" aria-pressed="false">Start engine</button>
+<div class="g"><button id="engine" aria-pressed="false">Start engine</button><button id="rev">Hold to rev</button><button id="horn">Hold for horn</button><button id="mute" aria-pressed="false">Mute</button></div>
 <button id="clean">Hide buttons (H)</button>
 </div>
 <script type="module">
@@ -27,6 +27,7 @@ import * as T from 'three';
 import {GLTFLoader} from '../game-export/lib/loaders/GLTFLoader.js';
 import {OrbitControls} from '../game-export/lib/controls/OrbitControls.js';
 import {setHound,houndEyes} from '../work/hound/hound-garage.js';
+import {CarSound} from '../sound/car-sound.js';
 const $=i=>document.getElementById(i),q=new URLSearchParams(location.search);
 const R=new T.WebGLRenderer({antialias:true});R.setPixelRatio(Math.min(devicePixelRatio,1.5));R.toneMapping=T.ACESFilmicToneMapping;document.body.prepend(R.domElement);
 const S=new T.Scene(),C=new T.PerspectiveCamera(32,1,.05,100),O=new OrbitControls(C,R.domElement);
@@ -74,7 +75,15 @@ fly={t:0,p0:C.position.clone(),p1:pos,q0:O.target.clone(),q1:t,a0:table.rotation
 function turn(v){turning=v;$('turn').setAttribute('aria-pressed',v)}
 $('turn').onclick=()=>turn(!turning);
 $('view').onclick=e=>e.target.dataset.v&&view(e.target.dataset.v);$('light').onclick=e=>e.target.dataset.v&&light(e.target.dataset.v);$('hound').onclick=e=>e.target.dataset.v&&car&&hound(e.target.dataset.v);
-$('engine').onclick=()=>{engine=!engine;$('engine').setAttribute('aria-pressed',engine);$('engine').textContent=engine?'Stop engine':'Start engine';lamps();eyes&&(engine?eyes.start():eyes.stop())};
+$('engine').onclick=()=>{engine=!engine;$('engine').setAttribute('aria-pressed',engine);$('engine').textContent=engine?'Stop engine':'Start engine';lamps();eyes&&(engine?eyes.start():eyes.stop());engineSound()};
+// Sound. A browser only allows it after a click, so everything is made on the first press.
+let ctx,volume,making,snd;
+const sound=()=>making??=(async()=>{ctx=new AudioContext();volume=ctx.createGain();volume.gain.value=$('mute').getAttribute('aria-pressed')==='true'?0:1;volume.connect(ctx.destination);const s=await CarSound.create(ctx,'suv');s.output.connect(volume);return snd=window.snd=s})().catch(e=>{making=null;$('msg').hidden=false;$('msg').textContent='No sound: '+e.message;throw e});
+async function engineSound(){const s=await sound();if(engine)s.start();else{s.throttle(0);s.stop()}}
+$('mute').onclick=()=>{const m=$('mute').getAttribute('aria-pressed')!=='true';$('mute').setAttribute('aria-pressed',m);if(volume)volume.gain.value=m?0:1};
+function hold(id,down,up){const b=$(id);let on=false;const d=async()=>{if(on)return;on=true;b.classList.add('held');const s=await sound();if(on)down(s)},u=()=>{if(!on)return;on=false;b.classList.remove('held');snd&&up(snd)};
+b.onpointerdown=e=>{b.setPointerCapture(e.pointerId);d()};b.onpointerup=b.onpointercancel=b.onblur=b.onkeyup=u;b.onkeydown=e=>{if((e.key===' '||e.key==='Enter')&&!e.repeat){e.preventDefault();d()}};b.oncontextmenu=e=>e.preventDefault()}
+hold('rev',s=>{if(!engine)$('engine').click();s.throttle(1)},s=>s.throttle(0));hold('horn',s=>s.horn(true),s=>s.horn(false));
 const clean=()=>document.body.classList.toggle('clean');$('clean').onclick=e=>{clean();e.target.blur()};addEventListener('keydown',e=>{if(e.key==='h'||e.key==='H')clean()});
 O.addEventListener('start',()=>fly=null);
 function size(){R.setSize(innerWidth,innerHeight);C.aspect=innerWidth/innerHeight;C.updateProjectionMatrix()}addEventListener('resize',size);size();

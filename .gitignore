@@ -33,3 +33,6 @@ work/hound/f1/*.glb
 # Scratch output of running jobs
 work/hound/Lout.txt
 work/hound/Lerr.txt
+
+# Sound files written by sound/render.mjs
+sound/wav/
