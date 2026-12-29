@@ -26,6 +26,7 @@ work/car23/s1/*.blend
 work/car23/b1/*.blend
 work/car23/q1/*.blend
 work/car23/i[0-9]/*.blend
+work/car23/j[0-9]/*.blend
 work/hound/[hmkfn][0-9]/*.blend
 work/hound/f1/*.glb
 
