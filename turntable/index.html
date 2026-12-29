@@ -10,16 +10,20 @@ button[aria-pressed=true]{background:#eceef2;color:#14161b}
 #engine[aria-pressed=true],.held{background:#b3161b;border-color:#b3161b;color:#fff}
 button:focus-visible{outline:3px solid #e2474c;outline-offset:2px}
 #msg{position:fixed;top:16px;left:18px;background:#20232b;padding:6px 12px}
-body.clean #bar{opacity:0}body.clean #bar:focus-within{opacity:1}
+#dial{position:fixed;top:14px;right:18px;display:flex;gap:22px;background:#20232b;padding:6px 14px;font-variant-numeric:tabular-nums}#dial[hidden]{display:none}#dial b{font-size:22px;font-weight:600}
+body.clean #dial{opacity:0}body.clean #bar{opacity:0}body.clean #bar:focus-within{opacity:1}
 </style>
 <script type="importmap">{"imports":{"three":"../game-export/lib/three.module.js"}}</script></head><body>
 <div id="msg" role="status">Loading car</div>
+<div id="dial" hidden><span><b id="rpm">0</b> rpm</span><span>Gear <b id="gear">N</b></span><span><b id="speed">0</b> km/h</span></div>
 <div id="bar">
 <button id="turn" aria-pressed="true">Turn</button>
-<div class="g" id="view"><button data-v="front">Front</button><button data-v="side">Side</button><button data-v="rear">Rear</button><button data-v="top">Top</button><button data-v="hound">Hound</button></div>
+<div class="g" id="view"><button data-v="front">Front</button><button data-v="side">Side</button><button data-v="rear">Rear</button><button data-v="top">Top</button><button data-v="hound">Hound</button><button data-v="logo">GT logo</button></div>
 <div class="g" id="light"><button data-v="bright">Bright</button><button data-v="dark">Studio</button><button data-v="night">Night</button></div>
 <div class="g" id="hound"><button data-v="silver">Silver</button><button data-v="gold">Gold</button><button data-v="none">No hound</button></div>
-<div class="g"><button id="engine" aria-pressed="false">Start engine</button><button id="rev">Hold to rev</button><button id="horn">Hold for horn</button><button id="mute" aria-pressed="false">Mute</button></div>
+<div class="g"><button id="engine" aria-pressed="false">Start engine</button><button id="cold">Cold start</button><button id="rev">Hold to rev</button><button id="race" aria-pressed="false">Race</button><button id="flame">Flame</button></div>
+<div class="g"><button id="horn">Hold for horn</button><button id="indicator" aria-pressed="false">Indicator</button><button data-p="door_open">Door open</button><button data-p="door_shut">Door shut</button><button data-p="lock">Lock</button><button data-p="gear_lever">Gear lever</button></div>
+<button id="mute" aria-pressed="false">Mute</button>
 <button id="clean">Hide buttons (H)</button>
 </div>
 <script type="module">
@@ -65,25 +69,37 @@ function light(v){const m=mode=modes[v];S.background=new T.Color(m.bg);S.fog=new
 function lamps(){const on=engine?(mode===modes.night?70:mode===modes.dark?45:12):0;beams.children.forEach(l=>{if(l.isSpotLight)l.intensity=on})}
 function hound(v){setHound(car,v);mark('hound',v)}
 const box=new T.Box3(),c0=new T.Vector3();
-function houndCentre(){const e=car?.getObjectByName('Emblem_Hound');if(!e)return new T.Vector3(0,1.25,2.2);const y=table.rotation.y;table.rotation.y=0;table.updateMatrixWorld(true);box.setFromObject(e).getCenter(c0);table.rotation.y=y;table.updateMatrixWorld(true);return c0.clone()}
+function centre(name,x,y0,z){const e=car?.getObjectByName(name);if(!e)return new T.Vector3(x,y0,z);const y=table.rotation.y;table.rotation.y=0;table.updateMatrixWorld(true);box.setFromObject(e).getCenter(c0);table.rotation.y=y;table.updateMatrixWorld(true);return c0.clone()}
 function view(v,now){const t=new T.Vector3(0,.7,0),p={front:[4.3,1.6,7.2],side:[8.5,1.4,0],rear:[-4.3,1.75,-7.2],top:[.01,12.5,.01]}[v];
-let pos;if(v==='hound'){t.copy(houndCentre());pos=t.clone().add(new T.Vector3(.62,.2,.62))}else pos=new T.Vector3(...p);
+let pos;if(v==='hound'){t.copy(centre('Emblem_Hound',0,1.25,2.2));pos=t.clone().add(new T.Vector3(.62,.2,.62))}else if(v==='logo'){t.copy(centre('Emblem_GT',0,1.1,-2.6));pos=t.clone().add(new T.Vector3(-.5,.16,-1.25))}else pos=new T.Vector3(...p);
 const k=C.aspect<1.2?1.2/C.aspect:1;pos.sub(t).multiplyScalar(k).add(t);
 if(turning&&v!=='front')turn(false);const a=Math.round(table.rotation.y/(2*Math.PI))*2*Math.PI;
-if(now){C.position.copy(pos);O.target.copy(t);return}
+if(now){table.rotation.y=a;C.position.copy(pos);O.target.copy(t);return}
 fly={t:0,p0:C.position.clone(),p1:pos,q0:O.target.clone(),q1:t,a0:table.rotation.y,a1:v==='front'&&turning?null:a}}
 function turn(v){turning=v;$('turn').setAttribute('aria-pressed',v)}
 $('turn').onclick=()=>turn(!turning);
 $('view').onclick=e=>e.target.dataset.v&&view(e.target.dataset.v);$('light').onclick=e=>e.target.dataset.v&&light(e.target.dataset.v);$('hound').onclick=e=>e.target.dataset.v&&car&&hound(e.target.dataset.v);
-$('engine').onclick=()=>{engine=!engine;$('engine').setAttribute('aria-pressed',engine);$('engine').textContent=engine?'Stop engine':'Start engine';lamps();eyes&&(engine?eyes.start():eyes.stop());engineSound()};
+const press=(id,v)=>$(id).setAttribute('aria-pressed',v);
+function setEngine(on){engine=on;press('engine',on);$('engine').textContent=on?'Stop engine':'Start engine';lamps();eyes&&(on?eyes.start():eyes.stop());if(!on)stopRace()}
+$('engine').onclick=()=>{setEngine(!engine);engineSound()};
 // Sound. A browser only allows it after a click, so everything is made on the first press.
 let ctx,volume,making,snd;
 const sound=()=>making??=(async()=>{ctx=new AudioContext();volume=ctx.createGain();volume.gain.value=$('mute').getAttribute('aria-pressed')==='true'?0:1;volume.connect(ctx.destination);const s=await CarSound.create(ctx,'suv');s.output.connect(volume);return snd=window.snd=s})().catch(e=>{making=null;$('msg').hidden=false;$('msg').textContent='No sound: '+e.message;throw e});
-async function engineSound(){const s=await sound();if(engine)s.start();else{s.throttle(0);s.stop()}}
+async function engineSound(cold){const s=await sound();if(engine)s.start(cold);else{s.throttle(0);s.stop()}}
+$('cold').onclick=async()=>{stopRace();const s=await sound();if(s.state.state!=='off'){s.throttle(0);s.stop();for(let i=0;i<60&&s.state.state!=='off';i++)await new Promise(r=>setTimeout(r,100))}setEngine(true);engineSound(true)};
+// Racing: full throttle through all gears, a lift at the end, then again from a standing start
+let racing=false,raceTime=-1;
+function stopRace(){if(!racing)return;racing=false;raceTime=-1;press('race',false);if(snd){snd.throttle(0);snd.gear(0)}}
+$('race').onclick=async()=>{if(racing)return stopRace();racing=true;raceTime=-1;press('race',true);const s=await sound();if(!engine){setEngine(true);engineSound()}};
+function race(d){if(!racing||snd?.state.state!=='running')return;const was=raceTime;raceTime=was<0?0:was+d;if(was<0){snd.gear(1);snd.throttle(1)}else if(was<33&&raceTime>=33)snd.throttle(0);else if(raceTime>=38)raceTime=-1}
+$('flame').onclick=async()=>(await sound()).flame();
+$('indicator').onclick=async()=>{const on=$('indicator').getAttribute('aria-pressed')!=='true';press('indicator',on);(await sound()).indicator(on)};
+document.querySelectorAll('[data-p]').forEach(b=>b.onclick=async()=>(await sound()).play(b.dataset.p));
+function dial(){const s=snd?.state;$('dial').hidden=!s||s.state==='off';if(!s)return;$('rpm').textContent=Math.round(s.rpm/10)*10;$('gear').textContent=s.gear||'N';$('speed').textContent=Math.round(s.speed)}
 $('mute').onclick=()=>{const m=$('mute').getAttribute('aria-pressed')!=='true';$('mute').setAttribute('aria-pressed',m);if(volume)volume.gain.value=m?0:1};
 function hold(id,down,up){const b=$(id);let on=false;const d=async()=>{if(on)return;on=true;b.classList.add('held');const s=await sound();if(on)down(s)},u=()=>{if(!on)return;on=false;b.classList.remove('held');snd&&up(snd)};
 b.onpointerdown=e=>{b.setPointerCapture(e.pointerId);d()};b.onpointerup=b.onpointercancel=b.onblur=b.onkeyup=u;b.onkeydown=e=>{if((e.key===' '||e.key==='Enter')&&!e.repeat){e.preventDefault();d()}};b.oncontextmenu=e=>e.preventDefault()}
-hold('rev',s=>{if(!engine)$('engine').click();s.throttle(1)},s=>s.throttle(0));hold('horn',s=>s.horn(true),s=>s.horn(false));
+hold('rev',s=>{if(!engine)$('engine').click();s.throttle(1)},s=>racing||s.throttle(0));hold('horn',s=>s.horn(true),s=>s.horn(false));
 const clean=()=>document.body.classList.toggle('clean');$('clean').onclick=e=>{clean();e.target.blur()};addEventListener('keydown',e=>{if(e.key==='h'||e.key==='H')clean()});
 O.addEventListener('start',()=>fly=null);
 function size(){R.setSize(innerWidth,innerHeight);C.aspect=innerWidth/innerHeight;C.updateProjectionMatrix()}addEventListener('resize',size);size();
@@ -91,8 +107,10 @@ light(q.get('light')||'dark');view('front',true);
 R.setAnimationLoop(t=>{const d=Math.min((t-last)/1000,.1);last=t;
 if(turning)table.rotation.y+=d*Math.PI*2/24;
 if(fly){fly.t=Math.min(1,fly.t+d/1.1);const s=fly.t*fly.t*(3-2*fly.t);C.position.lerpVectors(fly.p0,fly.p1,s);O.target.lerpVectors(fly.q0,fly.q1,s);if(fly.a1!==null)table.rotation.y=fly.a0+(fly.a1-fly.a0)*s;if(fly.t===1)fly=null}
-if(eyes){eyes.update(d);halos.forEach(s=>s.material.opacity=eyes.level*.55)}O.update();R.render(S,C)});
-try{car=(await new GLTFLoader().loadAsync(`../work/hound/turbobreak-suv-${q.get('car')||'garage'}-hound.glb?t=${Date.now()}`)).scene;table.add(car);hound(q.get('hound')||'silver');
+if(eyes){eyes.update(d);halos.forEach(s=>s.material.opacity=eyes.level*.55)}race(d);dial();O.update();R.render(S,C)});
+// The file with the GT logo if it is there, otherwise the one with only the hound
+const load=f=>new GLTFLoader().loadAsync(`../work/${f}.glb?t=${Date.now()}`),kind='turbobreak-suv-'+(q.get('car')||'garage');
+try{car=(await load(`badge/${kind}-gt`).catch(()=>load(`hound/${kind}-hound`))).scene;table.add(car);document.querySelector('[data-v=logo]').hidden=!car.getObjectByName('Emblem_GT');hound(q.get('hound')||'silver');
 const e=car.getObjectByName('Emblem_Hound_Eyes');
 if(e){eyes=houndEyes(car,2.2);table.updateMatrixWorld(true);
  // The lenses are one mesh: the two eye centres are the means of its left and right halves.
