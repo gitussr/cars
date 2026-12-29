@@ -1,0 +1,120 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Black Hound turntable</title>
+<style>
+body{margin:0;overflow:hidden;background:#0c0e12;color:#eceef2;font:15px/1.4 "Segoe UI",system-ui,sans-serif}
+canvas{display:block;touch-action:none}
+#bar{position:fixed;left:16px;right:16px;bottom:16px;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:center}
+.g{display:flex}
+button{font:inherit;color:#eceef2;background:#20232b;border:1px solid #4a4f5c;padding:9px 14px;cursor:pointer}
+.g button+button{border-left:0}
+button[aria-pressed=true]{background:#eceef2;color:#14161b}
+#engine[aria-pressed=true],.held{background:#b3161b;border-color:#b3161b;color:#fff}
+button:focus-visible{outline:3px solid #e2474c;outline-offset:2px}
+#msg{position:fixed;top:16px;left:18px;background:#20232b;padding:6px 12px}
+#dial{position:fixed;top:14px;right:18px;display:flex;gap:22px;background:#20232b;padding:6px 14px;font-variant-numeric:tabular-nums}#dial[hidden]{display:none}#dial b{font-size:22px;font-weight:600}
+body.clean #dial{opacity:0}body.clean #bar{opacity:0}body.clean #bar:focus-within{opacity:1}
+</style>
+<script type="importmap">{"imports":{"three":"../game-export/lib/three.module.js"}}</script></head><body>
+<div id="msg" role="status">Loading car</div>
+<div id="dial" hidden><span><b id="rpm">0</b> rpm</span><span>Gear <b id="gear">N</b></span><span><b id="speed">0</b> km/h</span></div>
+<div id="bar">
+<button id="turn" aria-pressed="true">Turn</button>
+<div class="g" id="view"><button data-v="front">Front</button><button data-v="side">Side</button><button data-v="rear">Rear</button><button data-v="top">Top</button><button data-v="hound">Hound</button><button data-v="logo">GT logo</button></div>
+<div class="g" id="light"><button data-v="bright">Bright</button><button data-v="dark">Studio</button><button data-v="night">Night</button></div>
+<div class="g" id="hound"><button data-v="silver">Silver</button><button data-v="gold">Gold</button><button data-v="none">No hound</button></div>
+<div class="g"><button id="engine" aria-pressed="false">Start engine</button><button id="cold">Cold start</button><button id="rev">Hold to rev</button><button id="race" aria-pressed="false">Race</button><button id="flame">Flame</button></div>
+<div class="g"><button id="horn">Hold for horn</button><button id="indicator" aria-pressed="false">Indicator</button><button data-p="door_open">Door open</button><button data-p="door_shut">Door shut</button><button data-p="lock">Lock</button><button data-p="gear_lever">Gear lever</button></div>
+<button id="mute" aria-pressed="false">Mute</button>
+<button id="clean">Hide buttons (H)</button>
+</div>
+<script type="module">
+import * as T from 'three';
+import {GLTFLoader} from '../game-export/lib/loaders/GLTFLoader.js';
+import {OrbitControls} from '../game-export/lib/controls/OrbitControls.js';
+import {setHound,houndEyes} from '../work/hound/hound-garage.js';
+import {CarSound} from '../sound/car-sound.js';
+const $=i=>document.getElementById(i),q=new URLSearchParams(location.search);
+const R=new T.WebGLRenderer({antialias:true});R.setPixelRatio(Math.min(devicePixelRatio,1.5));R.toneMapping=T.ACESFilmicToneMapping;document.body.prepend(R.domElement);
+const S=new T.Scene(),C=new T.PerspectiveCamera(32,1,.05,100),O=new OrbitControls(C,R.domElement);
+O.enableDamping=true;O.maxPolarAngle=1.54;O.minDistance=.6;O.maxDistance=18;
+
+// Soft boxes for the paint and chrome to reflect. Each light mode has its own room.
+const P=new T.PMREMGenerator(R);
+function room(base,boxes){const s=new T.Scene();s.add(new T.Mesh(new T.SphereGeometry(20,32,16),new T.MeshBasicMaterial({color:new T.Color(...base),side:T.BackSide})));
+for(const [x,y,z,w,h,c] of boxes){const m=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({color:new T.Color(...c),side:T.DoubleSide}));m.position.set(x,y,z);m.lookAt(0,.6,0);s.add(m)}
+return P.fromScene(s,.015).texture}
+const w=n=>[n,n,n*1.03];
+const modes={
+bright:{bg:0xb4b8bf,floor:0x9a9ea6,rough:.85,exp:1,env:room([.55,.56,.58],[[0,9,0,9,3,w(9)],[-9,4,0,12,3,w(5)],[9,4,0,12,3,w(5)],[0,3,11,8,2,w(4)],[0,3,-11,8,2,w(4)]])},
+dark:{bg:0x101217,floor:0x1b1e25,rough:.45,exp:1.05,env:room([.05,.054,.065],[[0,9,0,11,1.6,w(12)],[-9,3.4,0,14,1.1,w(8)],[9,3.4,0,14,1.1,w(8)],[-5,2.6,10,4,1,w(7)],[5,2.6,10,4,1,w(7)],[0,3,-11,7,.9,w(7)]])},
+night:{bg:0x090c13,floor:0x12161e,rough:.3,exp:1.15,env:room([.035,.05,.085],[[0,9,0,10,1.8,[5,7,12]],[-9,3.6,0,13,1,[3,4.4,8]],[9,3.6,0,13,1,[3,4.4,8]],[-5,3,10,3,.9,[3,4,7]],[5,3.4,10,2,.7,[4,2.2,1]],[0,3,-11,7,.8,[3,4,7]]])}};
+
+const table=new T.Group();S.add(table);
+const ground=new T.Mesh(new T.CircleGeometry(30,64),new T.MeshStandardMaterial());ground.rotation.x=-Math.PI/2;ground.position.y=-.13;S.add(ground);
+const disc=new T.Mesh(new T.CylinderGeometry(3.45,3.5,.12,128),new T.MeshStandardMaterial());disc.position.y=-.061;table.add(disc);
+const ringMat=new T.MeshStandardMaterial({color:0xc9ced8,metalness:1,roughness:.25});
+const ring=new T.Mesh(new T.TorusGeometry(3.44,.014,8,160),ringMat);ring.rotation.x=Math.PI/2;table.add(ring);
+const ticks=new T.InstancedMesh(new T.BoxGeometry(.016,.004,.11),ringMat,72),M=new T.Object3D();
+for(let i=0;i<72;i++){const a=i/72*Math.PI*2;M.position.set(Math.sin(a)*3.3,.002,Math.cos(a)*3.3);M.rotation.y=a;M.scale.z=i%6?.55:1.3;M.updateMatrix();ticks.setMatrixAt(i,M.matrix)}table.add(ticks);
+const cv=document.createElement('canvas');cv.width=128;cv.height=256;const g=cv.getContext('2d');g.filter='blur(9px)';g.fillRect(28,30,72,196);
+const shadow=new T.Mesh(new T.PlaneGeometry(3.6,7.2),new T.MeshBasicMaterial({map:new T.CanvasTexture(cv),transparent:true,opacity:.85,depthWrite:false}));shadow.rotation.x=-Math.PI/2;shadow.position.y=.005;table.add(shadow);
+const beams=new T.Group();for(const x of[-.85,.85]){const l=new T.SpotLight(0xdcebff,0,28,.5,.7);l.position.set(x,.85,2.8);l.target.position.set(x*1.3,0,10);beams.add(l,l.target)}table.add(beams);
+
+// A soft halo around each lit eye, because this page has no bloom effect.
+const hc=document.createElement('canvas');hc.width=hc.height=64;const h=hc.getContext('2d'),hg=h.createRadialGradient(32,32,0,32,32,32);hg.addColorStop(0,'rgba(255,40,20,1)');hg.addColorStop(.25,'rgba(255,10,5,.45)');hg.addColorStop(1,'rgba(255,0,0,0)');h.fillStyle=hg;h.fillRect(0,0,64,64);
+const haloMap=new T.CanvasTexture(hc),halos=[];
+
+let car,eyes,turning=true,engine=false,mode,last=0,fly;
+const mark=(id,v)=>[...$(id).children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));
+function light(v){const m=mode=modes[v];S.background=new T.Color(m.bg);S.fog=new T.Fog(m.bg,13,28);S.environment=m.env;R.toneMappingExposure=m.exp;for(const f of[ground,disc]){f.material.color.set(m.floor);f.material.roughness=m.rough}disc.material.color.multiplyScalar(1.25);lamps();mark('light',v)}
+function lamps(){const on=engine?(mode===modes.night?70:mode===modes.dark?45:12):0;beams.children.forEach(l=>{if(l.isSpotLight)l.intensity=on})}
+function hound(v){setHound(car,v);mark('hound',v)}
+const box=new T.Box3(),c0=new T.Vector3();
+function centre(name,x,y0,z){const e=car?.getObjectByName(name);if(!e)return new T.Vector3(x,y0,z);const y=table.rotation.y;table.rotation.y=0;table.updateMatrixWorld(true);box.setFromObject(e).getCenter(c0);table.rotation.y=y;table.updateMatrixWorld(true);return c0.clone()}
+function view(v,now){const t=new T.Vector3(0,.7,0),p={front:[4.3,1.6,7.2],side:[8.5,1.4,0],rear:[-4.3,1.75,-7.2],top:[.01,12.5,.01]}[v];
+let pos;if(v==='hound'){t.copy(centre('Emblem_Hound',0,1.25,2.2));pos=t.clone().add(new T.Vector3(.62,.2,.62))}else if(v==='logo'){t.copy(centre('Emblem_GT',0,1.1,-2.6));pos=t.clone().add(new T.Vector3(-.5,.16,-1.25))}else pos=new T.Vector3(...p);
+const k=C.aspect<1.2?1.2/C.aspect:1;pos.sub(t).multiplyScalar(k).add(t);
+if(turning&&v!=='front')turn(false);const a=Math.round(table.rotation.y/(2*Math.PI))*2*Math.PI;
+if(now){table.rotation.y=a;C.position.copy(pos);O.target.copy(t);return}
+fly={t:0,p0:C.position.clone(),p1:pos,q0:O.target.clone(),q1:t,a0:table.rotation.y,a1:v==='front'&&turning?null:a}}
+function turn(v){turning=v;$('turn').setAttribute('aria-pressed',v)}
+$('turn').onclick=()=>turn(!turning);
+$('view').onclick=e=>e.target.dataset.v&&view(e.target.dataset.v);$('light').onclick=e=>e.target.dataset.v&&light(e.target.dataset.v);$('hound').onclick=e=>e.target.dataset.v&&car&&hound(e.target.dataset.v);
+const press=(id,v)=>$(id).setAttribute('aria-pressed',v);
+function setEngine(on){engine=on;press('engine',on);$('engine').textContent=on?'Stop engine':'Start engine';lamps();eyes&&(on?eyes.start():eyes.stop());if(!on)stopRace()}
+$('engine').onclick=()=>{setEngine(!engine);engineSound()};
+// Sound. A browser only allows it after a click, so everything is made on the first press.
+let ctx,volume,making,snd;
+const sound=()=>making??=(async()=>{ctx=new AudioContext();volume=ctx.createGain();volume.gain.value=$('mute').getAttribute('aria-pressed')==='true'?0:1;volume.connect(ctx.destination);const s=await CarSound.create(ctx,'suv');s.output.connect(volume);return snd=window.snd=s})().catch(e=>{making=null;$('msg').hidden=false;$('msg').textContent='No sound: '+e.message;throw e});
+async function engineSound(cold){const s=await sound();if(engine)s.start(cold);else{s.throttle(0);s.stop()}}
+$('cold').onclick=async()=>{stopRace();const s=await sound();if(s.state.state!=='off'){s.throttle(0);s.stop();for(let i=0;i<60&&s.state.state!=='off';i++)await new Promise(r=>setTimeout(r,100))}setEngine(true);engineSound(true)};
+// Racing: full throttle through all gears, a lift at the end, then again from a standing start
+let racing=false,raceTime=-1;
+function stopRace(){if(!racing)return;racing=false;raceTime=-1;press('race',false);if(snd){snd.throttle(0);snd.gear(0)}}
+$('race').onclick=async()=>{if(racing)return stopRace();racing=true;raceTime=-1;press('race',true);const s=await sound();if(!engine){setEngine(true);engineSound()}};
+function race(d){if(!racing||snd?.state.state!=='running')return;const was=raceTime;raceTime=was<0?0:was+d;if(was<0){snd.gear(1);snd.throttle(1)}else if(was<33&&raceTime>=33)snd.throttle(0);else if(raceTime>=38)raceTime=-1}
+$('flame').onclick=async()=>(await sound()).flame();
+$('indicator').onclick=async()=>{const on=$('indicator').getAttribute('aria-pressed')!=='true';press('indicator',on);(await sound()).indicator(on)};
+document.querySelectorAll('[data-p]').forEach(b=>b.onclick=async()=>(await sound()).play(b.dataset.p));
+function dial(){const s=snd?.state;$('dial').hidden=!s||s.state==='off';if(!s)return;$('rpm').textContent=Math.round(s.rpm/10)*10;$('gear').textContent=s.gear||'N';$('speed').textContent=Math.round(s.speed)}
+$('mute').onclick=()=>{const m=$('mute').getAttribute('aria-pressed')!=='true';$('mute').setAttribute('aria-pressed',m);if(volume)volume.gain.value=m?0:1};
+function hold(id,down,up){const b=$(id);let on=false;const d=async()=>{if(on)return;on=true;b.classList.add('held');const s=await sound();if(on)down(s)},u=()=>{if(!on)return;on=false;b.classList.remove('held');snd&&up(snd)};
+b.onpointerdown=e=>{b.setPointerCapture(e.pointerId);d()};b.onpointerup=b.onpointercancel=b.onblur=b.onkeyup=u;b.onkeydown=e=>{if((e.key===' '||e.key==='Enter')&&!e.repeat){e.preventDefault();d()}};b.oncontextmenu=e=>e.preventDefault()}
+hold('rev',s=>{if(!engine)$('engine').click();s.throttle(1)},s=>racing||s.throttle(0));hold('horn',s=>s.horn(true),s=>s.horn(false));
+const clean=()=>document.body.classList.toggle('clean');$('clean').onclick=e=>{clean();e.target.blur()};addEventListener('keydown',e=>{if(e.key==='h'||e.key==='H')clean()});
+O.addEventListener('start',()=>fly=null);
+function size(){R.setSize(innerWidth,innerHeight);C.aspect=innerWidth/innerHeight;C.updateProjectionMatrix()}addEventListener('resize',size);size();
+light(q.get('light')||'dark');view('front',true);
+R.setAnimationLoop(t=>{const d=Math.min((t-last)/1000,.1);last=t;
+if(turning)table.rotation.y+=d*Math.PI*2/24;
+if(fly){fly.t=Math.min(1,fly.t+d/1.1);const s=fly.t*fly.t*(3-2*fly.t);C.position.lerpVectors(fly.p0,fly.p1,s);O.target.lerpVectors(fly.q0,fly.q1,s);if(fly.a1!==null)table.rotation.y=fly.a0+(fly.a1-fly.a0)*s;if(fly.t===1)fly=null}
+if(eyes){eyes.update(d);halos.forEach(s=>s.material.opacity=eyes.level*.55)}race(d);dial();O.update();R.render(S,C)});
+// The file with the GT logo if it is there, otherwise the one with only the hound
+const load=f=>new GLTFLoader().loadAsync(`../work/${f}.glb?t=${Date.now()}`),kind='turbobreak-suv-'+(q.get('car')||'garage');
+try{car=(await load(`badge/${kind}-gt`).catch(()=>load(`hound/${kind}-hound`))).scene;table.add(car);document.querySelector('[data-v=logo]').hidden=!car.getObjectByName('Emblem_GT');hound(q.get('hound')||'silver');
+const e=car.getObjectByName('Emblem_Hound_Eyes');
+if(e){eyes=houndEyes(car,2.2);table.updateMatrixWorld(true);
+ // The lenses are one mesh: the two eye centres are the means of its left and right halves.
+ e.traverse(m=>{if(!m.isMesh)return;const a=m.geometry.attributes.position,v=new T.Vector3();for(const side of[-1,1]){const s=new T.Vector3();let n=0;m.geometry.computeBoundingBox();const mid=m.geometry.boundingBox.getCenter(new T.Vector3());for(let i=0;i<a.count;i++){v.fromBufferAttribute(a,i);if(Math.sign(v.x-mid.x)===side){s.add(v);n++}}if(!n)continue;const sp=new T.Sprite(new T.SpriteMaterial({map:haloMap,transparent:true,opacity:0,blending:T.AdditiveBlending,depthWrite:false}));sp.position.copy(s.divideScalar(n));sp.position.z+=.004;const k=.03/m.getWorldScale(v).x;sp.scale.set(k,k,1);m.add(sp);halos.push(sp)}})}
+$('msg').hidden=true;if(q.get('view'))view(q.get('view'),true);if(q.has('engine'))$('engine').click();document.title='Black Hound turntable, ready'}
+catch(e){$('msg').textContent='Could not load the car: '+e.message;console.error(e)}
+</script></body></html>

@@ -26,6 +26,7 @@ Pictures: `front34`, `rear34`, new close-up `tyre`, `exhaust_flame`, 1600x900.
 2. A small dent on each front wing top near the windscreen corner, and a sharp crease on the wing above and outside each headlight: smooth continuous surface, even reflections.
 3. Rear bumper corners: thick slab ends standing off the body, with a sharp edge. Drawn (`rear34.png`): the bumper flows round the corner flush with the quarter panel and tapers to a small wedge.
 4. Ripples below the pillar slots on the rear quarter, and the straight step between body side and shoulder strips seen from above.
+5. Seen from the side just ahead of the rear tyre (`t1/paint/exhaust_flame.png`): an open black wedge between the sill end and the lower front end of the rear flare, and the flare end is a loose flat flap. Close the gap and let the flare end run cleanly into the sill. Keep the new tyres, pipe ends and flame exactly as they are.
 Side outline and side curve means must not get worse. Pictures: `front34`, `front`, `rear34`, `light_front`, `light_rear`, 1600x900.
 
 End with a summary under 12 lines: done, and what still looks wrong.

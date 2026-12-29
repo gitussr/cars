@@ -1,0 +1,55 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Turbobreak car sounds</title>
+<style>
+body{margin:0;background:#101217;color:#eceef2;font:16px/1.45 "Segoe UI",system-ui,sans-serif}
+main{max-width:760px;margin:0 auto;padding:28px 20px 60px}
+h1{font-size:26px;margin:0 0 20px}h2{font-size:16px;margin:26px 0 8px}
+.r{display:flex;flex-wrap:wrap;gap:8px}
+button{font:inherit;color:#eceef2;background:#20232b;border:1px solid #4a4f5c;padding:11px 16px;cursor:pointer;touch-action:manipulation;user-select:none}
+button[aria-pressed=true]{background:#eceef2;color:#14161b}
+#engine[aria-pressed=true],.held{background:#b3161b!important;border-color:#b3161b;color:#fff}
+button:focus-visible,input:focus-visible{outline:3px solid #e2474c;outline-offset:2px}
+#dial{display:flex;gap:32px;align-items:baseline;margin:18px 0 6px;font-variant-numeric:tabular-nums}
+#dial b{font-size:40px;font-weight:600}
+#track{height:12px;background:#20232b}#bar{height:100%;width:0;background:#eceef2}#bar.red{background:#e2474c}
+label{display:flex;gap:12px;align-items:center;margin-top:12px}input{flex:1;accent-color:#e2474c}
+p{color:#b4b9c4;margin:8px 0}#lamp{width:14px;height:14px;border-radius:50%;background:#3a2a10;align-self:center}#lamp.on{background:#ffa51f}
+</style></head><body><main>
+<h1>Turbobreak car sounds</h1>
+<div class="r" id="car"><button data-v="suv">Black Hound SUV</button><button data-v="race23">Race Car 23</button></div>
+<h2>Engine type</h2>
+<div class="r" id="type"><button data-v="v8">V8</button><button data-v="i4">4 cylinders</button><button data-v="i6">6 in line</button><button data-v="v12">V12</button></div>
+<div id="dial"><span><b id="rpm">0</b> rpm</span><span>Gear <b id="gear">N</b></span><span><b id="speed">0</b> km/h</span></div>
+<div id="track"><div id="bar"></div></div>
+<h2>Engine</h2>
+<div class="r"><button id="engine" aria-pressed="false">Start engine</button><button id="cold">Cold start</button><button id="rev">Hold to rev</button><button id="race" aria-pressed="false">Race</button><button id="flame">Flame</button><button id="heart" aria-pressed="false">Heartbeat</button></div>
+<label>Throttle <input id="gas" type="range" min="0" max="1" step=".01" value="0"></label>
+<label>Volume <input id="vol" type="range" min="0" max="1" step=".01" value="1"></label>
+<h2>Car</h2>
+<div class="r"><button id="horn">Hold for horn</button><button id="indicator" aria-pressed="false">Indicator</button><span id="lamp"></span><button data-p="hound">Hound</button><button data-p="door_open">Door open</button><button data-p="door_shut">Door shut</button><button data-p="lock">Lock</button><button data-p="gear_lever">Gear lever</button></div>
+<p id="msg" role="status"></p>
+</main><script type="module">
+import {CarSound} from './car-sound.js';import {CARS} from './engine-core.js';
+const $=i=>document.getElementById(i),pick={car:'suv',type:CARS.suv.engine};let ctx,vol,snd,busy,racing=0;
+const mark=(id,v)=>[...$(id).children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));mark('car',pick.car);mark('type',pick.type);
+async function ready(){if(snd)return snd;if(busy)return busy;return busy=(async()=>{try{if(!ctx){ctx=new AudioContext();vol=ctx.createGain();vol.gain.value=+$('vol').value;vol.connect(ctx.destination)}
+await ctx.resume();const s=await CarSound.create(ctx,pick.car,pick.type);s.output.connect(vol);s.heartbeat($('heart').getAttribute('aria-pressed')==='true');snd=window.snd=s;return s}catch(e){$('msg').textContent='No sound: '+e.message;throw e}finally{busy=null}})()}
+const press=(id,v)=>$(id).setAttribute('aria-pressed',v);
+function reset(){if(snd){snd.dispose();snd=null}racing=0;press('race',false);press('engine',false);press('indicator',false);$('engine').textContent='Start engine';$('gas').value=0}
+for(const id of['car','type'])$(id).onclick=async e=>{const v=e.target.dataset.v;if(!v||pick[id]===v)return;const on=snd&&snd.state.state!=='off';pick[id]=v;mark(id,v);if(id==='car'){pick.type=CARS[v].engine;mark('type',pick.type)}reset();if(on)startIt(false)};
+async function startIt(cold){const s=await ready();s.start(cold);press('engine',true);$('engine').textContent='Stop engine'}
+$('engine').onclick=()=>{if($('engine').getAttribute('aria-pressed')==='true'){snd.throttle(0);snd.stop();press('engine',false);$('engine').textContent='Start engine';racing=0;press('race',false);$('gas').value=0}else startIt()};
+$('cold').onclick=()=>{reset();startIt(true)};
+function hold(id,down,up){const b=$(id);let on=false;const d=async e=>{if(on||e.repeat)return;on=true;b.classList.add('held');const s=await ready();if(on)down(s)},u=()=>{if(!on)return;on=false;b.classList.remove('held');snd&&up(snd)};
+b.onpointerdown=e=>{b.setPointerCapture(e.pointerId);d(e)};b.onpointerup=b.onpointercancel=u;b.onblur=u;b.onkeydown=e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();d(e)}};b.onkeyup=u;b.oncontextmenu=e=>e.preventDefault()}
+hold('rev',async s=>{if(s.state.state==='off')await startIt(false);s.throttle(1)},s=>s.throttle(+$('gas').value));
+hold('horn',s=>s.horn(true),s=>s.horn(false));
+$('gas').oninput=()=>snd&&snd.throttle(+$('gas').value);$('vol').oninput=()=>vol&&(vol.gain.value=+$('vol').value);
+$('race').onclick=async()=>{if(racing){racing=0;snd.throttle(0);snd.gear(0);press('race',false);return}await startIt(false);press('race',true);racing=performance.now()+(snd.state.state==='running'?200:2600)};
+$('heart').onclick=()=>{const on=$('heart').getAttribute('aria-pressed')!=='true';press('heart',on);snd&&snd.heartbeat(on)};
+$('flame').onclick=async()=>(await ready()).flame();
+$('indicator').onclick=async()=>{const s=await ready(),on=$('indicator').getAttribute('aria-pressed')!=='true';press('indicator',on);s.indicator(on)};
+document.querySelectorAll('[data-p]').forEach(b=>b.onclick=async()=>(await ready()).play(b.dataset.p));
+// The race: full throttle, lift for a corner, full throttle again
+let last=-1;function race(t){const s=(t-racing)/1000;if(s<0){last=-1;return}const h=pick.car==='suv',c=s%(h?38:16),g=h?(c<33?1:0):c<11?1:c<12.6?0:1;if(last<0)snd.gear(1);if(g!==last){snd.throttle(g);last=g}}
+(function draw(){requestAnimationFrame(draw);if(racing&&snd)race(performance.now());const s=snd?.state??{rpm:0,gear:0,speed:0};$('rpm').textContent=Math.round(s.rpm/10)*10;$('gear').textContent=s.gear||'N';$('speed').textContent=Math.round(s.speed);const r=s.rpm/CARS[pick.car].redline;$('bar').style.width=Math.min(100,r*92)+'%';$('bar').className=r>.92?'red':'';$('lamp').className=snd?.lampLit?'on':''})();
+</script></body></html>

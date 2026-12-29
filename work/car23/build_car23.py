@@ -135,13 +135,13 @@ def width(u):
         wing=892-25*smooth((X(u)-186)/235)
         return mix(wing,w,smooth((X(u)-542)/298))
     return w
-def high(u):
+def raw_high(u):
     x=X(u)
     if x<795:
         return mix(noseheight(u),bonnet(u)+26*(1-smooth((x-450)/336)),smooth((x-143)/65))
-    if x<1386:
+    if x<1540:
         z=mix(bonnet(U(795)),Z(270),smooth((x-795)/105))
-        return mix(z,deckline(u),smooth((x-1342)/44))
+        return mix(z,deckline(u)+24*exp(-((x-1442)/59)**2),smooth((x-1333)/95))
     if x<2054:return mix(deckline(u),taildeck(u),smooth((x-1770)/90))
     return mix(taildeck(u),tailcurve(deck_station(u)),smooth((x-2054)/15))
 
@@ -157,23 +157,43 @@ def side_station(u):
 def low(u):
     if u<U(300):return damline(side_station(u))
     if u<U(846):return rocker(u)
-    if u<U(1446):return sill(u)-55
+    if u<U(1446):return mix(sill(u)-55,tailbottom(U(1446)),smooth((X(u)-1370)/76))
     return tailbottom(side_station(u))
-def edge(u):
+def raw_edge(u):
     x=X(u)
     if x<882:
         v=ridge(side_station(u))-26
         v=mix(Z(371),v,smooth((x-99)/110))
+        # Follow the swept crown with a progressively deeper corner radius.
+        lead=cap(u,700)-mix(13,47,smooth((x-99)/97))
+        v=mix(lead,v,smooth((x-161)/149))
         return mix(v,doorhead(u)-29,smooth((x-748)/134))
-    if x<1386:return doorhead(u)-29
-    # Roll the quarter panel up above the intake, fading out before the arch.
-    rise=18*smooth((x-1393)/31)*(1-smooth((x-1442)/65))
-    return mix(deckline(side_station(u))-mix(29,18,smooth((x-1390)/90)),Z(330),smooth((x-2010)/96))+rise
+    if x<1360:return doorhead(u)-29
+    # A single smooth crest clears the upper corners of the quarter duct.
+    blend=smooth((x-1360)/45)
+    limit=deckline(u)-16+18*exp(-((x-1440)/62)**2)
+    q=mix(doorhead(u)-29,limit,blend)
+    return mix(q,Z(330),smooth((x-2010)/96))
 def waist(u):return min(edge(u)-38,crease(u))
-def wing_swell(u):
-    # Grow the shoulder gradually ahead of the tyre, then lose the
-    # extra width before the door cut.
-    return 58*smooth((X(u)-281)/181)*(1-smooth((X(u)-562)/168))
+def fair_profile(fn,lo,hi,sigma):
+    # Filter in elevation station, independently of irregular mesh spacing.
+    # Blend to the original rails at both ends to retain the panel joins.
+    r=3*sigma
+    xs=np.arange(lo-r,hi+r+1)
+    kernel=np.exp(-.5*(np.arange(-r,r+1)/sigma)**2)
+    ys=np.convolve([fn(U(x)) for x in xs],kernel/kernel.sum(),'valid')
+    def sample(u):
+        x=X(u)
+        if not lo<x<hi:return fn(u)
+        w=smooth(min(x-lo,hi-x)/(1.6*sigma))
+        return mix(fn(u),np.interp(x,xs[r:-r],ys),w)
+    return sample
+
+high=fair_profile(fair_profile(raw_high,240,970,32),1230,1690,23)
+def wing_width(u):
+    x=X(u)
+    return width(u)+58*smooth((x-281)/181)*(1-smooth((x-562)/168))
+fair_width=fair_profile(wing_width,205,875,38)
 def flank(u,z):
     t=sat((z-low(u))/(edge(u)-low(u)))
     bow=smooth((U(296)-u)/(U(296)-U0))
@@ -182,17 +202,17 @@ def flank(u,z):
         roll=mix(19,74,smooth((X(u)-356)/395))
         # Roll the cheek in below the lamp, following the chin in plan.
         cheek=12+27*(1-smooth((z-461)/143))+109*(1-smooth((z-255)/203))
-        return width(u)+wing_swell(u)-roll*(1-t)**3-9*(2*t-1)**2+3*exp(-((z-waist(u))/22)**2)-bow*cheek
+        return fair_width(u)-roll*(1-t)**3-9*(2*t-1)**2+3*exp(-((z-waist(u))/22)**2)-bow*cheek
     swell=14*smooth((X(u)-1430)/156)*(1-smooth((X(u)-1815)/184))
-    return width(u)+swell*(.7+.3*t)-74*(1-t)**3-9*(2*t-1)**2+3*exp(-((z-waist(u))/22)**2)-bow*(16+25*(1-t))-rear*15
+    return fair_width(u)+swell*(.7+.3*t)-74*(1-t)**3-9*(2*t-1)**2+3*exp(-((z-waist(u))/22)**2)-bow*(16+25*(1-t))-rear*15
 noseplan=tr.plan_nose('bonnet.lip')
 tailplan=tr.plan_nose('tail.bumper')
 def sweep(u,x):
     a=abs(x)
-    off=noseplan(min(a,520))+77*smooth((a-520)/222)
+    off=mix(noseplan(min(a,520)),75+.36*(a-520)+.00015*(a-520)**2,smooth((a-390)/130))
     return deck_station(u)+off*smooth((U(270)-u)/(U(270)-U0))-35*(a/700)**3*smooth((u-U(1900))/(U1-U(1900)))
-def cap(u,x):
-    a=abs(x);z=high(u)
+def hood_profile(u):
+    z=high(u)
     if u<U(882):
         # The lip sweeps aft toward the wings. Use its actual station
         # for the rolled leading edge, fading to the side elevation.
@@ -201,13 +221,28 @@ def cap(u,x):
         fall=(bonnet(sweep(U0,700))-high(U0))*exp(-(station-sweep(U0,700))/77)
         stop=rim-fall
         v=stop-12*smooth((X(u)-126)/115)
-        # Carry the crown into the cowl with a level tangent at the shoulder.
-        v=mix(v,ridge(u),smooth((X(u)-639)/85))
-        v=mix(v,bonnet(u)-9,smooth((X(u)-715)/130))
-        v=mix(v,z-5,smooth((X(u)-800)/82))
-        stop=mix(stop,bonnet(u),smooth((X(u)-610)/140))
-        return z+(v-z)*min(1,a/608)**2+smooth((a-608)/92)*(stop-v)
+        # Blend out the hood channel before the windscreen. The old
+        # channel dived to the shut line and ended abruptly at the A post.
+        k=smooth((X(u)-560)/225)
+        # Keep a shallow, continuous shut channel along the hood. Carry
+        # its depth uniformly into the cowl without the local depression.
+        v=mix(v-15*smooth((X(u)-108)/170),z-28,k)
+        v=mix(v,z-5,smooth((X(u)-749)/133))
+        stop=mix(stop,z-5,k)
+        return v,stop
+    return z-5,z-5
+
+channel=fair_profile(lambda u:hood_profile(u)[0],205,958,35)
+crest=fair_profile(lambda u:hood_profile(u)[1],205,958,37)
+def cap(u,x):
+    a=abs(x);z=high(u)
+    if u<U(958):
+        v=channel(u)
+        # A single convex return from the shut line to the wing crown.
+        section=z+(v-z)*min(1,a/600)**2+(1-(1-sat((a-600)/100))**2)*(crest(u)-v)
+        return mix(section,z-5*(a/700)**2,smooth((X(u)-816)/142))
     return z-5*(a/700)**2
+edge=fair_profile(fair_profile(raw_edge,230,975,38),1250,1650,21)
 def crown(u,x):return sweep(u,x),x,cap(u,x)
 def sidepoint(u,s,z):
     y=flank(u,z)
@@ -220,12 +255,25 @@ def shoulder(u,s,t):
     run=sin(a)
     if u>U(1886):
         run=mix(run,1-cos(a),smooth((X(u)-1886)/218))
-    return mix(j,q,run),s*mix(x,y,sin(a)),mix(h,z,cos(a))
+    # Increase curvature towards the side and match the side tangent.
+    fall=1-cos(a)
+    slope=(flank(u,h-2)-y)*.5
+    blend=smooth((X(u)-202)/135)*(1-smooth((X(u)-1930)/130))
+    offset=blend*slope*(z-h)*fall*(1-fall)
+    return mix(j,q,run),s*(mix(x,y,sin(a))-offset),mix(h,z,cos(a))
 
 def arch_rows(u,c,s):
     n='front' if c=='F' else 'rear'
     outer=rail(n+'.arch.outer',56)
     inner=rail(n+'.arch.opening',56,(295,541) if u<0 else (1471,557),(699,591) if u<0 else (1861,569))
+    # Fair the traced rails before constructing either the rolled lip or
+    # the surrounding sheet, so their common border remains coincident.
+    def fair_arch(path):
+        p=np.array(path,float)
+        for _ in range(5):
+            p[1:-1]+=.23*(p[:-2]-2*p[1:-1]+p[2:])
+        return p
+    inner,outer=map(fair_arch,(inner,outer))
     rows=[]
     for i,((a,b),(j,h)) in enumerate(zip(inner,outer)):
         jplan=tr.plan['ellipse_guides'][n+'.rim']['fitted']['center'][0]+(j-u)/P
@@ -292,6 +340,22 @@ def body():
                 a=liner(i,back[i],1)
                 j,x,h=rows[i][-1]
                 b=(j+(-42 if i==0 else 42),s*696,a[2])
+                if not i and u>0:
+                    # Follow the entire lip, including its inner return, down
+                    # into the rounded rocker instead of spanning it with a chord.
+                    path=rows[0][::-1]+[lerp(rows[0][0],back[0],v) for v in steps(9)[1:]]
+                    foot=np.array([(q,s*(abs(y)-17),252) for q,y,z in path])
+                    for k,(q,y,z) in enumerate(path):
+                        if k<=11:
+                            foot[k]=[q,s*mix(730,760,(q-j)/(path[12][0]-j)),h-46]
+                        else:
+                            foot[k]=lerp(foot[11],(q,s*569,h-46),(k-11)/10)
+                    def blendfoot(k,t):
+                        q,y,z=lerp(path[k],foot[k],t)
+                        offset=np.interp(t,[0,.17,.42,.67,.87,1],[0,17,29,25,14,0])
+                        return q,y+s*offset*(1-smooth(k/13)),z
+                    grid([[blendfoot(k,t) for k in range(len(path))] for t in [0,.17,.42,.67,.87,1]],rev=s<0)
+                    continue
                 if i and u>0:
                     b=(j,s*683,h-8)
                     a=(a[0],a[1],h-9)
@@ -412,7 +476,7 @@ def body():
         append(cuts[R,0])
         panel('Fender_R',cuts[R,1],column(U1),16)
         part('Shoulder_'+l)
-        grid([[shoulder(j,s,t) for t in steps(8)] for j in rail],rev=s>0)
+        grid([[shoulder(j,s,t) for t in steps(16)] for j in rail],rev=s>0)
         mark('shoulder',[shoulder(j,s,0) for j in rail if j>=U(1386)])
         mark('bonnet.edge',[shoulder(j,s,0) for j in rail if j<U(795)])
         mark('fender.ridge',[shoulder(j,s,.5) for j in rail if j<U(865)])
@@ -435,12 +499,12 @@ def body():
         part('Door_Trim_'+l)
         for front,col in [(True,A),(False,B)]:
             path=[sidepoint(j,s,h) for j,h in col[2:]]
-            for t in steps(8)[:-1][::-1]:
+            for t in steps(16)[:-1][::-1]:
                 j=shut(front,shoulder(col[-1][0],s,t)[2])
                 path.append(shoulder(j,s,t))
             tube(path,4.3,8)
             mark('door.cut',path)
-            mark('door.front.plan' if front else 'door.back.plan',path[-10:])
+            mark('door.front.plan' if front else 'door.back.plan',path[-18:])
         line('door.sill',[sidepoint(j,s,sill(j)) for j in samples([shut(True,334),shut(False,335)],32)],3,8)
     for a,b,n in [(U0,U(770),'Hood'),(U(770),U(1867),'Belt'),(U(1867),U1,'Trunk')]:
         part(n)
@@ -464,10 +528,36 @@ def finish():
         m.from_pydata((v*.001-np.array(ob.parent.location)).tolist(),[],q.tolist())
         m.update()
         assert not m.validate(verbose=False),name
+        if name.startswith('Tyre_'):
+            assert len(q)<=24000
+            zones=m.attributes.new('Rubber zone','INT','FACE')
+            zones.data.foreach_set('value',np.array(tyre_zones[name],dtype=np.int32))
         ob.show_wire=True;ob.show_all_edges=True
         assert len(m.polygons)==len(q) and all(p.loop_total==4 for p in m.polygons)
         counts[name]=len(q)
         allv.append(v);allf.append(q+start);start+=len(v)
+    # Share the lighting normal at the common rail of each independently
+    # painted door, shoulder and quarter. Keep panel cuts and rivets separate.
+    for s,l in S:
+        names=['Shoulder_'+l,'Fender_F'+l,'Fender_R'+l,'Door_'+l]
+        normals={}
+        for name in names:
+            mesh=bpy.data.objects[name].data
+            for point in mesh.vertices:
+                key=tuple(round(a,6) for a in point.co)
+                if name==names[0]:normals[key]=point.normal.copy()
+                elif key in normals:
+                    n=point.normal.copy()
+                    if n.dot(normals[key])<0:n.negate()
+                    normals[key]=(normals[key]+n).normalized()
+        for name in names:
+            mesh=bpy.data.objects[name].data
+            mesh.shade_smooth()
+            adjusted=[]
+            for point in mesh.vertices:
+                n=normals.get(tuple(round(a,6) for a in point.co))
+                adjusted.append((0,0,0) if n is None else tuple(n if n.dot(point.normal)>0 else -n))
+            mesh.normals_split_custom_set_from_vertices(adjusted)
     v=np.vstack(allv);q=np.vstack(allf)
     print(len(q),'quads',len(counts),'meshes',v.min(0),v.max(0),flush=True)
     for screen in bpy.data.screens:
@@ -542,6 +632,73 @@ def block(o,r,bevel=.24,n=16):
     skin(rows,True)
 def rim(path,r=4,n=8):tube(path,r,n,True)
 
+tyre_zones={}
+
+def casing(u,x,z,W,B,s,code):
+    # Each pitch shares its channel floor with both neighbouring lands.
+    # Zone 0 is moulded sidewall, 1 is recessed rubber, 2 is road contact.
+    zones=tyre_zones['Tyre_'+code]=[]
+    pitch=2*pi*z/60
+    phases=(1.6,10,pitch-10,pitch-1.6)
+    def strip(rows,zone,wrap=False,reverse=False):
+        start=len(faces)
+        grid(rows,wrap,rev=(s*side>0)^reverse)
+        zones.extend([zone]*(len(faces)-start))
+    def point(y,r,t):
+        a=t/z
+        return u+r*cos(a),s*(x+side*y),z+r*sin(a)
+    def ring(y,r,shift=0,lift=0):
+        return [point(y+(lift if k in (1,2) else 0),r,i*pitch+t+shift)
+                for i in range(60) for k,t in enumerate(phases)]
+    def crown(y):return z-3*(y/(.6*W))**2
+    inner,outer=.16*W,.50*W
+    shoulder=[(outer+5,crown(outer+5),.05),(W-61,z-4,.16),(W-46,z-8,.32),
+              (W-32,z-14,.48),(W-21,z-22,.67),(W-13,z-33,.84),
+              (W-8,z-44,.94),(W-5,z-55,.98)]
+    wall=[(W-4,z-61,0),(W-3,z-64,0),(W-4,325,0),(W-2,323,0),
+          (W-1.6,320,1.35),(W-1.4,304,1.35),(W-1,301,0),(W,299,0),
+          (W-1.5,297,0),(W,295,0),(W-3,284,0),(W-2,281,0),
+          (W-2,276,0),(W-9,270,0),(B-8,251,0)]
+    middle=[(y,crown(y),.03) for y in np.linspace(inner+5,outer-5,5)]
+    for side in (-1,1):
+        # The centre of each chevron leads as it enters the contact patch.
+        def land(profile,start,sweep):
+            last=len(profile)-1
+            def sample(j,k,i,level=0):
+                y,r,n=profile[j]
+                m=sqrt(1-n*n)
+                f=j/last
+                shift=start-sweep*(.64*f+.36*f*f)
+                depth=(8-3*f**4 if profile is shoulder else 8,1.25,0)[level]
+                inset=(0,.85,2.05)[level]
+                along=inset*((j==0)-(j==last))
+                t=i*pitch+phases[k]+shift+inset*((k==0)-(k==3))
+                return point(y-n*depth+m*along,r-m*depth-n*along,t)
+            border=([(0,k) for k in range(4)]+[(j,3) for j in range(1,last+1)]
+                    +[(last,k) for k in (2,1,0)]+[(j,0) for j in range(last-1,0,-1)])
+            for i in range(60):
+                strip([[sample(j,3,i),sample(j,0,(i+1)%60)] for j in range(last+1)],1)
+                loops=[[sample(j,k,i,h) for j,k in border] for h in range(3)]
+                strip(loops[:2],1,True)
+                strip(loops[1:],2,True)
+                strip([[sample(j,k,i,2) for k in range(4)] for j in range(last+1)],2)
+            return [[sample(j,k,i) for i in range(60) for k in range(4)] for j in (0,last)]
+        a,b=land(middle,0,25)
+        c,d=land(shoulder,-25,10)
+        e=inner-5
+        rib=[ring(y,crown(y)-h) for y,h in [(0,0),(e*.53,0),(e-2,0),(e-.8,1.25),(e,8)]]
+        strip(rib[:4],2,True)
+        strip([rib[-2],rib[-1],a],1,True)
+        strip([b,c],1,True)
+        # Flat outer mould face for the raised white lettering. Keep the
+        # inner sidewall, bead seat and shoulder transition as moulded.
+        profile=wall if side<0 else [
+            (W-4,z-61,0),(W-2,z-64,0),(W-1,327,0),(W-1,276,0),
+            *wall[-2:]]
+        strip([d]+[ring(y,r,-35,h) for y,r,h in profile],0,True)
+        if side==1:strip([ring(B-8,251,-35),ring(-(B-8),251,-35)],0,True)
+    return [(y,r) for y,r,h in wall[::-1]]+[(y,r) for y,r,n in shoulder[::-1]]+[(y,r) for y,r,n in middle[::-1]]
+
 def wheels():
     for u,c,x,z,w,rw in axles:
         for s,l in S:
@@ -551,17 +708,9 @@ def wheels():
                 lathe((u+j,s*(x+d),z+h),(0,s,0),profile,N,caps,loop)
             component('Tyre')
             W=w/2;B=rw/2
-            # One continuous casing. Four channels follow the shallow crown.
-            half=[(B-8,251),(B+3,260),(W-7,274),(W-2,291),(W,309),
-                  (W-1,324),(W-5,341),(W-12,356),(W-22,369),
-                  (W-34,379),(W-48,z-7),(W-61,z-4)]
-            for y in [.50*W,.16*W]:
-                for offset,depth in [(15,0),(6,0),(4,2),(3,8),(-3,8),(-4,2),(-6,0),(-15,0)]:
-                    half.append((y+offset,z-3*((y+offset)/(.6*W))**2-depth))
+            half=casing(u,x,z,W,B,s,code)
             profile=[(-a,b) for a,b in half]+[(0,z)]+half[::-1]
-            # Continuous grooves with rounded shoulders.
             rows=[[(u+r*cos(a),s*(x+y),z+r*sin(a)) for a in angles(112)] for y,r in profile]
-            grid(rows,True,True,rev=s<0)
             n='front' if u<0 else 'rear'
             for j in [0,56]:
                 mark(n+'.tyre.section',[r[j] for r in rows])
@@ -623,7 +772,7 @@ def wheels():
             for key,radius,d in [('rim',190.5,B),('rim.inner',bead,B-42),('hub',67,B-37),('hub.cap',28,B-25)]:
                 r=radius*scale
                 mark(n+'.'+key,[(u+r*cos(t),s*(x+d),z+r*sin(t)) for t in angles(36 if key.startswith('hub') else 72)+[0]])
-            for k in (3,4,5):
+            for k in (5,7,9):
                 mark(n+'.tyre.section',[(u+half[k][1]*cos(t),s*(x+half[k][0]),z+half[k][1]*sin(t)) for t in angles(112)+[0]])
             mark(n+'.tyre.section',[(u,s*(x+d),z-r) for d,r in [*[(a,b) for a,b in half],(0,z)]])
             for d in (W,-W):
@@ -678,7 +827,7 @@ def sided(p,s):return p[0],s*p[1],p[2]
 def cabin():
     fs=np.linspace(-1,1,37)
     part('Roof')
-    xs=samples([982,1040,1220,1390,1487,1500],13)
+    xs=samples([982,1040,1220,1390,1487,1500],8)
     grid([[roof(U(x),f) for f in fs] for x in xs],rev=True)
     mark('roof.edge',[roof(U(x),0) for x in xs])
     mark('roof.section',[roof(U(1220),f) for f in fs])
@@ -727,7 +876,11 @@ def cabin():
         arc=banks[0][:-1]+[x for x in xs if x<=1390]
         start=[outerroof(x) for x in arc]
         end=[sidewin(mix(904,1047,(x-792)/190) if x<982 else X(outerroof(x)[0])+15*(1-smooth((x-982)/80))) for x in arc]
-        strip(start,end)
+        # Round over the gutter into the window reveal, keeping both rails.
+        def gutter_point(p,q,t):
+            u,x,z=lerp(p,q,t)
+            return sided((u,x+2.4*sin(pi*t),z+1.6*sin(pi*t)),s)
+        grid([[gutter_point(p,q,t) for t in steps(7)] for p,q in zip(start,end)],rev=s<0)
         mark('window.outer', [sided(p,s) for p in end])
         mark('gutter',[sided(p,s) for p in start])
         mark('roof.plan',[sided(p,s) for p in start if X(p[0])>=1040])
@@ -860,6 +1013,16 @@ def cabin():
         corner=outerroof(792)
         strip([corner,sidewin(904)],[(U(858),696,corner[2]-22),foot(904)],4)
 
+ramp_path=tr.path('bonnet.scoop')
+ramp_lip=U(ramp_path[tr.pick(ramp_path,(495,224)),0])
+ramp_start=ramp_lip-(336-top('bonnet.ramp')[:,0].min())*P
+ramp_width=span('bonnet.ramp')
+def pressed(u,x):
+    j,x,h=crown(u,x)
+    t=sat((u-ramp_start)/(ramp_lip-ramp_start))
+    rise=t**3*(10-15*t+6*t*t)*(1-smooth((u-ramp_lip)/64))
+    return j,x,h+6*rise*(1-min(1,abs(x)/200)**2)**3
+
 def deck(n,a,b):
     if n=='Belt':
         for s,l in S:
@@ -874,13 +1037,22 @@ def deck(n,a,b):
             mid=LEAD+P*((ar[:,0].min()+ar[:,0].max())/2-tr.tip)+14
             d=(np.ptp(ar[:,0])-9)*P/2
             cut.append((mid-d,mid+d))
-    us=samples([a]+[x for pair in cut for x in pair]+[b],29)
-    xs=samples([-600,-461,-308,0,308,461,600],31)
+    keys=[a]+[x for pair in cut for x in pair]+[b]
+    if hood:
+        # The ramp and bonnet tile a single sheet with identical boundary
+        # vertices. Extend the press under the grille and fade to flat there.
+        keys=sorted(keys+[ramp_start,ramp_lip+64])
+        us=samples(keys,14)
+        xs=samples([-600,-461,-308,-200,-65,0,65,200,308,461,600],9)
+    else:
+        us=samples(keys,29)
+        xs=samples([-600,-461,-308,0,308,461,600],31)
     def surface(u,x):
         t=(u-a)/(b-a)
         if hood:
             w=shutwidth(mix(180,660,t))
-            j=u-(55-48*(x/600)**2)*t**9
+            # Keep the cutouts registered with the unwarped louvre frames.
+            j=u-(55-48*(x/600)**2)*smooth((u-cut[-1][1])/(b-cut[-1][1]))
         else:
             w=mix(outerroof(1844)[1],631,t)
             j=u
@@ -890,7 +1062,15 @@ def deck(n,a,b):
     for i,j in zip(us,us[1:]):
         gap=any(lo<=i<hi for lo,hi in cut)
         for row in ([xs[:xs.index(-461)+1],xs[xs.index(-308):xs.index(308)+1],xs[xs.index(461):]] if gap else [xs]):
-            grid([[crown(*surface(u,x)) for x in row] for u in [i,j]],rev=True)
+            if hood and ramp_start<=i<ramp_lip+64 and 0 in row:
+                l,r=row.index(-200),row.index(200)
+                part('Scoop_Ramp','FRONT')
+                grid([[pressed(*surface(u,x)) for x in row[l:r+1]] for u in [i,j]],rev=True)
+                part(n)
+                pieces=[row[:l+1],row[r:]]
+            else:pieces=[row]
+            for piece in pieces:
+                grid([[crown(*surface(u,x)) for x in piece] for u in [i,j]],rev=True)
     part('Hood_Seam' if hood else 'Trunk_Seam')
     end=b if hood else a
     for s,l in S:
@@ -905,9 +1085,9 @@ def deck(n,a,b):
             mark('deck',[crown(*lerp(surface(j,600*s),(j,s*700),.2)) for j in us[:9]])
     part('Shoulder_Deck')
     for s,l in S:
-        grid([[crown(*lerp(surface(j,600*s),(j,s*700),t)) for t in steps(5)] for j in us],rev=s>0)
+        grid([[crown(*lerp(surface(j,600*s),(j,s*700),t)) for t in steps(12)] for j in us],rev=s>0)
     part('Cowl' if hood else 'Rear_Deck')
-    grid([[crown(mix(j,end+(3 if hood else -3),t),x) for j,x in [surface(end,x) for x in xs]] for t in steps(3)])
+    grid([[crown(mix(j,end if hood else end-3,t),x) for j,x in [surface(end,x) for x in xs]] for t in steps(4)])
     if not hood:return
     part('Hood_Louvres','FRONT')
     for s,l in S:
@@ -924,9 +1104,9 @@ def deck(n,a,b):
 
 def equipment():
     part('Hood_Scoop','FRONT')
-    a=tr.path('bonnet.scoop')
+    a=ramp_path
     ztop=tr.graph(a[:tr.pick(a,(731,258))+1])
-    lip=U(a[tr.pick(a,(495,224)),0])
+    lip=ramp_lip
     back=U(a[:,0].max())
     w=span('bonnet.scoop')
     def intake(t):
@@ -960,17 +1140,13 @@ def equipment():
         tube([meshpoint(x,t) for x in samples([-165,165],12)],1.7,6)
     part('Scoop_Ramp','FRONT')
     # Plan supplies the ramp length ahead of the scoop.
-    lo=lip-(336-top('bonnet.ramp')[:,0].min())*P
+    lo=ramp_start
     def ramp(t,f):
         j=mix(lo,lip-5,t)+23*(1-t)**4*f**4
-        x=f*(span('bonnet.ramp')-6+5*t)
-        u,x,h=crown(j,x)
-        rib=3*exp(-((abs(f)-.33)/.076)**2)
-        return u,x,h+smooth(t/.13)*(3+rib+4*(1-smooth((abs(f)-.42)/.11)))*(1-smooth((abs(f)-.87)/.13))
-    grid([[ramp(t,f) for f in samples([-1,-.91,-.52,-.43,0,.43,.52,.91,1],.15)] for t in steps(35)],rev=True)
+        return pressed(j,f*(ramp_width-6+5*t))
     for f in [-.90,-.33,0,.33,.90]:
         p=[ramp(t,f) for t in steps(35)]
-        line('bonnet.ramp',p,2,6)
+        mark('bonnet.ramp',p)
         if abs(f)==.33:mark('bonnet.rib',p)
     for t in [0,.8,1]:
         q=[ramp(t,f) for f in samples([-1,-.91,-.52,-.43,0,.43,.52,.91,1],.15)]
@@ -1018,6 +1194,10 @@ def equipment():
         skin(rows,True,rev=s<0)
         mark('mirror',[r[7] for r in rows[:14]]+[r[21] for r in rows[13::-1]]+[rows[0][7]])
         mark('mirror.face',rows[14]+rows[14][:1])
+
+def chin_station(x,z):
+    # Common section for the valance and the upper face of the air dam.
+    return U(139)+85*(abs(x)/660)**4+18+.08*(z-300)-.0016*(z-300)**2
 
 def ends():
     for front,u,sign in [(True,U0,-1),(False,U1,1)]:
@@ -1098,23 +1278,35 @@ def ends():
             def return_row(t):
                 origin=sidepoint(u,s,mix(bottom,low(u),t))
                 row=[]
-                for f in steps(32):
+                for f in steps(192 if front else 32):
                     # Match the rounded low corners of the face ring.
                     start=face(s*706*min(1,f*32/26),bottom)
                     if f>26/32:
                         start=lerp(start,sidepoint(u,s,bottom),sin((f*32-26)*pi/12))
                     v=mix(abs(start[1])/flank(u,bottom),f,smooth(t/.5)*.38)
                     if front:
-                        # Roll the intake surround and chin in a single sheet.
+                        # The pocket follows a rounded, tapered opening in
+                        # the grille plane. Roll its lower edge into the chin.
                         z=mix(bottom,Z(594),t)
-                        x=s*v*flank(u,origin[2])
-                        # Close the pocket around the outer return of the intake.
-                        pocket=93*smooth(t/.24)*(1-smooth((t-.56)/.115))*(1-smooth((v-.70)/.115))
-                        cheek=smooth((v-.59)/.21)*(1-smooth((v-.84)/.16))
-                        j=U(134)+pocket+61*v**4-45*cheek*smooth((.90-t)/.28)
-                        roll=sat((t-.675)/.325)
-                        j+=24-52*sin(pi*roll)+26*roll**4
-                        j-=24*(1-smooth((t-.52)/.15))
+                        dz=z-Z(546)
+                        y=abs(start[1])
+                        a=min(y,706)
+                        # Offset the same rounded rectangle as the grille bezel.
+                        radius=39
+                        dx=a/(1+.021*dz/46*(a/664)**4)-637
+                        dh=abs(dz)-19
+                        dist=sqrt(max(dx,0)**2+max(dh,0)**2)+min(max(dx,dh),0)-radius
+                        pocket=86*(1-smooth((dist+17)/27))
+                        j=chin_station(a,z)+pocket+max(0,279-z)*.45
+                        if f>26/32:
+                            # Tangent return into the side below the bumper.
+                            angle=(f*32-26)*pi/12
+                            out=sin(angle)
+                            y=mix(706,abs(origin[1]),out)
+                            z=mix(z,origin[2],1-cos(angle))
+                            j=mix(j,origin[0],1-cos(angle))+17*out*(1-out)
+                        row.append(lerp(start,(j,s*y,z),smooth(t/.17)) if t<.17 else (j,s*y,z))
+                        continue
                     else:
                         x=s*v*flank(u,origin[2])
                         v=mix(v,f,smooth((f-.72)/.28)*smooth(t/.52))
@@ -1123,20 +1315,21 @@ def ends():
                         # Roll under the bumper, maintaining the side cutback.
                         j=U(2108)-61*t-53*t*t-30*v**3
                         j-=116*smooth(t/.4)*(1-smooth((abs(x)-180)/48))
-                    p=lerp((j,x,z),origin,v**6 if front else (f**4 if f<.75 else mix(.75**4,1,(f-.75)*4)))
+                    p=lerp((j,x,z),origin,f**4 if f<.75 else mix(.75**4,1,(f-.75)*4))
                     row.append(lerp(start,p,smooth(t/.28)) if t<.28 else p)
                 return row
-            patch=[return_row(t) for t in steps(29 if front else 14)]
+            patch=[return_row(t) for t in steps(72 if front else 14)]
             grid(patch,rev=front==(s<0))
             bottomrim=patch[-1]+[sidepoint(j,s,low(j)) for j in stations[1:]]
             def roll(p,t):
                 j,x,z=p
                 a=t*pi/2
                 d=smooth((abs(j)-abs(stop))/235)
-                return j-sign*42*d*(1-cos(a)),x*(1-.15*(1-cos(a))),z-(12 if front else 9)*sin(a)
+                taper=.035 if front else .15
+                return j-sign*42*d*(1-cos(a)),x*(1-taper*(1-cos(a))),z-(12 if front else 9)*sin(a)
             hem=[[roll(p,t) for p in bottomrim] for t in steps(6)]
             grid(hem,rev=front==(s<0))
-            target=[(j-sign*37,x*.91,z+93) for j,x,z in hem[-1]]
+            target=[(j-sign*37,x*.91,z+(93-56*(1-smooth((abs(x)-550)/140)) if front else 93)) for j,x,z in hem[-1]]
             grid([[lerp(p,q,t) for p,q in zip(hem[-1],target)] for t in steps(4)],rev=front==(s<0))
             grid([[lerp(row[-1],(row[-1][0]-sign*37,row[-1][1]*.91,row[-1][2]+93),t) for row in hem] for t in steps(4)])
             mark('dam' if front else 'tail.lower',bottomrim)
@@ -1185,17 +1378,19 @@ def ends():
                     v=x*(1+.021*y/H*(x/W)**4)
                     return (U(139)+85*(v/660)**4-o-.45*y,v,z+y)
                 rim_shape=[(17,-63),(17,-9),(12,0),(4,0),(0,-5),(-2,-50)] if H>60 else [(12,-83),(12,-19),(10,-11),(5,-9),(0,-14),(-2,-68)]
-                lip=[[grille(x,y,d+e) for x,y in rr(W+q,H+q,(31 if H>60 else 27)+q,34,4,5)] for q,e in rim_shape]
+                lip=[[grille(x,y,d+e) for x,y in rr(W+q,H+q,(31 if H>60 else 27)+q,34,4,5 if H>60 else 12)] for q,e in rim_shape]
                 grid(lip,True,rev=True)
                 if H<=60:
-                    closing_grid(lip[-1],-36,39,9,False)
+                    closing_grid(lip[-1],-40,46,16,False)
                     grid([lip[0],lip[-1]],True,rev=True)
                 mark('grille.outer' if H>60 else 'intake',lip[1]+lip[1][:1])
                 if H>60:mark('grille.inner',lip[4]+lip[4][:1])
                 for j in range(-int((W-8)/38),int((W-8)/38)+1):
                     tube([grille(j*38,y,d-17) for y in [-H,0,H]],1.6,5)
                 for j in range(-int((H-4)/18),int((H-4)/18)+1):
-                    tube([grille(x,j*18,d-16) for x in samples([-W,W],74)],1.5,5)
+                    y=j*18
+                    reach=W if H>60 else W-27+sqrt(27**2-max(0,abs(y)-H+27)**2)
+                    tube([grille(x,y,d-16) for x in samples([-reach,reach],74 if H>60 else 25)],1.5,5)
             for s,l in S:
                 part('Intake_Uprights','FRONT')
                 posts=[[(U(141)+a-21*t,s*155+b,Z(574)+t*115) for a,b in rr(38,31,14,4,4,3)] for t in steps(6)]
@@ -1245,21 +1440,33 @@ def ends():
             # Each control polygon runs from the inboard top to the lower heel.
             def section_at(x):
                 a=abs(x)
-                end=smooth((a-663)/97)
+                angle=min(pi/2,max(0,(a-653)/110))
+                end=1-cos(angle)
+                run=max(0,a-653-110*pi/2)
                 cut=1-smooth((a-190)/45)
-                inset=7*(a/680)**2+112*(max(0,a-708)/86)**2
-                center=[(-150,610),(-66,610),(-16,603),(-1,585),(0,565),
-                        (-5,551),(-18,523),(-61,469),(-104,453),(-155,453)]
-                notch=[(-150,610),(-66,610),(-16,603),(-1,585),(0,574),
+                inset=7*(min(a,653)/680)**2
+                center=[(-123,636),(-65,640),(-12,637),(0,627),(0,606),
+                        (-12,565),(-34,528),(-81,469),(-113,443),(-136,443)]
+                notch=[(-123,636),(-65,640),(-12,637),(0,627),(0,604),
                        (-6,566),(-19,561),(-43,560),(-111,560),(-155,560)]
-                tip=[(-144,641),(-79,641),(-14,636),(0,623),(-1,599),
-                     (-12,569),(-32,533),(-79,478),(-117,445),(-141,443)]
+                tip=[(-48,634),(-26,634),(-7,630),(-1,624),(0,615),
+                     (-2,601),(-7,585),(-18,563),(-32,552),(-46,553)]
                 poly=[lerp(lerp(c,n,cut),e,end) for c,n,e in zip(center,notch,tip)]
                 row=[]
                 # Relief in the lower face for the recessed towing ring.
                 relief=27*(1-smooth((abs(x-463)-20)/46))
                 def surface(j,h):
-                    return ub+j-inset-relief*(1-smooth((h-518)/59)),x,h
+                    # Drop the upper roll below the bezels, keeping the plate
+                    # notch and the outer return at their traced heights.
+                    h-=55*smooth((a-242)/180)*(1-smooth((a-760)/120))*sat((h-443)/197)
+                    if a<=653:
+                        return ub+j-inset-relief*(1-smooth((h-518)/59)),x,h
+                    # Sweep the section about the quarter. Its lower edge
+                    # follows the tumble of the body below the tail lamps.
+                    radius=159+j
+                    station=ub-inset-159+radius*cos(angle)-run
+                    side=653+radius*sin(angle)-end*(.21*(617-h)+.58*run)
+                    return station,math.copysign(side,x),h
                 for i,p in enumerate(poly):
                     r=.12 if i in (4,5) else .36
                     a0=lerp(p,poly[i-1],r)
@@ -1270,15 +1477,14 @@ def ends():
                     j,h=lerp(a1,poly[(i+1)%len(poly)],.22)
                     row.append(surface(j,h))
                 return row
-            xs=samples([0,190,202,213,224,235,401,421,444,463,482,505,525,663,685,708,729,749,763,775,785,790,794],17)
+            xs=samples([0,190,202,213,224,235,401,421,444,463,482,505,525,653,*np.linspace(660,826,25),834,842,851,860,870,880],17)
             rows=[section_at(x) for x in [-a for a in xs[:0:-1]]+xs]
-            for idx,sgn in [(0,-1),(-1,1)]:
-                A=np.array(rows[idx]);C=A.mean(0)
-                more=[list(C+(A-C)*r+[0,sgn*d,0]) for d,r in [(5,.974),(9,.88),(12,.73),(13,.56)]]
-                rows=more[::-1]+rows if idx==0 else rows+more
             skin(rows,True)
             for key,d in [('tail.bumper',0),('rear.upper',1),('rear.lower',-1)]:
                 mark(key,[max(row,key=lambda p:p[2]*d if d else p[0]) for row in rows])
+            # Include the full-depth side profile before the swept return.
+            full=rows[len(rows)//2+xs.index(401)]
+            mark('tail.bumper',full+full[:1])
             mark('tail.bumper',rows[-4]+rows[-4][:1])
             part('Plate_Recess','REAR')
             def plate(x,z,d):
@@ -1295,8 +1501,8 @@ def ends():
                     lathe(plate(x,z,-19),(1,0,0),[(-34,10),(0,10),(3,7)],12,True,key='plate.bolt.centres')
             for s,l in S:
                 part('Rear_Bumper','REAR')
-                lathe((ub-28,557*s,519),(1,0,0),[(-17,22),(14,22),(16,18)],16,True,key='bumper.light')
-                lathe((ub-78,557*s,608),(0,0,1),[(-15,11),(4,11),(6,8)],12,True,key='bumper.bolt.centres')
+                lathe((ub-42,557*s,519),(1,0,0),[(-17,22),(14,22),(16,18)],16,True,key='bumper.light')
+                lathe((ub-78,557*s,583),(0,0,1),[(-15,11),(4,11),(6,8)],12,True,key='bumper.bolt.centres')
             eye=[(ub-50+23*sin(a),463+31*cos(a),488+31*sin(a)) for a in angles(24)]
             rim(eye,8)
             mark('tow.eye',eye+eye[:1])
@@ -1332,17 +1538,22 @@ def chin():
     mark('splitter',[min(row,key=lambda p:p[0]) for row in rows])
     for row in [rows[0],rows[-1],rows[len(rows)//2]]:
         mark('splitter.section',row+row[:1])
+    part('Air_Dam','FRONT')
     def dam(t,f):
         a=abs(t)
         j=mix(LEAD+156+202*a**6,U(153)+230*a**6,f)+38*sin(pi*f)
         width=mix(W-17,718+135*a**6,smooth(f))
-        return j,t*width,mix(bottom+20+6*a*a,Z(591)+118*a**10,f)
-    grid([[dam(t,f) for t in samples([-1,-.87,0,.87,1],.025)] for f in steps(10)],rev=True)
+        x=t*width
+        z=mix(bottom+20+6*a*a,Z(591)+118*a**10,f)
+        weight=smooth((z-142)/100)*(1-smooth((abs(x)-707)/146))
+        # Let the two skins cross once under the lip without coplanar faces.
+        return mix(j,chin_station(x,z)+.19*(z-270),weight),x,z
+    grid([[dam(t,f) for t in samples([-1,-.87,0,.87,1],.0125)] for f in steps(24)],rev=True)
     for s,l in S:
         # Run the side plate up to the same section as the arch lip.
         seam=sidepoint(U(275.17),s,Z(541))
         side=[]
-        for f in steps(10):
+        for f in steps(24):
             row=[]
             for t in steps(6):
                 foot=lerp(dam(s,0),(U(264),s*857,bottom+25),t)
@@ -1352,11 +1563,11 @@ def chin():
             side.append(row)
         grid(side,rev=s<0)
         mark('splitter.side',[r[-1] for r in side]+side[-1][::-1])
-        mark('splitter.side',[dam(s,f) for f in steps(10)])
+        mark('splitter.side',[dam(s,f) for f in steps(24)])
         mark('splitter.side',[dam(s*t,1) for t in steps(31)])
         bolts=[]
         for i,k in [(6,2),(9,4)]:
-            p=side[i][k]
+            p=side[round(i*2.4)][k]
             lathe(p,(0,s,0),[(-8,10),(3,10),(5,6)],12,True)
             facebolt=dam(.967*s,i/10)
             lathe(facebolt,(-1,.28*s,0),[(-6,9),(3,9),(5,5)],12,True)
@@ -1525,7 +1736,15 @@ def details():
             lathe((j,805*s,Z(306)),(0,s,0),[(0,16),(21,16),(37,14)],16,True,key='handle')
         lathe((U(1367),810*s,Z(334)),(0,s,0),[(0,13),(11,13),(16,10)],16,True,key='handle.lock')
         part('Rocker_'+l)
-        rows=[[(j,s*x,low(j)+z) for x,z in [(730,-46),(765,-40),(776,-29),(780,-19),(767,-6),(741,2)]] for j in samples([U(725),U(1447)],32)]
+        jend,hend=rail('rear.arch.outer',56)[0]
+        rows=[]
+        for j in samples([U(725),jend],32):
+            t=smooth((j-U(1370))/(jend-U(1370)))
+            h=mix(low(j),hend,t)
+            y=flank(jend,hend)
+            section=[(730,-46),(765,-40),(776,-29),(780,-19),(767,-6),(741,2)]
+            rows.append([(j,s*mix(x,mix(y,730,v)+d,t),h+mix(z,-46*v,t))
+                         for (x,z),v,d in zip(section,[1,.87,.67,.42,.17,0],[0,14,25,29,17,0])])
         grid(rows,rev=s<0)
         mark('rocker',[r[-1] for r in rows])
         part('Side_Exhaust_'+l,'EXHAUST')
@@ -1541,9 +1760,16 @@ def details():
         w=(np.median(top('exhaust.bottom')[:,1])+np.median(top('exhaust.top')[:,1])-tr.yt-tr.yb)*P/2
         def station(j):
             return j,s*w,mix(a[2],b[2],(j-a[0])/(b[0]-a[0]))
-        # Shear each mouth into its oblique cut over a long transition.
-        # Every generator remains monotone even at the inside of the bend.
+        # Sweep concentric sections along a 200 mm circular elbow.
+        bend=b[0]-200
+        radius_arc=200/math.radians(35)
         def section_at(i,d,r):
+            if i:
+                angle=(200-d)/radius_arc
+                j=bend+radius_arc*sin(angle)
+                y=w+radius_arc*(1-cos(angle))
+                return [(j-r*co*sin(angle),s*(y+r*co*cos(angle)),station(j)[2]+r*si)
+                        for co,si in oval(40)]
             sign=1-2*i
             j,y,h=po[i]
             f=1-smooth(d/144)
@@ -1551,7 +1777,7 @@ def details():
             center=mix(w,s*y,f)
             return [(j+sign*(d+r*co*sin(angle)),s*(center+r*co*cos(angle)),station(j+sign*d)[2]+r*si)
                     for co,si in oval(40)]
-        middle=[a[0]+144+(b[0]-a[0]-288)*t for t in steps(36)]
+        middle=[mix(a[0]+144,bend,t) for t in steps(36)]
         path=[(j,s*w,station(j)[2]) for j in middle]
         for r in (69,59):
             grid([[(j,s*(w+r*co),h+r*si) for co,si in oval(40)] for j,_,h in path],True,rev=(s<0)^(r==59))
@@ -1562,8 +1788,11 @@ def details():
             sections=[(144,69),(120,69),(96,69),(72,70),(48,radius-4 if i else 70),(25,radius-1),(9,radius),
                       (4,radius),(1,radius-1),(0,radius-4),(1,radius-8),(5,radius-10),
                       (12,radius-10),(25,radius-11),(48,radius-14 if i else 60),(72,60),(96,59),(120,59),(144,59)]
+            if i:
+                sections=[(200,69),(180,69),(162,69)]+sections+[(162,59),(180,59),(200,59)]
             rows=[section_at(i,d,r) for d,r in sections]
             grid(rows,True,rev=(s>0)^(i==1))
+            if i:rows=rows[3:-3]
             mark(key,rows[8]+rows[8][:1])
             mark(key+'.inner',rows[11]+rows[11][:1])
             for idx,k in [(10,'exhaust.top'),(30,'exhaust.bottom')]:
@@ -1577,6 +1806,7 @@ def details():
             key='exhaust.collar'+str(i)
             p=tr.path(key)
             j=U((p[:,0].min()+p[:,0].max())/2)
+            j=min(j,bend-18)
             for d in [-15,15]:
                 mark(key,[(j+d,s*w+73*r,station(j)[2]+73*q) for r,q in oval(32)])
             lathe(station(j),(1,0,0),[(-17,68),(-15,73),(-11,77),(12,77),(16,74),(17,68)],32,key=key)

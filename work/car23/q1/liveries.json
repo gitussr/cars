@@ -1,0 +1,104 @@
+{
+  "01": {
+    "name": "Factory Racing",
+    "layout": "racing",
+    "body": "#BD100D",
+    "cream": "#E5D4BE",
+    "ink": "#0E1F3A",
+    "number": "23",
+    "word": "TURBOBREAK",
+    "paint": {
+      "rough": 0.20,
+      "metal": 0.14,
+      "coat": 0.73,
+      "coat_rough": 0.115
+    },
+    "wheel": {
+      "h": "#AE7740",
+      "rough": 0.31,
+      "metal": 0.85
+    },
+    "bumper": {
+      "h": "#646672",
+      "rough": 0.24,
+      "metal": 0.91
+    },
+    "rear_bumper": "body",
+    "splitter": "satin",
+    "files": {
+      "L": "factory_left.png",
+      "R": "factory_right.png",
+      "band": "factory_band.png",
+      "end": "factory_wing.png",
+      "banner": "factory_screen.png"
+    }
+  },
+  "chocolate": {
+    "name": "Chocolate Racing",
+    "layout": "racing",
+    "body": "#351B0F",
+    "cream": "#F2DCB6",
+    "ink": "#241109",
+    "number": "23",
+    "word": "TURBOBREAK",
+    "paint": {
+      "rough": 0.19,
+      "metal": 0.08,
+      "coat": 0.86,
+      "coat_rough": 0.105
+    },
+    "wheel": {
+      "h": "#CA914D",
+      "rough": 0.24,
+      "metal": 0.85,
+      "coat": 0.32
+    },
+    "bumper": {
+      "h": "#101013",
+      "rough": 0.17,
+      "metal": 0.33,
+      "coat": 0.8
+    },
+    "rear_bumper": "bumper",
+    "splitter": "bumper",
+    "files": {
+      "L": "art/chocolate_left.png",
+      "R": "art/chocolate_right.png",
+      "band": "art/chocolate_band.png",
+      "end": "art/chocolate_wing.png",
+      "banner": "art/chocolate_screen.png"
+    }
+  },
+  "chocolate_plain": {
+    "name": "Chocolate Plain",
+    "layout": "plain",
+    "body": "#351B0F",
+    "cream": "#F2DCB6",
+    "ink": "#241109",
+    "number": "23",
+    "word": "TURBOBREAK",
+    "paint": {
+      "rough": 0.19,
+      "metal": 0.08,
+      "coat": 0.86,
+      "coat_rough": 0.105
+    },
+    "wheel": {
+      "h": "#CA914D",
+      "rough": 0.24,
+      "metal": 0.85,
+      "coat": 0.32
+    },
+    "bumper": {
+      "h": "#101013",
+      "rough": 0.17,
+      "metal": 0.33,
+      "coat": 0.8
+    },
+    "rear_bumper": "bumper",
+    "splitter": "bumper",
+    "files": {
+      "banner": "art/chocolate_plain_screen.png"
+    }
+  }
+}
