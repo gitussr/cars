@@ -25,9 +25,9 @@ export const CARS = {
   // Race Car 23: six in line, race cam, one thick side pipe. Full and raspy, quick to rev.
   race23: {
     engine: 'i6', idle: 940, fastIdle: 1400, flare: 2300, redline: 8000, shift: 7650, starter: 225, crank: 1.05,
-    spin: 1.35, lag: .04, lope: .2, pipe: 2.7, reflect: .34, damp: 700, muffle: [1050, 2900], uneven: .05,
-    drive: 1.75, body: 1.45, edge: 1.75, bass: [115, 5.5], bite: [420, 4], rasp: .6, gas: 1500, ticks: .005, blower: 0, intake: .34, gearWhine: .012,
-    sub: .2, growl: .24, mass: .16, pops: .7, bangTone: 1, gain: 1.15, loud: 1, air2: 0, thud: 0,
+    spin: 1.35, lag: .04, lope: .2, pipe: 2.7, reflect: .34, damp: 650, muffle: [720, 2300], uneven: .06,
+    drive: 1.75, body: 1.75, edge: 1.7, bass: [105, 6], bite: [330, 4.5], rasp: .42, gas: 520, ticks: .0015, blower: 0, intake: .09, gearWhine: .012,
+    sub: .36, growl: .34, mass: .16, pops: .7, bangTone: 1, gain: 1.15, loud: 2.0, air2: .12, thud: 0,
     gears: [3.1, 2.15, 1.62, 1.28, 1.04], final: 113, pull: 14, air: .00062, shiftTime: .085, soft: false,
   },
 };
@@ -80,7 +80,7 @@ export class EngineSim {
     this.state = 'off'; this.time = 0; this.rpm = 0; this.angle = 0; this.throttle = 0; this.load = 0;
     this.warm = 0; this.heat = 0; this.cut = 0; this.fuel = 0; this.gear = 0; this.speed = 0; this.shifting = 0;
     this.remote = null; this.blow = 0; this.whine = 0; this.gearPhase = 0; this.drift = 0; this.hiss = 0; this.in1 = 0; this.in2 = 0;
-    this.bangs = []; this.ease = 1; this.duck = 0; this.heart = true; this.thrill = 0; this.beatAt = 0; this.beatNo = 0; this.beatT = 9; this.beatPh = 0; this.open = 0; this.bn = this.bm = this.br = this.bs = 0; this.road = this.road2 = 0;
+    this.bangs = []; this.ease = 1; this.duck = 0; this.heart = false; this.thrill = 0; this.beatAt = 0; this.beatNo = 0; this.beatT = 9; this.beatPh = 0; this.open = 0; this.bn = this.bm = this.br = this.bs = 0; this.road = this.road2 = 0;
     this.echo = new Float32Array(Math.round(.19 * sampleRate)); this.ei = 0; this.el = 0; this.dl = this.dr = 0; this.env = 0;
     this.space = new Float32Array(Math.round(.09 * sampleRate)); this.si = 0; this.airL = this.airR = 0; this.starterLevel = 0; this.click = 0; this.clickPhase = 0; this.events = []; this.tick = 0; this.master = 0; this.mech = 0; this.gas1 = this.gas2 = 0; this.kGas = 1 - Math.exp(-2 * Math.PI * this.c.gas / sampleRate);
   }

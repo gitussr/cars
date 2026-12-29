@@ -16,7 +16,7 @@
 //   sound.gear(1);                            // drives by itself with throttle(), changes gear alone; gear(0) = neutral
 //   sound.rpm(4200); sound.throttle(.8);      // or: your game decides the engine speed; rpm(null) = by itself again
 //   sound.flame();                            // bang from the exhaust
-//   sound.heartbeat(false);                   // the pounding heart under hard driving, on by default
+//   sound.heartbeat(true);                    // a pounding heart under hard driving, normally off
 //   sound.horn(true / false);  sound.indicator(true / false);
 //   sound.play('hound' | 'door_open' | 'door_shut' | 'lock' | 'gear_lever');
 //   sound.on('flame', strength => ...);       // show the flame: also fired by pops when you lift the throttle
